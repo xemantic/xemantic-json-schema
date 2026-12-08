@@ -1,28 +1,38 @@
 [versions]
-kotlinTarget = "2.2"
+# libraries
+kotlinTarget = "2.5"
 javaTarget = "17"
-
-kotlin = "2.2.0"
-
-xemanticKotlinTest = "1.9.0"
-
-# TODO put your dependencies here
-
-versionsPlugin = "0.52.0"
-dokkaPlugin = "2.0.0"
-jreleaserPlugin = "1.19.0"
-binaryCompatibilityValidatorPlugin = "0.18.1"
-xemanticConventionsPlugin = "0.3.3"
+kotlin = "2.5.0"
+kotlinxSerialization = "1.13.0"
+xemanticKotlinTest = "1.18.0"
+xemanticKotlinDataApi = "0.5.0"
+# plugins
+versionCatalogUpdatePlugin = "1.1.2"
+dokkaPlugin = "2.3.0"
+mavenPublishPlugin = "0.37.0"
+jreleaserPlugin = "1.27.0"
+xemanticConventionsPlugin = "0.8.0"
+# KSP versioning is decoupled from Kotlin's since 2.3.0
+ksp = "2.3.15"
 
 [libraries]
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 xemantic-kotlin-test = { module = "com.xemantic.kotlin:xemantic-kotlin-test", version.ref = "xemanticKotlinTest" }
+# build-logic plugins
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-power-assert = { module = "org.jetbrains.kotlin:kotlin-power-assert", version.ref = "kotlin" }
+maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublishPlugin" }
+dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokkaPlugin" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-plugin-power-assert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "kotlin" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokkaPlugin" }
-versions = { id = "com.github.ben-manes.versions", version.ref = "versionsPlugin" }
-kotlinx-binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidatorPlugin" }
+version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdatePlugin" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublishPlugin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+xemantic-kotlin-data-api = { id = "com.xemantic.kotlin.data.api", version.ref = "xemanticKotlinDataApi" }
 jreleaser = { id = "org.jreleaser", version.ref = "jreleaserPlugin" }
 xemantic-conventions = { id = "com.xemantic.gradle.xemantic-conventions", version.ref = "xemanticConventionsPlugin" }

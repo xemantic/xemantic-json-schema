@@ -1,0 +1,717 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.json:xemantic-json-schema-core>
+open annotation class com.xemantic.json.schema/InternalJsonSchemaApi : kotlin/Annotation { // com.xemantic.json.schema/InternalJsonSchemaApi|null[0]
+    constructor <init>() // com.xemantic.json.schema/InternalJsonSchemaApi.<init>|<init>(){}[0]
+}
+
+final enum class com.xemantic.json.schema/SchemaDiagnosticKind : kotlin/Enum<com.xemantic.json.schema/SchemaDiagnosticKind> { // com.xemantic.json.schema/SchemaDiagnosticKind|null[0]
+    enum entry INVALID_VALUE // com.xemantic.json.schema/SchemaDiagnosticKind.INVALID_VALUE|null[0]
+    enum entry MISSPELLED_KEYWORD // com.xemantic.json.schema/SchemaDiagnosticKind.MISSPELLED_KEYWORD|null[0]
+    enum entry UNKNOWN_KEYWORD // com.xemantic.json.schema/SchemaDiagnosticKind.UNKNOWN_KEYWORD|null[0]
+    enum entry UNKNOWN_VALUE // com.xemantic.json.schema/SchemaDiagnosticKind.UNKNOWN_VALUE|null[0]
+
+    final val entries // com.xemantic.json.schema/SchemaDiagnosticKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.json.schema/SchemaDiagnosticKind> // com.xemantic.json.schema/SchemaDiagnosticKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.xemantic.json.schema/SchemaDiagnosticKind // com.xemantic.json.schema/SchemaDiagnosticKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.json.schema/SchemaDiagnosticKind> // com.xemantic.json.schema/SchemaDiagnosticKind.values|values#static(){}[0]
+}
+
+abstract interface <#A: kotlin/Any> com.xemantic.json.schema/SchemaKeyword { // com.xemantic.json.schema/SchemaKeyword|null[0]
+    abstract val name // com.xemantic.json.schema/SchemaKeyword.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // com.xemantic.json.schema/SchemaKeyword.name.<get-name>|<get-name>(){}[0]
+    abstract val serializer // com.xemantic.json.schema/SchemaKeyword.serializer|{}serializer[0]
+        abstract fun <get-serializer>(): kotlinx.serialization/KSerializer<#A> // com.xemantic.json.schema/SchemaKeyword.serializer.<get-serializer>|<get-serializer>(){}[0]
+
+    open fun diagnostics(#A, kotlin/String): kotlin.collections/List<com.xemantic.json.schema/SchemaDiagnostic> // com.xemantic.json.schema/SchemaKeyword.diagnostics|diagnostics(1:0;kotlin.String){}[0]
+}
+
+sealed interface com.xemantic.json.schema/Schema { // com.xemantic.json.schema/Schema|null[0]
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // com.xemantic.json.schema/Schema.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.json.schema/Schema> // com.xemantic.json.schema/Schema.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.xemantic.json.schema/Schema.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+
+    final object False : com.xemantic.json.schema/Schema { // com.xemantic.json.schema/Schema.False|null[0]
+        final fun toString(): kotlin/String // com.xemantic.json.schema/Schema.False.toString|toString(){}[0]
+    }
+
+    final object True : com.xemantic.json.schema/Schema { // com.xemantic.json.schema/Schema.True|null[0]
+        final fun toString(): kotlin/String // com.xemantic.json.schema/Schema.True.toString|toString(){}[0]
+    }
+}
+
+abstract class <#A: kotlin/Any> com.xemantic.json.schema/ObjectCodecSerializer : kotlinx.serialization/KSerializer<#A> { // com.xemantic.json.schema/ObjectCodecSerializer|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ...) // com.xemantic.json.schema/ObjectCodecSerializer.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    abstract val codec // com.xemantic.json.schema/ObjectCodecSerializer.codec|{}codec[0]
+        abstract fun <get-codec>(): com.xemantic.json.schema/ObjectCodec<#A, *> // com.xemantic.json.schema/ObjectCodecSerializer.codec.<get-codec>|<get-codec>(){}[0]
+    open val descriptor // com.xemantic.json.schema/ObjectCodecSerializer.descriptor|{}descriptor[0]
+        open fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.json.schema/ObjectCodecSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    open fun deserialize(kotlinx.serialization.encoding/Decoder): #A // com.xemantic.json.schema/ObjectCodecSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    open fun serialize(kotlinx.serialization.encoding/Encoder, #A) // com.xemantic.json.schema/ObjectCodecSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;1:0){}[0]
+}
+
+final class <#A: kotlin/Any, #B: kotlin/Any?, #C: kotlin/Any> com.xemantic.json.schema/Keyword { // com.xemantic.json.schema/Keyword|null[0]
+    constructor <init>(kotlin/String, kotlinx.serialization/KSerializer<#C>, kotlin/Function1<#A, #C?>, kotlin/Function2<#B, #C, kotlin/Unit>) // com.xemantic.json.schema/Keyword.<init>|<init>(kotlin.String;kotlinx.serialization.KSerializer<1:2>;kotlin.Function1<1:0,1:2?>;kotlin.Function2<1:1,1:2,kotlin.Unit>){}[0]
+
+    final val name // com.xemantic.json.schema/Keyword.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.json.schema/Keyword.name.<get-name>|<get-name>(){}[0]
+
+    final fun decodeInto(kotlinx.serialization.json/Json, kotlinx.serialization.json/JsonElement, #B): kotlin/Boolean // com.xemantic.json.schema/Keyword.decodeInto|decodeInto(kotlinx.serialization.json.Json;kotlinx.serialization.json.JsonElement;1:1){}[0]
+    final fun decodingError(kotlinx.serialization.json/Json, kotlinx.serialization.json/JsonElement): kotlin/String? // com.xemantic.json.schema/Keyword.decodingError|decodingError(kotlinx.serialization.json.Json;kotlinx.serialization.json.JsonElement){}[0]
+    final fun encode(kotlinx.serialization.json/Json, #A): kotlinx.serialization.json/JsonElement? // com.xemantic.json.schema/Keyword.encode|encode(kotlinx.serialization.json.Json;1:0){}[0]
+}
+
+final class <#A: kotlin/Any, #B: kotlin/Any?> com.xemantic.json.schema/ObjectCodec { // com.xemantic.json.schema/ObjectCodec|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<com.xemantic.json.schema/Keyword<#A, #B, *>>, kotlin/Function1<kotlin/Function1<#B, kotlin/Unit>, #A>, kotlin/Function1<#A, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?>, kotlin/Function1<#A, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?>, kotlin/Function2<#B, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?, kotlin/Unit>, kotlin/Function2<#B, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?, kotlin/Unit>) // com.xemantic.json.schema/ObjectCodec.<init>|<init>(kotlin.String;kotlin.collections.List<com.xemantic.json.schema.Keyword<1:0,1:1,*>>;kotlin.Function1<kotlin.Function1<1:1,kotlin.Unit>,1:0>;kotlin.Function1<1:0,kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?>;kotlin.Function1<1:0,kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?>;kotlin.Function2<1:1,kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?,kotlin.Unit>;kotlin.Function2<1:1,kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?,kotlin.Unit>){}[0]
+
+    final fun decode(kotlinx.serialization.json/Json, kotlinx.serialization.json/JsonObject): #A // com.xemantic.json.schema/ObjectCodec.decode|decode(kotlinx.serialization.json.Json;kotlinx.serialization.json.JsonObject){}[0]
+    final fun encode(kotlinx.serialization.json/Json, #A): kotlinx.serialization.json/JsonObject // com.xemantic.json.schema/ObjectCodec.encode|encode(kotlinx.serialization.json.Json;1:0){}[0]
+    final fun keyword(kotlin/String): com.xemantic.json.schema/Keyword<#A, #B, *>? // com.xemantic.json.schema/ObjectCodec.keyword|keyword(kotlin.String){}[0]
+    final fun similarKeyword(kotlin/String): kotlin/String? // com.xemantic.json.schema/ObjectCodec.similarKeyword|similarKeyword(kotlin.String){}[0]
+}
+
+final class com.xemantic.json.schema/JsonSchema : com.xemantic.json.schema/Schema { // com.xemantic.json.schema/JsonSchema|null[0]
+    final val additionalProperties // com.xemantic.json.schema/JsonSchema.additionalProperties|{}additionalProperties[0]
+        final fun <get-additionalProperties>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.additionalProperties.<get-additionalProperties>|<get-additionalProperties>(){}[0]
+    final val allOf // com.xemantic.json.schema/JsonSchema.allOf|{}allOf[0]
+        final fun <get-allOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.allOf.<get-allOf>|<get-allOf>(){}[0]
+    final val anchor // com.xemantic.json.schema/JsonSchema.anchor|{}anchor[0]
+        final fun <get-anchor>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.anchor.<get-anchor>|<get-anchor>(){}[0]
+    final val anyOf // com.xemantic.json.schema/JsonSchema.anyOf|{}anyOf[0]
+        final fun <get-anyOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.anyOf.<get-anyOf>|<get-anyOf>(){}[0]
+    final val comment // com.xemantic.json.schema/JsonSchema.comment|{}comment[0]
+        final fun <get-comment>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.comment.<get-comment>|<get-comment>(){}[0]
+    final val const // com.xemantic.json.schema/JsonSchema.const|{}const[0]
+        final fun <get-const>(): kotlinx.serialization.json/JsonElement? // com.xemantic.json.schema/JsonSchema.const.<get-const>|<get-const>(){}[0]
+    final val contains // com.xemantic.json.schema/JsonSchema.contains|{}contains[0]
+        final fun <get-contains>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.contains.<get-contains>|<get-contains>(){}[0]
+    final val contentEncoding // com.xemantic.json.schema/JsonSchema.contentEncoding|{}contentEncoding[0]
+        final fun <get-contentEncoding>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.contentEncoding.<get-contentEncoding>|<get-contentEncoding>(){}[0]
+    final val contentMediaType // com.xemantic.json.schema/JsonSchema.contentMediaType|{}contentMediaType[0]
+        final fun <get-contentMediaType>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.contentMediaType.<get-contentMediaType>|<get-contentMediaType>(){}[0]
+    final val contentSchema // com.xemantic.json.schema/JsonSchema.contentSchema|{}contentSchema[0]
+        final fun <get-contentSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.contentSchema.<get-contentSchema>|<get-contentSchema>(){}[0]
+    final val default // com.xemantic.json.schema/JsonSchema.default|{}default[0]
+        final fun <get-default>(): kotlinx.serialization.json/JsonElement? // com.xemantic.json.schema/JsonSchema.default.<get-default>|<get-default>(){}[0]
+    final val definitions // com.xemantic.json.schema/JsonSchema.definitions|{}definitions[0]
+        final fun <get-definitions>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.definitions.<get-definitions>|<get-definitions>(){}[0]
+    final val defs // com.xemantic.json.schema/JsonSchema.defs|{}defs[0]
+        final fun <get-defs>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.defs.<get-defs>|<get-defs>(){}[0]
+    final val dependentRequired // com.xemantic.json.schema/JsonSchema.dependentRequired|{}dependentRequired[0]
+        final fun <get-dependentRequired>(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>>? // com.xemantic.json.schema/JsonSchema.dependentRequired.<get-dependentRequired>|<get-dependentRequired>(){}[0]
+    final val dependentSchemas // com.xemantic.json.schema/JsonSchema.dependentSchemas|{}dependentSchemas[0]
+        final fun <get-dependentSchemas>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.dependentSchemas.<get-dependentSchemas>|<get-dependentSchemas>(){}[0]
+    final val deprecated // com.xemantic.json.schema/JsonSchema.deprecated|{}deprecated[0]
+        final fun <get-deprecated>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchema.deprecated.<get-deprecated>|<get-deprecated>(){}[0]
+    final val description // com.xemantic.json.schema/JsonSchema.description|{}description[0]
+        final fun <get-description>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.description.<get-description>|<get-description>(){}[0]
+    final val dynamicAnchor // com.xemantic.json.schema/JsonSchema.dynamicAnchor|{}dynamicAnchor[0]
+        final fun <get-dynamicAnchor>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.dynamicAnchor.<get-dynamicAnchor>|<get-dynamicAnchor>(){}[0]
+    final val dynamicRef // com.xemantic.json.schema/JsonSchema.dynamicRef|{}dynamicRef[0]
+        final fun <get-dynamicRef>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.dynamicRef.<get-dynamicRef>|<get-dynamicRef>(){}[0]
+    final val elseSchema // com.xemantic.json.schema/JsonSchema.elseSchema|{}elseSchema[0]
+        final fun <get-elseSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.elseSchema.<get-elseSchema>|<get-elseSchema>(){}[0]
+    final val enum // com.xemantic.json.schema/JsonSchema.enum|{}enum[0]
+        final fun <get-enum>(): kotlin.collections/List<kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchema.enum.<get-enum>|<get-enum>(){}[0]
+    final val examples // com.xemantic.json.schema/JsonSchema.examples|{}examples[0]
+        final fun <get-examples>(): kotlin.collections/List<kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchema.examples.<get-examples>|<get-examples>(){}[0]
+    final val exclusiveMaximum // com.xemantic.json.schema/JsonSchema.exclusiveMaximum|{}exclusiveMaximum[0]
+        final fun <get-exclusiveMaximum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchema.exclusiveMaximum.<get-exclusiveMaximum>|<get-exclusiveMaximum>(){}[0]
+    final val exclusiveMinimum // com.xemantic.json.schema/JsonSchema.exclusiveMinimum|{}exclusiveMinimum[0]
+        final fun <get-exclusiveMinimum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchema.exclusiveMinimum.<get-exclusiveMinimum>|<get-exclusiveMinimum>(){}[0]
+    final val extensions // com.xemantic.json.schema/JsonSchema.extensions|{}extensions[0]
+        final fun <get-extensions>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchema.extensions.<get-extensions>|<get-extensions>(){}[0]
+    final val format // com.xemantic.json.schema/JsonSchema.format|{}format[0]
+        final fun <get-format>(): com.xemantic.json.schema/StringFormat? // com.xemantic.json.schema/JsonSchema.format.<get-format>|<get-format>(){}[0]
+    final val id // com.xemantic.json.schema/JsonSchema.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.id.<get-id>|<get-id>(){}[0]
+    final val ifSchema // com.xemantic.json.schema/JsonSchema.ifSchema|{}ifSchema[0]
+        final fun <get-ifSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.ifSchema.<get-ifSchema>|<get-ifSchema>(){}[0]
+    final val items // com.xemantic.json.schema/JsonSchema.items|{}items[0]
+        final fun <get-items>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.items.<get-items>|<get-items>(){}[0]
+    final val maxContains // com.xemantic.json.schema/JsonSchema.maxContains|{}maxContains[0]
+        final fun <get-maxContains>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.maxContains.<get-maxContains>|<get-maxContains>(){}[0]
+    final val maxItems // com.xemantic.json.schema/JsonSchema.maxItems|{}maxItems[0]
+        final fun <get-maxItems>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.maxItems.<get-maxItems>|<get-maxItems>(){}[0]
+    final val maxLength // com.xemantic.json.schema/JsonSchema.maxLength|{}maxLength[0]
+        final fun <get-maxLength>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.maxLength.<get-maxLength>|<get-maxLength>(){}[0]
+    final val maxProperties // com.xemantic.json.schema/JsonSchema.maxProperties|{}maxProperties[0]
+        final fun <get-maxProperties>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.maxProperties.<get-maxProperties>|<get-maxProperties>(){}[0]
+    final val maximum // com.xemantic.json.schema/JsonSchema.maximum|{}maximum[0]
+        final fun <get-maximum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchema.maximum.<get-maximum>|<get-maximum>(){}[0]
+    final val minContains // com.xemantic.json.schema/JsonSchema.minContains|{}minContains[0]
+        final fun <get-minContains>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.minContains.<get-minContains>|<get-minContains>(){}[0]
+    final val minItems // com.xemantic.json.schema/JsonSchema.minItems|{}minItems[0]
+        final fun <get-minItems>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.minItems.<get-minItems>|<get-minItems>(){}[0]
+    final val minLength // com.xemantic.json.schema/JsonSchema.minLength|{}minLength[0]
+        final fun <get-minLength>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.minLength.<get-minLength>|<get-minLength>(){}[0]
+    final val minProperties // com.xemantic.json.schema/JsonSchema.minProperties|{}minProperties[0]
+        final fun <get-minProperties>(): kotlin/Long? // com.xemantic.json.schema/JsonSchema.minProperties.<get-minProperties>|<get-minProperties>(){}[0]
+    final val minimum // com.xemantic.json.schema/JsonSchema.minimum|{}minimum[0]
+        final fun <get-minimum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchema.minimum.<get-minimum>|<get-minimum>(){}[0]
+    final val multipleOf // com.xemantic.json.schema/JsonSchema.multipleOf|{}multipleOf[0]
+        final fun <get-multipleOf>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchema.multipleOf.<get-multipleOf>|<get-multipleOf>(){}[0]
+    final val not // com.xemantic.json.schema/JsonSchema.not|{}not[0]
+        final fun <get-not>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.not.<get-not>|<get-not>(){}[0]
+    final val oneOf // com.xemantic.json.schema/JsonSchema.oneOf|{}oneOf[0]
+        final fun <get-oneOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.oneOf.<get-oneOf>|<get-oneOf>(){}[0]
+    final val pattern // com.xemantic.json.schema/JsonSchema.pattern|{}pattern[0]
+        final fun <get-pattern>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.pattern.<get-pattern>|<get-pattern>(){}[0]
+    final val patternProperties // com.xemantic.json.schema/JsonSchema.patternProperties|{}patternProperties[0]
+        final fun <get-patternProperties>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.patternProperties.<get-patternProperties>|<get-patternProperties>(){}[0]
+    final val prefixItems // com.xemantic.json.schema/JsonSchema.prefixItems|{}prefixItems[0]
+        final fun <get-prefixItems>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.prefixItems.<get-prefixItems>|<get-prefixItems>(){}[0]
+    final val properties // com.xemantic.json.schema/JsonSchema.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchema.properties.<get-properties>|<get-properties>(){}[0]
+    final val propertyNames // com.xemantic.json.schema/JsonSchema.propertyNames|{}propertyNames[0]
+        final fun <get-propertyNames>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.propertyNames.<get-propertyNames>|<get-propertyNames>(){}[0]
+    final val readOnly // com.xemantic.json.schema/JsonSchema.readOnly|{}readOnly[0]
+        final fun <get-readOnly>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchema.readOnly.<get-readOnly>|<get-readOnly>(){}[0]
+    final val ref // com.xemantic.json.schema/JsonSchema.ref|{}ref[0]
+        final fun <get-ref>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.ref.<get-ref>|<get-ref>(){}[0]
+    final val required // com.xemantic.json.schema/JsonSchema.required|{}required[0]
+        final fun <get-required>(): kotlin.collections/List<kotlin/String>? // com.xemantic.json.schema/JsonSchema.required.<get-required>|<get-required>(){}[0]
+    final val schema // com.xemantic.json.schema/JsonSchema.schema|{}schema[0]
+        final fun <get-schema>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.schema.<get-schema>|<get-schema>(){}[0]
+    final val thenSchema // com.xemantic.json.schema/JsonSchema.thenSchema|{}thenSchema[0]
+        final fun <get-thenSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.thenSchema.<get-thenSchema>|<get-thenSchema>(){}[0]
+    final val title // com.xemantic.json.schema/JsonSchema.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // com.xemantic.json.schema/JsonSchema.title.<get-title>|<get-title>(){}[0]
+    final val type // com.xemantic.json.schema/JsonSchema.type|{}type[0]
+        final fun <get-type>(): kotlin.collections/Set<com.xemantic.json.schema/JsonType>? // com.xemantic.json.schema/JsonSchema.type.<get-type>|<get-type>(){}[0]
+    final val unevaluatedItems // com.xemantic.json.schema/JsonSchema.unevaluatedItems|{}unevaluatedItems[0]
+        final fun <get-unevaluatedItems>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.unevaluatedItems.<get-unevaluatedItems>|<get-unevaluatedItems>(){}[0]
+    final val unevaluatedProperties // com.xemantic.json.schema/JsonSchema.unevaluatedProperties|{}unevaluatedProperties[0]
+        final fun <get-unevaluatedProperties>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchema.unevaluatedProperties.<get-unevaluatedProperties>|<get-unevaluatedProperties>(){}[0]
+    final val uniqueItems // com.xemantic.json.schema/JsonSchema.uniqueItems|{}uniqueItems[0]
+        final fun <get-uniqueItems>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchema.uniqueItems.<get-uniqueItems>|<get-uniqueItems>(){}[0]
+    final val unknownProperties // com.xemantic.json.schema/JsonSchema.unknownProperties|{}unknownProperties[0]
+        final fun <get-unknownProperties>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchema.unknownProperties.<get-unknownProperties>|<get-unknownProperties>(){}[0]
+    final val vocabulary // com.xemantic.json.schema/JsonSchema.vocabulary|{}vocabulary[0]
+        final fun <get-vocabulary>(): kotlin.collections/Map<kotlin/String, kotlin/Boolean>? // com.xemantic.json.schema/JsonSchema.vocabulary.<get-vocabulary>|<get-vocabulary>(){}[0]
+    final val writeOnly // com.xemantic.json.schema/JsonSchema.writeOnly|{}writeOnly[0]
+        final fun <get-writeOnly>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchema.writeOnly.<get-writeOnly>|<get-writeOnly>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonSchema.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonSchema.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.json.schema/JsonSchema.toString|toString(){}[0]
+
+    final object Companion { // com.xemantic.json.schema/JsonSchema.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.json.schema/JsonSchema> // com.xemantic.json.schema/JsonSchema.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.json.schema/JsonSchemaBuilder { // com.xemantic.json.schema/JsonSchemaBuilder|null[0]
+    final var additionalProperties // com.xemantic.json.schema/JsonSchemaBuilder.additionalProperties|{}additionalProperties[0]
+        final fun <get-additionalProperties>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.additionalProperties.<get-additionalProperties>|<get-additionalProperties>(){}[0]
+        final fun <set-additionalProperties>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.additionalProperties.<set-additionalProperties>|<set-additionalProperties>(com.xemantic.json.schema.Schema?){}[0]
+    final var allOf // com.xemantic.json.schema/JsonSchemaBuilder.allOf|{}allOf[0]
+        final fun <get-allOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.allOf.<get-allOf>|<get-allOf>(){}[0]
+        final fun <set-allOf>(kotlin.collections/List<com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.allOf.<set-allOf>|<set-allOf>(kotlin.collections.List<com.xemantic.json.schema.Schema>?){}[0]
+    final var anchor // com.xemantic.json.schema/JsonSchemaBuilder.anchor|{}anchor[0]
+        final fun <get-anchor>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.anchor.<get-anchor>|<get-anchor>(){}[0]
+        final fun <set-anchor>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.anchor.<set-anchor>|<set-anchor>(kotlin.String?){}[0]
+    final var anyOf // com.xemantic.json.schema/JsonSchemaBuilder.anyOf|{}anyOf[0]
+        final fun <get-anyOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.anyOf.<get-anyOf>|<get-anyOf>(){}[0]
+        final fun <set-anyOf>(kotlin.collections/List<com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.anyOf.<set-anyOf>|<set-anyOf>(kotlin.collections.List<com.xemantic.json.schema.Schema>?){}[0]
+    final var comment // com.xemantic.json.schema/JsonSchemaBuilder.comment|{}comment[0]
+        final fun <get-comment>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.comment.<get-comment>|<get-comment>(){}[0]
+        final fun <set-comment>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.comment.<set-comment>|<set-comment>(kotlin.String?){}[0]
+    final var const // com.xemantic.json.schema/JsonSchemaBuilder.const|{}const[0]
+        final fun <get-const>(): kotlinx.serialization.json/JsonElement? // com.xemantic.json.schema/JsonSchemaBuilder.const.<get-const>|<get-const>(){}[0]
+        final fun <set-const>(kotlinx.serialization.json/JsonElement?) // com.xemantic.json.schema/JsonSchemaBuilder.const.<set-const>|<set-const>(kotlinx.serialization.json.JsonElement?){}[0]
+    final var contains // com.xemantic.json.schema/JsonSchemaBuilder.contains|{}contains[0]
+        final fun <get-contains>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.contains.<get-contains>|<get-contains>(){}[0]
+        final fun <set-contains>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.contains.<set-contains>|<set-contains>(com.xemantic.json.schema.Schema?){}[0]
+    final var contentEncoding // com.xemantic.json.schema/JsonSchemaBuilder.contentEncoding|{}contentEncoding[0]
+        final fun <get-contentEncoding>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.contentEncoding.<get-contentEncoding>|<get-contentEncoding>(){}[0]
+        final fun <set-contentEncoding>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.contentEncoding.<set-contentEncoding>|<set-contentEncoding>(kotlin.String?){}[0]
+    final var contentMediaType // com.xemantic.json.schema/JsonSchemaBuilder.contentMediaType|{}contentMediaType[0]
+        final fun <get-contentMediaType>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.contentMediaType.<get-contentMediaType>|<get-contentMediaType>(){}[0]
+        final fun <set-contentMediaType>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.contentMediaType.<set-contentMediaType>|<set-contentMediaType>(kotlin.String?){}[0]
+    final var contentSchema // com.xemantic.json.schema/JsonSchemaBuilder.contentSchema|{}contentSchema[0]
+        final fun <get-contentSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.contentSchema.<get-contentSchema>|<get-contentSchema>(){}[0]
+        final fun <set-contentSchema>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.contentSchema.<set-contentSchema>|<set-contentSchema>(com.xemantic.json.schema.Schema?){}[0]
+    final var default // com.xemantic.json.schema/JsonSchemaBuilder.default|{}default[0]
+        final fun <get-default>(): kotlinx.serialization.json/JsonElement? // com.xemantic.json.schema/JsonSchemaBuilder.default.<get-default>|<get-default>(){}[0]
+        final fun <set-default>(kotlinx.serialization.json/JsonElement?) // com.xemantic.json.schema/JsonSchemaBuilder.default.<set-default>|<set-default>(kotlinx.serialization.json.JsonElement?){}[0]
+    final var definitions // com.xemantic.json.schema/JsonSchemaBuilder.definitions|{}definitions[0]
+        final fun <get-definitions>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.definitions.<get-definitions>|<get-definitions>(){}[0]
+        final fun <set-definitions>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.definitions.<set-definitions>|<set-definitions>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.Schema>?){}[0]
+    final var defs // com.xemantic.json.schema/JsonSchemaBuilder.defs|{}defs[0]
+        final fun <get-defs>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.defs.<get-defs>|<get-defs>(){}[0]
+        final fun <set-defs>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.defs.<set-defs>|<set-defs>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.Schema>?){}[0]
+    final var dependentRequired // com.xemantic.json.schema/JsonSchemaBuilder.dependentRequired|{}dependentRequired[0]
+        final fun <get-dependentRequired>(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>>? // com.xemantic.json.schema/JsonSchemaBuilder.dependentRequired.<get-dependentRequired>|<get-dependentRequired>(){}[0]
+        final fun <set-dependentRequired>(kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>>?) // com.xemantic.json.schema/JsonSchemaBuilder.dependentRequired.<set-dependentRequired>|<set-dependentRequired>(kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>?){}[0]
+    final var dependentSchemas // com.xemantic.json.schema/JsonSchemaBuilder.dependentSchemas|{}dependentSchemas[0]
+        final fun <get-dependentSchemas>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.dependentSchemas.<get-dependentSchemas>|<get-dependentSchemas>(){}[0]
+        final fun <set-dependentSchemas>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.dependentSchemas.<set-dependentSchemas>|<set-dependentSchemas>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.Schema>?){}[0]
+    final var deprecated // com.xemantic.json.schema/JsonSchemaBuilder.deprecated|{}deprecated[0]
+        final fun <get-deprecated>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchemaBuilder.deprecated.<get-deprecated>|<get-deprecated>(){}[0]
+        final fun <set-deprecated>(kotlin/Boolean?) // com.xemantic.json.schema/JsonSchemaBuilder.deprecated.<set-deprecated>|<set-deprecated>(kotlin.Boolean?){}[0]
+    final var description // com.xemantic.json.schema/JsonSchemaBuilder.description|{}description[0]
+        final fun <get-description>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.description.<get-description>|<get-description>(){}[0]
+        final fun <set-description>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.description.<set-description>|<set-description>(kotlin.String?){}[0]
+    final var dynamicAnchor // com.xemantic.json.schema/JsonSchemaBuilder.dynamicAnchor|{}dynamicAnchor[0]
+        final fun <get-dynamicAnchor>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.dynamicAnchor.<get-dynamicAnchor>|<get-dynamicAnchor>(){}[0]
+        final fun <set-dynamicAnchor>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.dynamicAnchor.<set-dynamicAnchor>|<set-dynamicAnchor>(kotlin.String?){}[0]
+    final var dynamicRef // com.xemantic.json.schema/JsonSchemaBuilder.dynamicRef|{}dynamicRef[0]
+        final fun <get-dynamicRef>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.dynamicRef.<get-dynamicRef>|<get-dynamicRef>(){}[0]
+        final fun <set-dynamicRef>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.dynamicRef.<set-dynamicRef>|<set-dynamicRef>(kotlin.String?){}[0]
+    final var elseSchema // com.xemantic.json.schema/JsonSchemaBuilder.elseSchema|{}elseSchema[0]
+        final fun <get-elseSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.elseSchema.<get-elseSchema>|<get-elseSchema>(){}[0]
+        final fun <set-elseSchema>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.elseSchema.<set-elseSchema>|<set-elseSchema>(com.xemantic.json.schema.Schema?){}[0]
+    final var enum // com.xemantic.json.schema/JsonSchemaBuilder.enum|{}enum[0]
+        final fun <get-enum>(): kotlin.collections/List<kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchemaBuilder.enum.<get-enum>|<get-enum>(){}[0]
+        final fun <set-enum>(kotlin.collections/List<kotlinx.serialization.json/JsonElement>?) // com.xemantic.json.schema/JsonSchemaBuilder.enum.<set-enum>|<set-enum>(kotlin.collections.List<kotlinx.serialization.json.JsonElement>?){}[0]
+    final var examples // com.xemantic.json.schema/JsonSchemaBuilder.examples|{}examples[0]
+        final fun <get-examples>(): kotlin.collections/List<kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchemaBuilder.examples.<get-examples>|<get-examples>(){}[0]
+        final fun <set-examples>(kotlin.collections/List<kotlinx.serialization.json/JsonElement>?) // com.xemantic.json.schema/JsonSchemaBuilder.examples.<set-examples>|<set-examples>(kotlin.collections.List<kotlinx.serialization.json.JsonElement>?){}[0]
+    final var exclusiveMaximum // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMaximum|{}exclusiveMaximum[0]
+        final fun <get-exclusiveMaximum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMaximum.<get-exclusiveMaximum>|<get-exclusiveMaximum>(){}[0]
+        final fun <set-exclusiveMaximum>(com.xemantic.json.schema/JsonNumber?) // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMaximum.<set-exclusiveMaximum>|<set-exclusiveMaximum>(com.xemantic.json.schema.JsonNumber?){}[0]
+    final var exclusiveMinimum // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMinimum|{}exclusiveMinimum[0]
+        final fun <get-exclusiveMinimum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMinimum.<get-exclusiveMinimum>|<get-exclusiveMinimum>(){}[0]
+        final fun <set-exclusiveMinimum>(com.xemantic.json.schema/JsonNumber?) // com.xemantic.json.schema/JsonSchemaBuilder.exclusiveMinimum.<set-exclusiveMinimum>|<set-exclusiveMinimum>(com.xemantic.json.schema.JsonNumber?){}[0]
+    final var extensions // com.xemantic.json.schema/JsonSchemaBuilder.extensions|{}extensions[0]
+        final fun <get-extensions>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchemaBuilder.extensions.<get-extensions>|<get-extensions>(){}[0]
+        final fun <set-extensions>(kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?) // com.xemantic.json.schema/JsonSchemaBuilder.extensions.<set-extensions>|<set-extensions>(kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?){}[0]
+    final var format // com.xemantic.json.schema/JsonSchemaBuilder.format|{}format[0]
+        final fun <get-format>(): com.xemantic.json.schema/StringFormat? // com.xemantic.json.schema/JsonSchemaBuilder.format.<get-format>|<get-format>(){}[0]
+        final fun <set-format>(com.xemantic.json.schema/StringFormat?) // com.xemantic.json.schema/JsonSchemaBuilder.format.<set-format>|<set-format>(com.xemantic.json.schema.StringFormat?){}[0]
+    final var id // com.xemantic.json.schema/JsonSchemaBuilder.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.id.<get-id>|<get-id>(){}[0]
+        final fun <set-id>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.id.<set-id>|<set-id>(kotlin.String?){}[0]
+    final var ifSchema // com.xemantic.json.schema/JsonSchemaBuilder.ifSchema|{}ifSchema[0]
+        final fun <get-ifSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.ifSchema.<get-ifSchema>|<get-ifSchema>(){}[0]
+        final fun <set-ifSchema>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.ifSchema.<set-ifSchema>|<set-ifSchema>(com.xemantic.json.schema.Schema?){}[0]
+    final var items // com.xemantic.json.schema/JsonSchemaBuilder.items|{}items[0]
+        final fun <get-items>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.items.<get-items>|<get-items>(){}[0]
+        final fun <set-items>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.items.<set-items>|<set-items>(com.xemantic.json.schema.Schema?){}[0]
+    final var maxContains // com.xemantic.json.schema/JsonSchemaBuilder.maxContains|{}maxContains[0]
+        final fun <get-maxContains>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.maxContains.<get-maxContains>|<get-maxContains>(){}[0]
+        final fun <set-maxContains>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.maxContains.<set-maxContains>|<set-maxContains>(kotlin.Long?){}[0]
+    final var maxItems // com.xemantic.json.schema/JsonSchemaBuilder.maxItems|{}maxItems[0]
+        final fun <get-maxItems>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.maxItems.<get-maxItems>|<get-maxItems>(){}[0]
+        final fun <set-maxItems>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.maxItems.<set-maxItems>|<set-maxItems>(kotlin.Long?){}[0]
+    final var maxLength // com.xemantic.json.schema/JsonSchemaBuilder.maxLength|{}maxLength[0]
+        final fun <get-maxLength>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.maxLength.<get-maxLength>|<get-maxLength>(){}[0]
+        final fun <set-maxLength>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.maxLength.<set-maxLength>|<set-maxLength>(kotlin.Long?){}[0]
+    final var maxProperties // com.xemantic.json.schema/JsonSchemaBuilder.maxProperties|{}maxProperties[0]
+        final fun <get-maxProperties>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.maxProperties.<get-maxProperties>|<get-maxProperties>(){}[0]
+        final fun <set-maxProperties>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.maxProperties.<set-maxProperties>|<set-maxProperties>(kotlin.Long?){}[0]
+    final var maximum // com.xemantic.json.schema/JsonSchemaBuilder.maximum|{}maximum[0]
+        final fun <get-maximum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchemaBuilder.maximum.<get-maximum>|<get-maximum>(){}[0]
+        final fun <set-maximum>(com.xemantic.json.schema/JsonNumber?) // com.xemantic.json.schema/JsonSchemaBuilder.maximum.<set-maximum>|<set-maximum>(com.xemantic.json.schema.JsonNumber?){}[0]
+    final var minContains // com.xemantic.json.schema/JsonSchemaBuilder.minContains|{}minContains[0]
+        final fun <get-minContains>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.minContains.<get-minContains>|<get-minContains>(){}[0]
+        final fun <set-minContains>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.minContains.<set-minContains>|<set-minContains>(kotlin.Long?){}[0]
+    final var minItems // com.xemantic.json.schema/JsonSchemaBuilder.minItems|{}minItems[0]
+        final fun <get-minItems>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.minItems.<get-minItems>|<get-minItems>(){}[0]
+        final fun <set-minItems>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.minItems.<set-minItems>|<set-minItems>(kotlin.Long?){}[0]
+    final var minLength // com.xemantic.json.schema/JsonSchemaBuilder.minLength|{}minLength[0]
+        final fun <get-minLength>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.minLength.<get-minLength>|<get-minLength>(){}[0]
+        final fun <set-minLength>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.minLength.<set-minLength>|<set-minLength>(kotlin.Long?){}[0]
+    final var minProperties // com.xemantic.json.schema/JsonSchemaBuilder.minProperties|{}minProperties[0]
+        final fun <get-minProperties>(): kotlin/Long? // com.xemantic.json.schema/JsonSchemaBuilder.minProperties.<get-minProperties>|<get-minProperties>(){}[0]
+        final fun <set-minProperties>(kotlin/Long?) // com.xemantic.json.schema/JsonSchemaBuilder.minProperties.<set-minProperties>|<set-minProperties>(kotlin.Long?){}[0]
+    final var minimum // com.xemantic.json.schema/JsonSchemaBuilder.minimum|{}minimum[0]
+        final fun <get-minimum>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchemaBuilder.minimum.<get-minimum>|<get-minimum>(){}[0]
+        final fun <set-minimum>(com.xemantic.json.schema/JsonNumber?) // com.xemantic.json.schema/JsonSchemaBuilder.minimum.<set-minimum>|<set-minimum>(com.xemantic.json.schema.JsonNumber?){}[0]
+    final var multipleOf // com.xemantic.json.schema/JsonSchemaBuilder.multipleOf|{}multipleOf[0]
+        final fun <get-multipleOf>(): com.xemantic.json.schema/JsonNumber? // com.xemantic.json.schema/JsonSchemaBuilder.multipleOf.<get-multipleOf>|<get-multipleOf>(){}[0]
+        final fun <set-multipleOf>(com.xemantic.json.schema/JsonNumber?) // com.xemantic.json.schema/JsonSchemaBuilder.multipleOf.<set-multipleOf>|<set-multipleOf>(com.xemantic.json.schema.JsonNumber?){}[0]
+    final var not // com.xemantic.json.schema/JsonSchemaBuilder.not|{}not[0]
+        final fun <get-not>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.not.<get-not>|<get-not>(){}[0]
+        final fun <set-not>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.not.<set-not>|<set-not>(com.xemantic.json.schema.Schema?){}[0]
+    final var oneOf // com.xemantic.json.schema/JsonSchemaBuilder.oneOf|{}oneOf[0]
+        final fun <get-oneOf>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.oneOf.<get-oneOf>|<get-oneOf>(){}[0]
+        final fun <set-oneOf>(kotlin.collections/List<com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.oneOf.<set-oneOf>|<set-oneOf>(kotlin.collections.List<com.xemantic.json.schema.Schema>?){}[0]
+    final var pattern // com.xemantic.json.schema/JsonSchemaBuilder.pattern|{}pattern[0]
+        final fun <get-pattern>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.pattern.<get-pattern>|<get-pattern>(){}[0]
+        final fun <set-pattern>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.pattern.<set-pattern>|<set-pattern>(kotlin.String?){}[0]
+    final var patternProperties // com.xemantic.json.schema/JsonSchemaBuilder.patternProperties|{}patternProperties[0]
+        final fun <get-patternProperties>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.patternProperties.<get-patternProperties>|<get-patternProperties>(){}[0]
+        final fun <set-patternProperties>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.patternProperties.<set-patternProperties>|<set-patternProperties>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.Schema>?){}[0]
+    final var prefixItems // com.xemantic.json.schema/JsonSchemaBuilder.prefixItems|{}prefixItems[0]
+        final fun <get-prefixItems>(): kotlin.collections/List<com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.prefixItems.<get-prefixItems>|<get-prefixItems>(){}[0]
+        final fun <set-prefixItems>(kotlin.collections/List<com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.prefixItems.<set-prefixItems>|<set-prefixItems>(kotlin.collections.List<com.xemantic.json.schema.Schema>?){}[0]
+    final var properties // com.xemantic.json.schema/JsonSchemaBuilder.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>? // com.xemantic.json.schema/JsonSchemaBuilder.properties.<get-properties>|<get-properties>(){}[0]
+        final fun <set-properties>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/Schema>?) // com.xemantic.json.schema/JsonSchemaBuilder.properties.<set-properties>|<set-properties>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.Schema>?){}[0]
+    final var propertyNames // com.xemantic.json.schema/JsonSchemaBuilder.propertyNames|{}propertyNames[0]
+        final fun <get-propertyNames>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.propertyNames.<get-propertyNames>|<get-propertyNames>(){}[0]
+        final fun <set-propertyNames>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.propertyNames.<set-propertyNames>|<set-propertyNames>(com.xemantic.json.schema.Schema?){}[0]
+    final var readOnly // com.xemantic.json.schema/JsonSchemaBuilder.readOnly|{}readOnly[0]
+        final fun <get-readOnly>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchemaBuilder.readOnly.<get-readOnly>|<get-readOnly>(){}[0]
+        final fun <set-readOnly>(kotlin/Boolean?) // com.xemantic.json.schema/JsonSchemaBuilder.readOnly.<set-readOnly>|<set-readOnly>(kotlin.Boolean?){}[0]
+    final var ref // com.xemantic.json.schema/JsonSchemaBuilder.ref|{}ref[0]
+        final fun <get-ref>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.ref.<get-ref>|<get-ref>(){}[0]
+        final fun <set-ref>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.ref.<set-ref>|<set-ref>(kotlin.String?){}[0]
+    final var required // com.xemantic.json.schema/JsonSchemaBuilder.required|{}required[0]
+        final fun <get-required>(): kotlin.collections/List<kotlin/String>? // com.xemantic.json.schema/JsonSchemaBuilder.required.<get-required>|<get-required>(){}[0]
+        final fun <set-required>(kotlin.collections/List<kotlin/String>?) // com.xemantic.json.schema/JsonSchemaBuilder.required.<set-required>|<set-required>(kotlin.collections.List<kotlin.String>?){}[0]
+    final var schema // com.xemantic.json.schema/JsonSchemaBuilder.schema|{}schema[0]
+        final fun <get-schema>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.schema.<get-schema>|<get-schema>(){}[0]
+        final fun <set-schema>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.schema.<set-schema>|<set-schema>(kotlin.String?){}[0]
+    final var thenSchema // com.xemantic.json.schema/JsonSchemaBuilder.thenSchema|{}thenSchema[0]
+        final fun <get-thenSchema>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.thenSchema.<get-thenSchema>|<get-thenSchema>(){}[0]
+        final fun <set-thenSchema>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.thenSchema.<set-thenSchema>|<set-thenSchema>(com.xemantic.json.schema.Schema?){}[0]
+    final var title // com.xemantic.json.schema/JsonSchemaBuilder.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // com.xemantic.json.schema/JsonSchemaBuilder.title.<get-title>|<get-title>(){}[0]
+        final fun <set-title>(kotlin/String?) // com.xemantic.json.schema/JsonSchemaBuilder.title.<set-title>|<set-title>(kotlin.String?){}[0]
+    final var type // com.xemantic.json.schema/JsonSchemaBuilder.type|{}type[0]
+        final fun <get-type>(): kotlin.collections/Set<com.xemantic.json.schema/JsonType>? // com.xemantic.json.schema/JsonSchemaBuilder.type.<get-type>|<get-type>(){}[0]
+        final fun <set-type>(kotlin.collections/Set<com.xemantic.json.schema/JsonType>?) // com.xemantic.json.schema/JsonSchemaBuilder.type.<set-type>|<set-type>(kotlin.collections.Set<com.xemantic.json.schema.JsonType>?){}[0]
+    final var unevaluatedItems // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedItems|{}unevaluatedItems[0]
+        final fun <get-unevaluatedItems>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedItems.<get-unevaluatedItems>|<get-unevaluatedItems>(){}[0]
+        final fun <set-unevaluatedItems>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedItems.<set-unevaluatedItems>|<set-unevaluatedItems>(com.xemantic.json.schema.Schema?){}[0]
+    final var unevaluatedProperties // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedProperties|{}unevaluatedProperties[0]
+        final fun <get-unevaluatedProperties>(): com.xemantic.json.schema/Schema? // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedProperties.<get-unevaluatedProperties>|<get-unevaluatedProperties>(){}[0]
+        final fun <set-unevaluatedProperties>(com.xemantic.json.schema/Schema?) // com.xemantic.json.schema/JsonSchemaBuilder.unevaluatedProperties.<set-unevaluatedProperties>|<set-unevaluatedProperties>(com.xemantic.json.schema.Schema?){}[0]
+    final var uniqueItems // com.xemantic.json.schema/JsonSchemaBuilder.uniqueItems|{}uniqueItems[0]
+        final fun <get-uniqueItems>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchemaBuilder.uniqueItems.<get-uniqueItems>|<get-uniqueItems>(){}[0]
+        final fun <set-uniqueItems>(kotlin/Boolean?) // com.xemantic.json.schema/JsonSchemaBuilder.uniqueItems.<set-uniqueItems>|<set-uniqueItems>(kotlin.Boolean?){}[0]
+    final var unknownProperties // com.xemantic.json.schema/JsonSchemaBuilder.unknownProperties|{}unknownProperties[0]
+        final fun <get-unknownProperties>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>? // com.xemantic.json.schema/JsonSchemaBuilder.unknownProperties.<get-unknownProperties>|<get-unknownProperties>(){}[0]
+        final fun <set-unknownProperties>(kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?) // com.xemantic.json.schema/JsonSchemaBuilder.unknownProperties.<set-unknownProperties>|<set-unknownProperties>(kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?){}[0]
+    final var vocabulary // com.xemantic.json.schema/JsonSchemaBuilder.vocabulary|{}vocabulary[0]
+        final fun <get-vocabulary>(): kotlin.collections/Map<kotlin/String, kotlin/Boolean>? // com.xemantic.json.schema/JsonSchemaBuilder.vocabulary.<get-vocabulary>|<get-vocabulary>(){}[0]
+        final fun <set-vocabulary>(kotlin.collections/Map<kotlin/String, kotlin/Boolean>?) // com.xemantic.json.schema/JsonSchemaBuilder.vocabulary.<set-vocabulary>|<set-vocabulary>(kotlin.collections.Map<kotlin.String,kotlin.Boolean>?){}[0]
+    final var writeOnly // com.xemantic.json.schema/JsonSchemaBuilder.writeOnly|{}writeOnly[0]
+        final fun <get-writeOnly>(): kotlin/Boolean? // com.xemantic.json.schema/JsonSchemaBuilder.writeOnly.<get-writeOnly>|<get-writeOnly>(){}[0]
+        final fun <set-writeOnly>(kotlin/Boolean?) // com.xemantic.json.schema/JsonSchemaBuilder.writeOnly.<set-writeOnly>|<set-writeOnly>(kotlin.Boolean?){}[0]
+}
+
+final class com.xemantic.json.schema/SchemaDiagnostic { // com.xemantic.json.schema/SchemaDiagnostic|null[0]
+    final val keyword // com.xemantic.json.schema/SchemaDiagnostic.keyword|{}keyword[0]
+        final fun <get-keyword>(): kotlin/String // com.xemantic.json.schema/SchemaDiagnostic.keyword.<get-keyword>|<get-keyword>(){}[0]
+    final val kind // com.xemantic.json.schema/SchemaDiagnostic.kind|{}kind[0]
+        final fun <get-kind>(): com.xemantic.json.schema/SchemaDiagnosticKind // com.xemantic.json.schema/SchemaDiagnostic.kind.<get-kind>|<get-kind>(){}[0]
+    final val message // com.xemantic.json.schema/SchemaDiagnostic.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.xemantic.json.schema/SchemaDiagnostic.message.<get-message>|<get-message>(){}[0]
+    final val pointer // com.xemantic.json.schema/SchemaDiagnostic.pointer|{}pointer[0]
+        final fun <get-pointer>(): kotlin/String // com.xemantic.json.schema/SchemaDiagnostic.pointer.<get-pointer>|<get-pointer>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/SchemaDiagnostic.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.json.schema/SchemaDiagnostic.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.json.schema/SchemaDiagnostic.toString|toString(){}[0]
+}
+
+final class com.xemantic.json.schema/SchemaDiagnosticBuilder { // com.xemantic.json.schema/SchemaDiagnosticBuilder|null[0]
+    final var keyword // com.xemantic.json.schema/SchemaDiagnosticBuilder.keyword|{}keyword[0]
+        final fun <get-keyword>(): kotlin/String? // com.xemantic.json.schema/SchemaDiagnosticBuilder.keyword.<get-keyword>|<get-keyword>(){}[0]
+        final fun <set-keyword>(kotlin/String?) // com.xemantic.json.schema/SchemaDiagnosticBuilder.keyword.<set-keyword>|<set-keyword>(kotlin.String?){}[0]
+    final var kind // com.xemantic.json.schema/SchemaDiagnosticBuilder.kind|{}kind[0]
+        final fun <get-kind>(): com.xemantic.json.schema/SchemaDiagnosticKind? // com.xemantic.json.schema/SchemaDiagnosticBuilder.kind.<get-kind>|<get-kind>(){}[0]
+        final fun <set-kind>(com.xemantic.json.schema/SchemaDiagnosticKind?) // com.xemantic.json.schema/SchemaDiagnosticBuilder.kind.<set-kind>|<set-kind>(com.xemantic.json.schema.SchemaDiagnosticKind?){}[0]
+    final var message // com.xemantic.json.schema/SchemaDiagnosticBuilder.message|{}message[0]
+        final fun <get-message>(): kotlin/String? // com.xemantic.json.schema/SchemaDiagnosticBuilder.message.<get-message>|<get-message>(){}[0]
+        final fun <set-message>(kotlin/String?) // com.xemantic.json.schema/SchemaDiagnosticBuilder.message.<set-message>|<set-message>(kotlin.String?){}[0]
+    final var pointer // com.xemantic.json.schema/SchemaDiagnosticBuilder.pointer|{}pointer[0]
+        final fun <get-pointer>(): kotlin/String? // com.xemantic.json.schema/SchemaDiagnosticBuilder.pointer.<get-pointer>|<get-pointer>(){}[0]
+        final fun <set-pointer>(kotlin/String?) // com.xemantic.json.schema/SchemaDiagnosticBuilder.pointer.<set-pointer>|<set-pointer>(kotlin.String?){}[0]
+}
+
+final value class com.xemantic.json.schema/JsonNumber { // com.xemantic.json.schema/JsonNumber|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema/JsonNumber.<init>|<init>(kotlin.String){}[0]
+
+    final val literal // com.xemantic.json.schema/JsonNumber.literal|{}literal[0]
+        final fun <get-literal>(): kotlin/String // com.xemantic.json.schema/JsonNumber.literal.<get-literal>|<get-literal>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonNumber.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonNumber.hashCode|hashCode(){}[0]
+    final fun toDouble(): kotlin/Double // com.xemantic.json.schema/JsonNumber.toDouble|toDouble(){}[0]
+    final fun toIntOrNull(): kotlin/Int? // com.xemantic.json.schema/JsonNumber.toIntOrNull|toIntOrNull(){}[0]
+    final fun toLongOrNull(): kotlin/Long? // com.xemantic.json.schema/JsonNumber.toLongOrNull|toLongOrNull(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.json.schema/JsonNumber.toString|toString(){}[0]
+
+    final object Companion { // com.xemantic.json.schema/JsonNumber.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.json.schema/JsonNumber> // com.xemantic.json.schema/JsonNumber.Companion.serializer|serializer(){}[0]
+    }
+}
+
+sealed class com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType|null[0]
+    final val name // com.xemantic.json.schema/JsonType.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.json.schema/JsonType.name.<get-name>|<get-name>(){}[0]
+
+    final fun toString(): kotlin/String // com.xemantic.json.schema/JsonType.toString|toString(){}[0]
+
+    final class Unknown : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Unknown|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Unknown.hashCode|hashCode(){}[0]
+    }
+
+    final object Array : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Array|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Array.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Array.hashCode|hashCode(){}[0]
+    }
+
+    final object Boolean : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Boolean|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Boolean.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Boolean.hashCode|hashCode(){}[0]
+    }
+
+    final object Companion { // com.xemantic.json.schema/JsonType.Companion|null[0]
+        final fun of(kotlin/String): com.xemantic.json.schema/JsonType // com.xemantic.json.schema/JsonType.Companion.of|of(kotlin.String){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.json.schema/JsonType> // com.xemantic.json.schema/JsonType.Companion.serializer|serializer(){}[0]
+    }
+
+    final object Integer : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Integer|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Integer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Integer.hashCode|hashCode(){}[0]
+    }
+
+    final object Null : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Null|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Null.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Null.hashCode|hashCode(){}[0]
+    }
+
+    final object Number : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Number|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Number.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Number.hashCode|hashCode(){}[0]
+    }
+
+    final object Object : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.Object|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.Object.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.Object.hashCode|hashCode(){}[0]
+    }
+
+    final object String : com.xemantic.json.schema/JsonType { // com.xemantic.json.schema/JsonType.String|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/JsonType.String.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/JsonType.String.hashCode|hashCode(){}[0]
+    }
+}
+
+sealed class com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat|null[0]
+    final val name // com.xemantic.json.schema/StringFormat.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.json.schema/StringFormat.name.<get-name>|<get-name>(){}[0]
+
+    final fun toString(): kotlin/String // com.xemantic.json.schema/StringFormat.toString|toString(){}[0]
+
+    final class Unknown : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Unknown|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Unknown.hashCode|hashCode(){}[0]
+    }
+
+    final object Binary : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Binary|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Binary.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Binary.hashCode|hashCode(){}[0]
+    }
+
+    final object Color : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Color|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Color.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Color.hashCode|hashCode(){}[0]
+    }
+
+    final object Companion { // com.xemantic.json.schema/StringFormat.Companion|null[0]
+        final fun of(kotlin/String): com.xemantic.json.schema/StringFormat // com.xemantic.json.schema/StringFormat.Companion.of|of(kotlin.String){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.json.schema/StringFormat> // com.xemantic.json.schema/StringFormat.Companion.serializer|serializer(){}[0]
+    }
+
+    final object CountryCode : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.CountryCode|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.CountryCode.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.CountryCode.hashCode|hashCode(){}[0]
+    }
+
+    final object CreditCard : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.CreditCard|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.CreditCard.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.CreditCard.hashCode|hashCode(){}[0]
+    }
+
+    final object Currency : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Currency|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Currency.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Currency.hashCode|hashCode(){}[0]
+    }
+
+    final object Date : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Date|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Date.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Date.hashCode|hashCode(){}[0]
+    }
+
+    final object DateTime : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.DateTime|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.DateTime.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.DateTime.hashCode|hashCode(){}[0]
+    }
+
+    final object Duration : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Duration|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Duration.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Duration.hashCode|hashCode(){}[0]
+    }
+
+    final object Email : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Email|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Email.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Email.hashCode|hashCode(){}[0]
+    }
+
+    final object Hostname : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Hostname|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Hostname.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Hostname.hashCode|hashCode(){}[0]
+    }
+
+    final object IdnEmail : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.IdnEmail|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.IdnEmail.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.IdnEmail.hashCode|hashCode(){}[0]
+    }
+
+    final object IdnHostname : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.IdnHostname|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.IdnHostname.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.IdnHostname.hashCode|hashCode(){}[0]
+    }
+
+    final object Ipv4 : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Ipv4|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Ipv4.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Ipv4.hashCode|hashCode(){}[0]
+    }
+
+    final object Ipv6 : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Ipv6|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Ipv6.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Ipv6.hashCode|hashCode(){}[0]
+    }
+
+    final object Iri : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Iri|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Iri.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Iri.hashCode|hashCode(){}[0]
+    }
+
+    final object IriReference : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.IriReference|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.IriReference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.IriReference.hashCode|hashCode(){}[0]
+    }
+
+    final object Isbn : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Isbn|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Isbn.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Isbn.hashCode|hashCode(){}[0]
+    }
+
+    final object JsonPointer : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.JsonPointer|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.JsonPointer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.JsonPointer.hashCode|hashCode(){}[0]
+    }
+
+    final object LanguageCode : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.LanguageCode|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.LanguageCode.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.LanguageCode.hashCode|hashCode(){}[0]
+    }
+
+    final object Md5 : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Md5|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Md5.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Md5.hashCode|hashCode(){}[0]
+    }
+
+    final object Phone : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Phone|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Phone.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Phone.hashCode|hashCode(){}[0]
+    }
+
+    final object Regex : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Regex|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Regex.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Regex.hashCode|hashCode(){}[0]
+    }
+
+    final object RelativeJsonPointer : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.RelativeJsonPointer|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.RelativeJsonPointer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.RelativeJsonPointer.hashCode|hashCode(){}[0]
+    }
+
+    final object Sha1 : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Sha1|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Sha1.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Sha1.hashCode|hashCode(){}[0]
+    }
+
+    final object Sha256 : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Sha256|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Sha256.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Sha256.hashCode|hashCode(){}[0]
+    }
+
+    final object Time : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Time|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Time.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Time.hashCode|hashCode(){}[0]
+    }
+
+    final object Uri : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Uri|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Uri.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Uri.hashCode|hashCode(){}[0]
+    }
+
+    final object UriReference : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.UriReference|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.UriReference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.UriReference.hashCode|hashCode(){}[0]
+    }
+
+    final object UriTemplate : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.UriTemplate|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.UriTemplate.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.UriTemplate.hashCode|hashCode(){}[0]
+    }
+
+    final object Uuid : com.xemantic.json.schema/StringFormat { // com.xemantic.json.schema/StringFormat.Uuid|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema/StringFormat.Uuid.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.json.schema/StringFormat.Uuid.hashCode|hashCode(){}[0]
+    }
+}
+
+final object com.xemantic.json.schema/JsonValueSerializer : kotlinx.serialization/KSerializer<kotlinx.serialization.json/JsonElement> { // com.xemantic.json.schema/JsonValueSerializer|null[0]
+    final val descriptor // com.xemantic.json.schema/JsonValueSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.json.schema/JsonValueSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlinx.serialization.json/JsonElement // com.xemantic.json.schema/JsonValueSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlinx.serialization.json/JsonElement) // com.xemantic.json.schema/JsonValueSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlinx.serialization.json.JsonElement){}[0]
+}
+
+final object com.xemantic.json.schema/StrictBooleanSerializer : kotlinx.serialization/KSerializer<kotlin/Boolean> { // com.xemantic.json.schema/StrictBooleanSerializer|null[0]
+    final val descriptor // com.xemantic.json.schema/StrictBooleanSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.json.schema/StrictBooleanSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin/Boolean // com.xemantic.json.schema/StrictBooleanSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin/Boolean) // com.xemantic.json.schema/StrictBooleanSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.Boolean){}[0]
+}
+
+final object com.xemantic.json.schema/StrictLongSerializer : kotlinx.serialization/KSerializer<kotlin/Long> { // com.xemantic.json.schema/StrictLongSerializer|null[0]
+    final val descriptor // com.xemantic.json.schema/StrictLongSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.json.schema/StrictLongSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin/Long // com.xemantic.json.schema/StrictLongSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin/Long) // com.xemantic.json.schema/StrictLongSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.Long){}[0]
+}
+
+final object com.xemantic.json.schema/StrictStringSerializer : kotlinx.serialization/KSerializer<kotlin/String> { // com.xemantic.json.schema/StrictStringSerializer|null[0]
+    final val descriptor // com.xemantic.json.schema/StrictStringSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.json.schema/StrictStringSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin/String // com.xemantic.json.schema/StrictStringSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin/String) // com.xemantic.json.schema/StrictStringSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.String){}[0]
+}
+
+final fun (com.xemantic.json.schema/JsonSchema).com.xemantic.json.schema/copy(kotlin/Function1<com.xemantic.json.schema/JsonSchemaBuilder, kotlin/Unit>): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema/copy|copy@com.xemantic.json.schema.JsonSchema(kotlin.Function1<com.xemantic.json.schema.JsonSchemaBuilder,kotlin.Unit>){}[0]
+final fun (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/enum(kotlin/Array<out kotlin/String>...) // com.xemantic.json.schema/enum|enum@com.xemantic.json.schema.JsonSchemaBuilder(kotlin.Array<out|kotlin.String>...){}[0]
+final fun (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/properties(kotlin/Array<out kotlin/Pair<kotlin/String, com.xemantic.json.schema/Schema>>...) // com.xemantic.json.schema/properties|properties@com.xemantic.json.schema.JsonSchemaBuilder(kotlin.Array<out|kotlin.Pair<kotlin.String,com.xemantic.json.schema.Schema>>...){}[0]
+final fun (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/required(kotlin/Array<out kotlin/String>...) // com.xemantic.json.schema/required|required@com.xemantic.json.schema.JsonSchemaBuilder(kotlin.Array<out|kotlin.String>...){}[0]
+final fun (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/type(com.xemantic.json.schema/JsonType, kotlin/Array<out com.xemantic.json.schema/JsonType>...) // com.xemantic.json.schema/type|type@com.xemantic.json.schema.JsonSchemaBuilder(com.xemantic.json.schema.JsonType;kotlin.Array<out|com.xemantic.json.schema.JsonType>...){}[0]
+final fun (com.xemantic.json.schema/Schema).com.xemantic.json.schema/diagnostics(kotlin.collections/List<com.xemantic.json.schema/SchemaKeyword<*>> = ...): kotlin.collections/List<com.xemantic.json.schema/SchemaDiagnostic> // com.xemantic.json.schema/diagnostics|diagnostics@com.xemantic.json.schema.Schema(kotlin.collections.List<com.xemantic.json.schema.SchemaKeyword<*>>){}[0]
+final fun (com.xemantic.json.schema/SchemaDiagnostic).com.xemantic.json.schema/copy(kotlin/Function1<com.xemantic.json.schema/SchemaDiagnosticBuilder, kotlin/Unit>): com.xemantic.json.schema/SchemaDiagnostic // com.xemantic.json.schema/copy|copy@com.xemantic.json.schema.SchemaDiagnostic(kotlin.Function1<com.xemantic.json.schema.SchemaDiagnosticBuilder,kotlin.Unit>){}[0]
+final fun (kotlin/String).com.xemantic.json.schema/escapeJsonPointer(): kotlin/String // com.xemantic.json.schema/escapeJsonPointer|escapeJsonPointer@kotlin.String(){}[0]
+final fun (kotlinx.serialization.encoding/Decoder).com.xemantic.json.schema/asJsonDecoder(): kotlinx.serialization.json/JsonDecoder // com.xemantic.json.schema/asJsonDecoder|asJsonDecoder@kotlinx.serialization.encoding.Decoder(){}[0]
+final fun (kotlinx.serialization.encoding/Encoder).com.xemantic.json.schema/asJsonEncoder(): kotlinx.serialization.json/JsonEncoder // com.xemantic.json.schema/asJsonEncoder|asJsonEncoder@kotlinx.serialization.encoding.Encoder(){}[0]
+final fun (kotlinx.serialization.json/JsonElement).com.xemantic.json.schema/asBooleanOrNull(): kotlin/Boolean? // com.xemantic.json.schema/asBooleanOrNull|asBooleanOrNull@kotlinx.serialization.json.JsonElement(){}[0]
+final fun (kotlinx.serialization.json/JsonElement).com.xemantic.json.schema/keepingNumbers(): kotlinx.serialization.json/JsonElement // com.xemantic.json.schema/keepingNumbers|keepingNumbers@kotlinx.serialization.json.JsonElement(){}[0]
+final fun <#A: kotlin/Any> (com.xemantic.json.schema/JsonSchema).com.xemantic.json.schema/get(com.xemantic.json.schema/SchemaKeyword<#A>): #A? // com.xemantic.json.schema/get|get@com.xemantic.json.schema.JsonSchema(com.xemantic.json.schema.SchemaKeyword<0:0>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/get(com.xemantic.json.schema/SchemaKeyword<#A>): #A? // com.xemantic.json.schema/get|get@com.xemantic.json.schema.JsonSchemaBuilder(com.xemantic.json.schema.SchemaKeyword<0:0>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> (com.xemantic.json.schema/JsonSchemaBuilder).com.xemantic.json.schema/set(com.xemantic.json.schema/SchemaKeyword<#A>, #A?) // com.xemantic.json.schema/set|set@com.xemantic.json.schema.JsonSchemaBuilder(com.xemantic.json.schema.SchemaKeyword<0:0>;0:0?){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.xemantic.json.schema/SchemaKeyword(kotlin/String, kotlinx.serialization/KSerializer<#A>): com.xemantic.json.schema/SchemaKeyword<#A> // com.xemantic.json.schema/SchemaKeyword|SchemaKeyword(kotlin.String;kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any>}[0]
+final fun com.xemantic.json.schema/JsonNumber(kotlin/Double): com.xemantic.json.schema/JsonNumber // com.xemantic.json.schema/JsonNumber|JsonNumber(kotlin.Double){}[0]
+final fun com.xemantic.json.schema/JsonNumber(kotlin/Int): com.xemantic.json.schema/JsonNumber // com.xemantic.json.schema/JsonNumber|JsonNumber(kotlin.Int){}[0]
+final fun com.xemantic.json.schema/JsonNumber(kotlin/Long): com.xemantic.json.schema/JsonNumber // com.xemantic.json.schema/JsonNumber|JsonNumber(kotlin.Long){}[0]
+final fun com.xemantic.json.schema/JsonSchema(com.xemantic.json.schema/JsonType, kotlin/Array<out com.xemantic.json.schema/JsonType>..., kotlin/Function1<com.xemantic.json.schema/JsonSchemaBuilder, kotlin/Unit> = ...): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema/JsonSchema|JsonSchema(com.xemantic.json.schema.JsonType;kotlin.Array<out|com.xemantic.json.schema.JsonType>...;kotlin.Function1<com.xemantic.json.schema.JsonSchemaBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema/JsonSchema(kotlin/Function1<com.xemantic.json.schema/JsonSchemaBuilder, kotlin/Unit>): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema/JsonSchema|JsonSchema(kotlin.Function1<com.xemantic.json.schema.JsonSchemaBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema/SchemaDiagnostic(kotlin/Function1<com.xemantic.json.schema/SchemaDiagnosticBuilder, kotlin/Unit>): com.xemantic.json.schema/SchemaDiagnostic // com.xemantic.json.schema/SchemaDiagnostic|SchemaDiagnostic(kotlin.Function1<com.xemantic.json.schema.SchemaDiagnosticBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema/unknownPropertyDiagnostics(kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement>?, com.xemantic.json.schema/ObjectCodec<*, *>, kotlin/String): kotlin.collections/List<com.xemantic.json.schema/SchemaDiagnostic> // com.xemantic.json.schema/unknownPropertyDiagnostics|unknownPropertyDiagnostics(kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>?;com.xemantic.json.schema.ObjectCodec<*,*>;kotlin.String){}[0]
