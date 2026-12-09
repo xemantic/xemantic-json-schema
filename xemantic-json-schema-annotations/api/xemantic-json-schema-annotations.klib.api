@@ -1,0 +1,257 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.json:xemantic-json-schema-annotations>
+open annotation class com.xemantic.json.schema.annotation/ContentMediaType : kotlin/Annotation { // com.xemantic.json.schema.annotation/ContentMediaType|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/ContentMediaType.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/ContentMediaType.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/ContentMediaType.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Default : kotlin/Annotation { // com.xemantic.json.schema.annotation/Default|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Default.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Default.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Default.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Description : kotlin/Annotation { // com.xemantic.json.schema.annotation/Description|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Description.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Description.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Description.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Encoding : kotlin/Annotation { // com.xemantic.json.schema.annotation/Encoding|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Encoding.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Encoding.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.value.<get-value>|<get-value>(){}[0]
+
+    final object Companion { // com.xemantic.json.schema.annotation/Encoding.Companion|null[0]
+        final const val BASE16 // com.xemantic.json.schema.annotation/Encoding.Companion.BASE16|{}BASE16[0]
+            final fun <get-BASE16>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.BASE16.<get-BASE16>|<get-BASE16>(){}[0]
+        final const val BASE32 // com.xemantic.json.schema.annotation/Encoding.Companion.BASE32|{}BASE32[0]
+            final fun <get-BASE32>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.BASE32.<get-BASE32>|<get-BASE32>(){}[0]
+        final const val BASE64 // com.xemantic.json.schema.annotation/Encoding.Companion.BASE64|{}BASE64[0]
+            final fun <get-BASE64>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.BASE64.<get-BASE64>|<get-BASE64>(){}[0]
+        final const val BASE64URL // com.xemantic.json.schema.annotation/Encoding.Companion.BASE64URL|{}BASE64URL[0]
+            final fun <get-BASE64URL>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.BASE64URL.<get-BASE64URL>|<get-BASE64URL>(){}[0]
+        final const val BINARY // com.xemantic.json.schema.annotation/Encoding.Companion.BINARY|{}BINARY[0]
+            final fun <get-BINARY>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.BINARY.<get-BINARY>|<get-BINARY>(){}[0]
+        final const val EIGHT_BIT // com.xemantic.json.schema.annotation/Encoding.Companion.EIGHT_BIT|{}EIGHT_BIT[0]
+            final fun <get-EIGHT_BIT>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.EIGHT_BIT.<get-EIGHT_BIT>|<get-EIGHT_BIT>(){}[0]
+        final const val QUOTED_PRINTABLE // com.xemantic.json.schema.annotation/Encoding.Companion.QUOTED_PRINTABLE|{}QUOTED_PRINTABLE[0]
+            final fun <get-QUOTED_PRINTABLE>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.QUOTED_PRINTABLE.<get-QUOTED_PRINTABLE>|<get-QUOTED_PRINTABLE>(){}[0]
+        final const val SEVEN_BIT // com.xemantic.json.schema.annotation/Encoding.Companion.SEVEN_BIT|{}SEVEN_BIT[0]
+            final fun <get-SEVEN_BIT>(): kotlin/String // com.xemantic.json.schema.annotation/Encoding.Companion.SEVEN_BIT.<get-SEVEN_BIT>|<get-SEVEN_BIT>(){}[0]
+    }
+}
+
+open annotation class com.xemantic.json.schema.annotation/Examples : kotlin/Annotation { // com.xemantic.json.schema.annotation/Examples|null[0]
+    constructor <init>(kotlin/Array<out kotlin/String>...) // com.xemantic.json.schema.annotation/Examples.<init>|<init>(kotlin.Array<out|kotlin.String>...){}[0]
+
+    final val values // com.xemantic.json.schema.annotation/Examples.values|{}values[0]
+        final fun <get-values>(): kotlin/Array<out kotlin/String> // com.xemantic.json.schema.annotation/Examples.values.<get-values>|<get-values>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Format : kotlin/Annotation { // com.xemantic.json.schema.annotation/Format|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Format.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Format.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Format.value.<get-value>|<get-value>(){}[0]
+
+    final object Companion { // com.xemantic.json.schema.annotation/Format.Companion|null[0]
+        final const val BINARY // com.xemantic.json.schema.annotation/Format.Companion.BINARY|{}BINARY[0]
+            final fun <get-BINARY>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.BINARY.<get-BINARY>|<get-BINARY>(){}[0]
+        final const val COLOR // com.xemantic.json.schema.annotation/Format.Companion.COLOR|{}COLOR[0]
+            final fun <get-COLOR>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.COLOR.<get-COLOR>|<get-COLOR>(){}[0]
+        final const val COUNTRY_CODE // com.xemantic.json.schema.annotation/Format.Companion.COUNTRY_CODE|{}COUNTRY_CODE[0]
+            final fun <get-COUNTRY_CODE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.COUNTRY_CODE.<get-COUNTRY_CODE>|<get-COUNTRY_CODE>(){}[0]
+        final const val CREDIT_CARD // com.xemantic.json.schema.annotation/Format.Companion.CREDIT_CARD|{}CREDIT_CARD[0]
+            final fun <get-CREDIT_CARD>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.CREDIT_CARD.<get-CREDIT_CARD>|<get-CREDIT_CARD>(){}[0]
+        final const val CURRENCY // com.xemantic.json.schema.annotation/Format.Companion.CURRENCY|{}CURRENCY[0]
+            final fun <get-CURRENCY>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.CURRENCY.<get-CURRENCY>|<get-CURRENCY>(){}[0]
+        final const val DATE // com.xemantic.json.schema.annotation/Format.Companion.DATE|{}DATE[0]
+            final fun <get-DATE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.DATE.<get-DATE>|<get-DATE>(){}[0]
+        final const val DATE_TIME // com.xemantic.json.schema.annotation/Format.Companion.DATE_TIME|{}DATE_TIME[0]
+            final fun <get-DATE_TIME>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.DATE_TIME.<get-DATE_TIME>|<get-DATE_TIME>(){}[0]
+        final const val DURATION // com.xemantic.json.schema.annotation/Format.Companion.DURATION|{}DURATION[0]
+            final fun <get-DURATION>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.DURATION.<get-DURATION>|<get-DURATION>(){}[0]
+        final const val EMAIL // com.xemantic.json.schema.annotation/Format.Companion.EMAIL|{}EMAIL[0]
+            final fun <get-EMAIL>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.EMAIL.<get-EMAIL>|<get-EMAIL>(){}[0]
+        final const val HOSTNAME // com.xemantic.json.schema.annotation/Format.Companion.HOSTNAME|{}HOSTNAME[0]
+            final fun <get-HOSTNAME>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.HOSTNAME.<get-HOSTNAME>|<get-HOSTNAME>(){}[0]
+        final const val IDN_EMAIL // com.xemantic.json.schema.annotation/Format.Companion.IDN_EMAIL|{}IDN_EMAIL[0]
+            final fun <get-IDN_EMAIL>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IDN_EMAIL.<get-IDN_EMAIL>|<get-IDN_EMAIL>(){}[0]
+        final const val IDN_HOSTNAME // com.xemantic.json.schema.annotation/Format.Companion.IDN_HOSTNAME|{}IDN_HOSTNAME[0]
+            final fun <get-IDN_HOSTNAME>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IDN_HOSTNAME.<get-IDN_HOSTNAME>|<get-IDN_HOSTNAME>(){}[0]
+        final const val IPV4 // com.xemantic.json.schema.annotation/Format.Companion.IPV4|{}IPV4[0]
+            final fun <get-IPV4>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IPV4.<get-IPV4>|<get-IPV4>(){}[0]
+        final const val IPV6 // com.xemantic.json.schema.annotation/Format.Companion.IPV6|{}IPV6[0]
+            final fun <get-IPV6>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IPV6.<get-IPV6>|<get-IPV6>(){}[0]
+        final const val IRI // com.xemantic.json.schema.annotation/Format.Companion.IRI|{}IRI[0]
+            final fun <get-IRI>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IRI.<get-IRI>|<get-IRI>(){}[0]
+        final const val IRI_REFERENCE // com.xemantic.json.schema.annotation/Format.Companion.IRI_REFERENCE|{}IRI_REFERENCE[0]
+            final fun <get-IRI_REFERENCE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.IRI_REFERENCE.<get-IRI_REFERENCE>|<get-IRI_REFERENCE>(){}[0]
+        final const val ISBN // com.xemantic.json.schema.annotation/Format.Companion.ISBN|{}ISBN[0]
+            final fun <get-ISBN>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.ISBN.<get-ISBN>|<get-ISBN>(){}[0]
+        final const val JSON_POINTER // com.xemantic.json.schema.annotation/Format.Companion.JSON_POINTER|{}JSON_POINTER[0]
+            final fun <get-JSON_POINTER>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.JSON_POINTER.<get-JSON_POINTER>|<get-JSON_POINTER>(){}[0]
+        final const val LANGUAGE_CODE // com.xemantic.json.schema.annotation/Format.Companion.LANGUAGE_CODE|{}LANGUAGE_CODE[0]
+            final fun <get-LANGUAGE_CODE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.LANGUAGE_CODE.<get-LANGUAGE_CODE>|<get-LANGUAGE_CODE>(){}[0]
+        final const val MD5 // com.xemantic.json.schema.annotation/Format.Companion.MD5|{}MD5[0]
+            final fun <get-MD5>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.MD5.<get-MD5>|<get-MD5>(){}[0]
+        final const val PHONE // com.xemantic.json.schema.annotation/Format.Companion.PHONE|{}PHONE[0]
+            final fun <get-PHONE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.PHONE.<get-PHONE>|<get-PHONE>(){}[0]
+        final const val REGEX // com.xemantic.json.schema.annotation/Format.Companion.REGEX|{}REGEX[0]
+            final fun <get-REGEX>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.REGEX.<get-REGEX>|<get-REGEX>(){}[0]
+        final const val RELATIVE_JSON_POINTER // com.xemantic.json.schema.annotation/Format.Companion.RELATIVE_JSON_POINTER|{}RELATIVE_JSON_POINTER[0]
+            final fun <get-RELATIVE_JSON_POINTER>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.RELATIVE_JSON_POINTER.<get-RELATIVE_JSON_POINTER>|<get-RELATIVE_JSON_POINTER>(){}[0]
+        final const val SHA1 // com.xemantic.json.schema.annotation/Format.Companion.SHA1|{}SHA1[0]
+            final fun <get-SHA1>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.SHA1.<get-SHA1>|<get-SHA1>(){}[0]
+        final const val SHA256 // com.xemantic.json.schema.annotation/Format.Companion.SHA256|{}SHA256[0]
+            final fun <get-SHA256>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.SHA256.<get-SHA256>|<get-SHA256>(){}[0]
+        final const val TIME // com.xemantic.json.schema.annotation/Format.Companion.TIME|{}TIME[0]
+            final fun <get-TIME>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.TIME.<get-TIME>|<get-TIME>(){}[0]
+        final const val URI // com.xemantic.json.schema.annotation/Format.Companion.URI|{}URI[0]
+            final fun <get-URI>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.URI.<get-URI>|<get-URI>(){}[0]
+        final const val URI_REFERENCE // com.xemantic.json.schema.annotation/Format.Companion.URI_REFERENCE|{}URI_REFERENCE[0]
+            final fun <get-URI_REFERENCE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.URI_REFERENCE.<get-URI_REFERENCE>|<get-URI_REFERENCE>(){}[0]
+        final const val URI_TEMPLATE // com.xemantic.json.schema.annotation/Format.Companion.URI_TEMPLATE|{}URI_TEMPLATE[0]
+            final fun <get-URI_TEMPLATE>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.URI_TEMPLATE.<get-URI_TEMPLATE>|<get-URI_TEMPLATE>(){}[0]
+        final const val UUID // com.xemantic.json.schema.annotation/Format.Companion.UUID|{}UUID[0]
+            final fun <get-UUID>(): kotlin/String // com.xemantic.json.schema.annotation/Format.Companion.UUID.<get-UUID>|<get-UUID>(){}[0]
+    }
+}
+
+open annotation class com.xemantic.json.schema.annotation/ItemDescription : kotlin/Annotation { // com.xemantic.json.schema.annotation/ItemDescription|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/ItemDescription.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/ItemDescription.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/ItemDescription.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/ItemTitle : kotlin/Annotation { // com.xemantic.json.schema.annotation/ItemTitle|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/ItemTitle.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/ItemTitle.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/ItemTitle.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/KeyPattern : kotlin/Annotation { // com.xemantic.json.schema.annotation/KeyPattern|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/KeyPattern.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/KeyPattern.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/KeyPattern.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Max : kotlin/Annotation { // com.xemantic.json.schema.annotation/Max|null[0]
+    constructor <init>(kotlin/String, kotlin/Boolean = ...) // com.xemantic.json.schema.annotation/Max.<init>|<init>(kotlin.String;kotlin.Boolean){}[0]
+
+    final val exclusive // com.xemantic.json.schema.annotation/Max.exclusive|{}exclusive[0]
+        final fun <get-exclusive>(): kotlin/Boolean // com.xemantic.json.schema.annotation/Max.exclusive.<get-exclusive>|<get-exclusive>(){}[0]
+    final val value // com.xemantic.json.schema.annotation/Max.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Max.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MaxItems : kotlin/Annotation { // com.xemantic.json.schema.annotation/MaxItems|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MaxItems.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MaxItems.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MaxItems.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MaxLength : kotlin/Annotation { // com.xemantic.json.schema.annotation/MaxLength|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MaxLength.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MaxLength.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MaxLength.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MaxProperties : kotlin/Annotation { // com.xemantic.json.schema.annotation/MaxProperties|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MaxProperties.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MaxProperties.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MaxProperties.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Min : kotlin/Annotation { // com.xemantic.json.schema.annotation/Min|null[0]
+    constructor <init>(kotlin/String, kotlin/Boolean = ...) // com.xemantic.json.schema.annotation/Min.<init>|<init>(kotlin.String;kotlin.Boolean){}[0]
+
+    final val exclusive // com.xemantic.json.schema.annotation/Min.exclusive|{}exclusive[0]
+        final fun <get-exclusive>(): kotlin/Boolean // com.xemantic.json.schema.annotation/Min.exclusive.<get-exclusive>|<get-exclusive>(){}[0]
+    final val value // com.xemantic.json.schema.annotation/Min.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Min.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MinItems : kotlin/Annotation { // com.xemantic.json.schema.annotation/MinItems|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MinItems.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MinItems.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MinItems.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MinLength : kotlin/Annotation { // com.xemantic.json.schema.annotation/MinLength|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MinLength.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MinLength.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MinLength.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MinProperties : kotlin/Annotation { // com.xemantic.json.schema.annotation/MinProperties|null[0]
+    constructor <init>(kotlin/Long) // com.xemantic.json.schema.annotation/MinProperties.<init>|<init>(kotlin.Long){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MinProperties.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.xemantic.json.schema.annotation/MinProperties.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/MultipleOf : kotlin/Annotation { // com.xemantic.json.schema.annotation/MultipleOf|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/MultipleOf.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/MultipleOf.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/MultipleOf.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Pattern : kotlin/Annotation { // com.xemantic.json.schema.annotation/Pattern|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Pattern.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Pattern.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Pattern.value.<get-value>|<get-value>(){}[0]
+
+    final object Companion { // com.xemantic.json.schema.annotation/Pattern.Companion|null[0]
+        final const val DECIMAL_REGEX // com.xemantic.json.schema.annotation/Pattern.Companion.DECIMAL_REGEX|{}DECIMAL_REGEX[0]
+            final fun <get-DECIMAL_REGEX>(): kotlin/String // com.xemantic.json.schema.annotation/Pattern.Companion.DECIMAL_REGEX.<get-DECIMAL_REGEX>|<get-DECIMAL_REGEX>(){}[0]
+
+        final val DECIMAL // com.xemantic.json.schema.annotation/Pattern.Companion.DECIMAL|{}DECIMAL[0]
+            final fun <get-DECIMAL>(): com.xemantic.json.schema.annotation/Pattern // com.xemantic.json.schema.annotation/Pattern.Companion.DECIMAL.<get-DECIMAL>|<get-DECIMAL>(){}[0]
+    }
+}
+
+open annotation class com.xemantic.json.schema.annotation/ReadOnly : kotlin/Annotation { // com.xemantic.json.schema.annotation/ReadOnly|null[0]
+    constructor <init>() // com.xemantic.json.schema.annotation/ReadOnly.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/SchemaDeprecated : kotlin/Annotation { // com.xemantic.json.schema.annotation/SchemaDeprecated|null[0]
+    constructor <init>() // com.xemantic.json.schema.annotation/SchemaDeprecated.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/Title : kotlin/Annotation { // com.xemantic.json.schema.annotation/Title|null[0]
+    constructor <init>(kotlin/String) // com.xemantic.json.schema.annotation/Title.<init>|<init>(kotlin.String){}[0]
+
+    final val value // com.xemantic.json.schema.annotation/Title.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.xemantic.json.schema.annotation/Title.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/UniqueItems : kotlin/Annotation { // com.xemantic.json.schema.annotation/UniqueItems|null[0]
+    constructor <init>() // com.xemantic.json.schema.annotation/UniqueItems.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.json.schema.annotation/WriteOnly : kotlin/Annotation { // com.xemantic.json.schema.annotation/WriteOnly|null[0]
+    constructor <init>() // com.xemantic.json.schema.annotation/WriteOnly.<init>|<init>(){}[0]
+}

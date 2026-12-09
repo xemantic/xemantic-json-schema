@@ -1,0 +1,305 @@
+public abstract interface annotation class com/xemantic/json/schema/annotation/ContentMediaType : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/ContentMediaType$Impl : com/xemantic/json/schema/annotation/ContentMediaType {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Default : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Default$Impl : com/xemantic/json/schema/annotation/Default {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Description : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Description$Impl : com/xemantic/json/schema/annotation/Description {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Encoding : java/lang/annotation/Annotation {
+	public static final field BASE16 Ljava/lang/String;
+	public static final field BASE32 Ljava/lang/String;
+	public static final field BASE64 Ljava/lang/String;
+	public static final field BASE64URL Ljava/lang/String;
+	public static final field BINARY Ljava/lang/String;
+	public static final field Companion Lcom/xemantic/json/schema/annotation/Encoding$Companion;
+	public static final field EIGHT_BIT Ljava/lang/String;
+	public static final field QUOTED_PRINTABLE Ljava/lang/String;
+	public static final field SEVEN_BIT Ljava/lang/String;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/annotation/Encoding$Companion {
+	public static final field BASE16 Ljava/lang/String;
+	public static final field BASE32 Ljava/lang/String;
+	public static final field BASE64 Ljava/lang/String;
+	public static final field BASE64URL Ljava/lang/String;
+	public static final field BINARY Ljava/lang/String;
+	public static final field EIGHT_BIT Ljava/lang/String;
+	public static final field QUOTED_PRINTABLE Ljava/lang/String;
+	public static final field SEVEN_BIT Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Encoding$Impl : com/xemantic/json/schema/annotation/Encoding {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Examples : java/lang/annotation/Annotation {
+	public abstract fun values ()[Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Examples$Impl : com/xemantic/json/schema/annotation/Examples {
+	public fun <init> ([Ljava/lang/String;)V
+	public final synthetic fun values ()[Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Format : java/lang/annotation/Annotation {
+	public static final field BINARY Ljava/lang/String;
+	public static final field COLOR Ljava/lang/String;
+	public static final field COUNTRY_CODE Ljava/lang/String;
+	public static final field CREDIT_CARD Ljava/lang/String;
+	public static final field CURRENCY Ljava/lang/String;
+	public static final field Companion Lcom/xemantic/json/schema/annotation/Format$Companion;
+	public static final field DATE Ljava/lang/String;
+	public static final field DATE_TIME Ljava/lang/String;
+	public static final field DURATION Ljava/lang/String;
+	public static final field EMAIL Ljava/lang/String;
+	public static final field HOSTNAME Ljava/lang/String;
+	public static final field IDN_EMAIL Ljava/lang/String;
+	public static final field IDN_HOSTNAME Ljava/lang/String;
+	public static final field IPV4 Ljava/lang/String;
+	public static final field IPV6 Ljava/lang/String;
+	public static final field IRI Ljava/lang/String;
+	public static final field IRI_REFERENCE Ljava/lang/String;
+	public static final field ISBN Ljava/lang/String;
+	public static final field JSON_POINTER Ljava/lang/String;
+	public static final field LANGUAGE_CODE Ljava/lang/String;
+	public static final field MD5 Ljava/lang/String;
+	public static final field PHONE Ljava/lang/String;
+	public static final field REGEX Ljava/lang/String;
+	public static final field RELATIVE_JSON_POINTER Ljava/lang/String;
+	public static final field SHA1 Ljava/lang/String;
+	public static final field SHA256 Ljava/lang/String;
+	public static final field TIME Ljava/lang/String;
+	public static final field URI Ljava/lang/String;
+	public static final field URI_REFERENCE Ljava/lang/String;
+	public static final field URI_TEMPLATE Ljava/lang/String;
+	public static final field UUID Ljava/lang/String;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/annotation/Format$Companion {
+	public static final field BINARY Ljava/lang/String;
+	public static final field COLOR Ljava/lang/String;
+	public static final field COUNTRY_CODE Ljava/lang/String;
+	public static final field CREDIT_CARD Ljava/lang/String;
+	public static final field CURRENCY Ljava/lang/String;
+	public static final field DATE Ljava/lang/String;
+	public static final field DATE_TIME Ljava/lang/String;
+	public static final field DURATION Ljava/lang/String;
+	public static final field EMAIL Ljava/lang/String;
+	public static final field HOSTNAME Ljava/lang/String;
+	public static final field IDN_EMAIL Ljava/lang/String;
+	public static final field IDN_HOSTNAME Ljava/lang/String;
+	public static final field IPV4 Ljava/lang/String;
+	public static final field IPV6 Ljava/lang/String;
+	public static final field IRI Ljava/lang/String;
+	public static final field IRI_REFERENCE Ljava/lang/String;
+	public static final field ISBN Ljava/lang/String;
+	public static final field JSON_POINTER Ljava/lang/String;
+	public static final field LANGUAGE_CODE Ljava/lang/String;
+	public static final field MD5 Ljava/lang/String;
+	public static final field PHONE Ljava/lang/String;
+	public static final field REGEX Ljava/lang/String;
+	public static final field RELATIVE_JSON_POINTER Ljava/lang/String;
+	public static final field SHA1 Ljava/lang/String;
+	public static final field SHA256 Ljava/lang/String;
+	public static final field TIME Ljava/lang/String;
+	public static final field URI Ljava/lang/String;
+	public static final field URI_REFERENCE Ljava/lang/String;
+	public static final field URI_TEMPLATE Ljava/lang/String;
+	public static final field UUID Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Format$Impl : com/xemantic/json/schema/annotation/Format {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/ItemDescription : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/ItemDescription$Impl : com/xemantic/json/schema/annotation/ItemDescription {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/ItemTitle : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/ItemTitle$Impl : com/xemantic/json/schema/annotation/ItemTitle {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/KeyPattern : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/KeyPattern$Impl : com/xemantic/json/schema/annotation/KeyPattern {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Max : java/lang/annotation/Annotation {
+	public abstract fun exclusive ()Z
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Max$Impl : com/xemantic/json/schema/annotation/Max {
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final synthetic fun exclusive ()Z
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MaxItems : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MaxItems$Impl : com/xemantic/json/schema/annotation/MaxItems {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MaxLength : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MaxLength$Impl : com/xemantic/json/schema/annotation/MaxLength {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MaxProperties : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MaxProperties$Impl : com/xemantic/json/schema/annotation/MaxProperties {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Min : java/lang/annotation/Annotation {
+	public abstract fun exclusive ()Z
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Min$Impl : com/xemantic/json/schema/annotation/Min {
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final synthetic fun exclusive ()Z
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MinItems : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MinItems$Impl : com/xemantic/json/schema/annotation/MinItems {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MinLength : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MinLength$Impl : com/xemantic/json/schema/annotation/MinLength {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MinProperties : java/lang/annotation/Annotation {
+	public abstract fun value ()J
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MinProperties$Impl : com/xemantic/json/schema/annotation/MinProperties {
+	public fun <init> (J)V
+	public final synthetic fun value ()J
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/MultipleOf : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/MultipleOf$Impl : com/xemantic/json/schema/annotation/MultipleOf {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Pattern : java/lang/annotation/Annotation {
+	public static final field Companion Lcom/xemantic/json/schema/annotation/Pattern$Companion;
+	public static final field DECIMAL_REGEX Ljava/lang/String;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/annotation/Pattern$Companion {
+	public static final field DECIMAL_REGEX Ljava/lang/String;
+	public final fun getDECIMAL ()Lcom/xemantic/json/schema/annotation/Pattern;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Pattern$Impl : com/xemantic/json/schema/annotation/Pattern {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/ReadOnly : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/ReadOnly$Impl : com/xemantic/json/schema/annotation/ReadOnly {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/SchemaDeprecated : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/SchemaDeprecated$Impl : com/xemantic/json/schema/annotation/SchemaDeprecated {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/Title : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/Title$Impl : com/xemantic/json/schema/annotation/Title {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/UniqueItems : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/UniqueItems$Impl : com/xemantic/json/schema/annotation/UniqueItems {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class com/xemantic/json/schema/annotation/WriteOnly : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/xemantic/json/schema/annotation/WriteOnly$Impl : com/xemantic/json/schema/annotation/WriteOnly {
+	public fun <init> ()V
+}
+
