@@ -62,6 +62,20 @@ public interface SchemaKeyword<V : Any> {
      */
     public fun diagnostics(value: V, pointer: String): List<SchemaDiagnostic> = emptyList()
 
+    /**
+     * Reports what was not recognized in the [value] of this keyword, located at the [pointer],
+     * given the [vocabulary] the schema holding the keyword is diagnosed with.
+     *
+     * Override this one for a keyword whose value holds schemas, like the `dependencies` of draft-07,
+     * to report them with the same vocabulary: `schema.diagnostics(vocabulary, pointer)`.
+     * By default, it is the [diagnostics] which do not need the vocabulary.
+     */
+    public fun diagnostics(
+        value: V,
+        pointer: String,
+        vocabulary: List<SchemaKeyword<*>>
+    ): List<SchemaDiagnostic> = diagnostics(value, pointer)
+
 }
 
 /**

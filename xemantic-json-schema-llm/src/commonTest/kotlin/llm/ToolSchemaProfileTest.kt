@@ -615,6 +615,175 @@ class ToolSchemaProfileTest {
         }
     }
 
+    @Test
+    fun `should adapt a nullable reference next to the annotations a strict mode describes`() {
+        // given
+        val schema = schema($$"""
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "deprecated": true,
+                  "examples": [{"row": 1}],
+                  "anyOf": [{"$ref": "#/definitions/Seat"}, {"type": "null"}]
+                }
+              },
+              "required": ["seat"],
+              "definitions": {
+                "Seat": {"type": "object", "properties": {"row": {"type": "integer"}}, "required": ["row"]}
+              }
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = schema.adaptedTo(ToolSchemaProfile.CLAUDE_STRICT)
+
+        // then
+        adapted sameAsSchema $$"""
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "description": "examples: {\"row\":1}, deprecated",
+                  "anyOf": [{"$ref": "#/definitions/Seat"}, {"type": "null"}]
+                }
+              },
+              "required": ["seat"],
+              "additionalProperties": false,
+              "definitions": {
+                "Seat": {
+                  "type": "object",
+                  "properties": {"row": {"type": "integer"}},
+                  "required": ["row"],
+                  "additionalProperties": false
+                }
+              }
+            }
+        """.trimIndent()
+    }
+
+    @Test
+    fun `should say a reference next to annotations as anyOf for OpenAI strict mode`() {
+        // given
+        val schema = schema($$"""
+            {
+              "type": "object",
+              "properties": {
+                "seat": {"$ref": "#/definitions/Seat", "description": "The preferred seat"},
+                "spare": {"$ref": "#/definitions/Seat"}
+              },
+              "required": ["seat", "spare"],
+              "definitions": {
+                "Seat": {"type": "object", "properties": {"row": {"type": "integer"}}, "required": ["row"]}
+              }
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = schema.adaptedTo(ToolSchemaProfile.OPENAI_STRICT)
+
+        // then
+        adapted sameAsSchema $$"""
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "description": "The preferred seat",
+                  "anyOf": [{"$ref": "#/$defs/Seat"}]
+                },
+                "spare": {"$ref": "#/$defs/Seat"}
+              },
+              "required": ["seat", "spare"],
+              "additionalProperties": false,
+              "$defs": {
+                "Seat": {
+                  "type": "object",
+                  "properties": {"row": {"type": "integer"}},
+                  "required": ["row"],
+                  "additionalProperties": false
+                }
+              }
+            }
+        """.trimIndent()
+    }
+
+    @Test
+    fun `should say a reference to the schema itself next to annotations as anyOf for OpenAI strict mode`() {
+        // given
+        val tree = schema($$"""
+            {
+              "type": "object",
+              "properties": {
+                "children": {"type": "array", "items": {"$ref": "#", "description": "A child"}}
+              },
+              "required": ["children"]
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = tree.adaptedTo(ToolSchemaProfile.OPENAI_STRICT)
+
+        // then
+        adapted sameAsSchema $$"""
+            {
+              "type": "object",
+              "properties": {
+                "children": {
+                  "type": "array",
+                  "items": {"description": "A child", "anyOf": [{"$ref": "#"}]}
+                }
+              },
+              "required": ["children"],
+              "additionalProperties": false
+            }
+        """.trimIndent()
+    }
+
+    @Test
+    fun `should describe the keys of a map for the portable profile`() {
+        // given
+        val labels = schema("""
+            {
+              "type": "object",
+              "properties": {
+                "labels": {
+                  "type": "object",
+                  "description": "The labels",
+                  "propertyNames": {"pattern": "^[a-z]+$"},
+                  "additionalProperties": {"type": "string"}
+                },
+                "byColor": {
+                  "type": "object",
+                  "propertyNames": {"enum": ["RED", "GREEN"]},
+                  "additionalProperties": {"type": "integer"}
+                }
+              }
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = labels.adaptedTo(ToolSchemaProfile.PORTABLE)
+
+        // then
+        adapted sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "labels": {
+                  "type": "object",
+                  "description": "The labels (keys matching: ^[a-z]+$)",
+                  "additionalProperties": {"type": "string"}
+                },
+                "byColor": {
+                  "type": "object",
+                  "description": "keys one of: RED, GREEN",
+                  "additionalProperties": {"type": "integer"}
+                }
+              }
+            }
+        """.trimIndent()
+    }
+
     // every profile
 
     @Test
@@ -622,7 +791,7 @@ class ToolSchemaProfileTest {
         // given
         val text = JsonSchema(JsonType.String)
 
-        ToolSchemaProfile.entries.forEach { profile ->
+        ToolSchemaProfile.BUILT_IN.forEach { profile ->
             assertFailsWith<IllegalArgumentException> {
                 // when
                 text.adaptedTo(profile)
@@ -633,7 +802,7 @@ class ToolSchemaProfileTest {
     }
 
     @Test
-    fun `should fail to adapt the keywords no profile accepts`() {
+    fun `should fail to adapt the keywords a strict or an OpenAPI profile does not accept`() {
         // given
         val conditional = schema("""
             {
@@ -644,7 +813,7 @@ class ToolSchemaProfileTest {
             }
         """.trimIndent())
 
-        ToolSchemaProfile.entries.forEach { profile ->
+        (ToolSchemaProfile.BUILT_IN - ToolSchemaProfile.PORTABLE).forEach { profile ->
             assertFailsWith<IllegalArgumentException> {
                 // when
                 conditional.adaptedTo(profile)
@@ -652,6 +821,119 @@ class ToolSchemaProfileTest {
                 have(message == "The keywords [not, if] are not accepted, at #/properties/a")
             }
         }
+    }
+
+    @Test
+    fun `should keep the keywords an API which is not strict ignores for the portable profile`() {
+        // given
+        val conditional = schema("""
+            {
+              "type": "object",
+              "properties": {
+                "a": {"not": {"type": "string"}, "if": {"type": "integer"}},
+                "b": {"type": "array", "prefixItems": [{"type": "string"}]},
+                "c": {"type": "object", "patternProperties": {"^x-": {"type": "string"}}, "propertyNames": {"format": "email"}},
+                "d": {"allOf": [{"type": "string"}]}
+              }
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = conditional.adaptedTo(ToolSchemaProfile.PORTABLE)
+
+        // then
+        assert(adapted == conditional)
+    }
+
+    @Test
+    fun `should adapt to a profile copied from a built-in one`() {
+        // given
+        val lenientClaude = ToolSchemaProfile.CLAUDE_STRICT.copy {
+            name = "CLAUDE_STRICT_WITH_MINIMUM"
+            described = described!! - "minimum"
+        }
+        val schema = schema("""
+            {
+              "type": "object",
+              "properties": {
+                "count": {"type": "integer", "minimum": 1, "maximum": 9}
+              },
+              "required": ["count"]
+            }
+        """.trimIndent())
+
+        // when
+        val adapted = schema.adaptedTo(lenientClaude)
+
+        // then
+        adapted sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "count": {"type": "integer", "minimum": 1, "description": "maximum: 9"}
+              },
+              "required": ["count"],
+              "additionalProperties": false
+            }
+        """.trimIndent()
+        assert(lenientClaude.strict)
+        assert(lenientClaude.toString() == "CLAUDE_STRICT_WITH_MINIMUM")
+    }
+
+    @Test
+    fun `should report every problem of adapting a schema`() {
+        // given
+        val schema = schema($$"""
+            {
+              "type": "object",
+              "properties": {
+                "a": {"not": {"type": "string"}},
+                "b": {"type": "object", "additionalProperties": {"type": "string"}},
+                "c": {"$ref": "https://example.com/seat"},
+                "d": {"type": "string", "minLength": 1}
+              }
+            }
+        """.trimIndent())
+
+        // when
+        val problems = schema.adaptationProblems(ToolSchemaProfile.CLAUDE_STRICT)
+
+        // then
+        assert(
+            problems.map { it.pointer to it.message } == listOf(
+                "/properties/a" to "The keywords [not] are not accepted",
+                "/properties/b" to "A map (additionalProperties with a schema) is not accepted: use a list of key and value entries",
+                "/properties/c" to "The reference 'https://example.com/seat' to another document is not accepted"
+            )
+        )
+        assertFailsWith<IllegalArgumentException> {
+            schema.adaptedTo(ToolSchemaProfile.CLAUDE_STRICT)
+        } should {
+            have(message == "The keywords [not] are not accepted, at #/properties/a")
+        }
+    }
+
+    @Test
+    fun `should report no problems of a schema which can be adapted`() {
+        assert(ToolSchemaProfile.BUILT_IN.all { bookFlight.adaptationProblems(it).isEmpty() })
+    }
+
+    @Test
+    fun `should report the problems of a schema referring to itself without following it forever`() {
+        // when
+        val problems = ToolSchemaProfile.BUILT_IN.associate { profile ->
+            profile.name to linkedList.adaptationProblems(profile).map { it.message }.distinct().size
+        }
+
+        // then
+        assert(problems == mapOf("PORTABLE" to 1, "OPENAI_STRICT" to 0, "CLAUDE_STRICT" to 1, "GEMINI_OPENAPI" to 1))
+    }
+
+    @Test
+    fun `should list the built-in profiles`() {
+        assert(
+            ToolSchemaProfile.BUILT_IN.map { it.name } == listOf("PORTABLE", "OPENAI_STRICT", "CLAUDE_STRICT", "GEMINI_OPENAPI")
+        )
     }
 
     @Test

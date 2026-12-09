@@ -78,28 +78,39 @@ public class SchemaDiagnostic(
  * together with the [JsonType.Unknown] types.
  *
  * Decoding a schema never fails on such keywords, so this is the way to find out about them.
- * An unknown [StringFormat] is not reported, since the `format` keyword is open by design.
+ * An unknown [SchemaFormat] is not reported, since the `format` keyword is open by design.
  *
  * @param vocabulary the keywords which another specification adds to JSON Schema, like the ones of OpenAPI.
  *   Such a keyword is not reported, unless its value is not a valid one,
  *   and what was not recognized in its value is reported by [SchemaKeyword.diagnostics].
+ * @param pointer the JSON Pointer of this schema in the document it is a part of, which the pointers of the findings start with:
+ *   a [SchemaKeyword] holding schemas passes the one it is given, to report them where they are.
  */
 public fun Schema.diagnostics(
-    vocabulary: List<SchemaKeyword<*>> = emptyList()
+    vocabulary: List<SchemaKeyword<*>> = emptyList(),
+    pointer: String = ""
 ): List<SchemaDiagnostic> = buildList {
-    collectDiagnostics(this@diagnostics, pointer = "", vocabulary.associateBy { it.name }, this)
+    collectDiagnostics(this@diagnostics, pointer, Vocabulary(vocabulary), this)
+}
+
+private class Vocabulary(val keywords: List<SchemaKeyword<*>>) {
+
+    private val byName = keywords.associateBy { it.name }
+
+    operator fun get(name: String): SchemaKeyword<*>? = byName[name]
+
 }
 
 private fun collectDiagnostics(
     schema: Schema,
     pointer: String,
-    vocabulary: Map<String, SchemaKeyword<*>>,
+    vocabulary: Vocabulary,
     diagnostics: MutableList<SchemaDiagnostic>
 ) {
     if (schema !is JsonSchema) return
     schema.unknownProperties?.forEach { [name, value] ->
         val keyword = vocabulary[name]?.takeUnless { it.isExtension }
-        val found = keyword?.valueDiagnostics(value, "$pointer/${name.escapeJsonPointer()}")
+        val found = keyword?.valueDiagnostics(value, "$pointer/${name.escapeJsonPointer()}", vocabulary)
         diagnostics += when {
             found != null -> found
             // a keyword JsonSchema declares too is reported as such
@@ -109,7 +120,7 @@ private fun collectDiagnostics(
     }
     schema.extensions?.forEach { [name, value] ->
         val keyword = vocabulary[name]?.takeIf { it.isExtension } ?: return@forEach
-        diagnostics += keyword.valueDiagnostics(value, "$pointer/${name.escapeJsonPointer()}")
+        diagnostics += keyword.valueDiagnostics(value, "$pointer/${name.escapeJsonPointer()}", vocabulary)
             ?: listOf(keyword.invalidValue(value, pointer))
     }
     schema.type?.filterIsInstance<JsonType.Unknown>()?.forEach { type ->
@@ -130,8 +141,9 @@ private fun collectDiagnostics(
  */
 private fun <V : Any> SchemaKeyword<V>.valueDiagnostics(
     element: JsonElement,
-    pointer: String
-): List<SchemaDiagnostic>? = decodeOrNull(element)?.let { diagnostics(it, pointer) }
+    pointer: String,
+    vocabulary: Vocabulary
+): List<SchemaDiagnostic>? = decodeOrNull(element)?.let { diagnostics(it, pointer, vocabulary.keywords) }
 
 private fun SchemaKeyword<*>.invalidValue(element: JsonElement, pointer: String) = SchemaDiagnostic {
     this.pointer = "$pointer/${name.escapeJsonPointer()}"
@@ -170,17 +182,20 @@ public fun unknownPropertyDiagnostics(
 }
 
 /**
- * The direct subschemas of this schema, together with their JSON Pointers relative to it.
+ * The direct subschemas of this schema, by their [JSON Pointers](https://datatracker.ietf.org/doc/html/rfc6901)
+ * relative to it, e.g. `/properties/name` or `/anyOf/0`, in the order of the keywords.
+ *
+ * Use [walk] for the subschemas of all levels, and [mapSubschemas] to replace them.
  */
-internal fun JsonSchema.subschemas(): List<Pair<String, Schema>> = buildList {
+public fun JsonSchema.subschemas(): Map<String, Schema> = buildMap {
     fun add(keyword: String, schema: Schema?) {
-        if (schema != null) add("/$keyword" to schema)
+        if (schema != null) put("/$keyword", schema)
     }
     fun addAll(keyword: String, schemas: List<Schema>?) {
-        schemas?.forEachIndexed { index, schema -> add("/$keyword/$index" to schema) }
+        schemas?.forEachIndexed { index, schema -> put("/$keyword/$index", schema) }
     }
     fun addAll(keyword: String, schemas: Map<String, Schema>?) {
-        schemas?.forEach { [name, schema] -> add("/$keyword/${name.escapeJsonPointer()}" to schema) }
+        schemas?.forEach { [name, schema] -> put("/$keyword/${name.escapeJsonPointer()}", schema) }
     }
     add("contentSchema", contentSchema)
     addAll("properties", properties)
@@ -202,6 +217,56 @@ internal fun JsonSchema.subschemas(): List<Pair<String, Schema>> = buildList {
     add("else", elseSchema)
     addAll($$"$defs", defs)
     addAll("definitions", definitions)
+}
+
+/**
+ * This schema and the subschemas of all its levels, each with its
+ * [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901) relative to this schema, which is empty for the schema itself.
+ * A schema comes before its subschemas.
+ *
+ * E.g. the references of a schema are `walk().mapNotNull { (it.second as? JsonSchema)?.ref }`.
+ * A reference is not followed, so the walk always ends — see [resolve].
+ */
+public fun Schema.walk(): Sequence<Pair<String, Schema>> = sequence {
+    walk(this@walk, pointer = "")
+}
+
+private suspend fun SequenceScope<Pair<String, Schema>>.walk(schema: Schema, pointer: String) {
+    yield(pointer to schema)
+    if (schema is JsonSchema) schema.subschemas().forEach { [location, subschema] ->
+        walk(subschema, pointer + location)
+    }
+}
+
+/**
+ * The schema of this document which the [ref] refers to: this schema itself for `#`,
+ * or the subschema at the JSON Pointer of a reference like `#/$defs/Address`.
+ *
+ * Returns `null` if there is no such subschema, and for a reference this schema alone cannot resolve:
+ * one to another document (`https://example.com/schemas/address`), or to an `$anchor` (`#address`).
+ *
+ * The reference is a URI, so a percent-encoded character of it is decoded: `#/$defs/Box%3CInt%3E` refers to `Box<Int>`.
+ * A reference which refers to nothing when decoded is tried as it is written, as many schemas do not encode what they should.
+ */
+public fun JsonSchema.resolve(ref: String): Schema? {
+    if (!ref.startsWith("#")) return null
+    val fragment = ref.substring(1)
+    val decoded = fragment.percentDecoded()
+    return resolvePointer(decoded) ?: if (decoded != fragment) resolvePointer(fragment) else null
+}
+
+private fun JsonSchema.resolvePointer(pointer: String): Schema? {
+    var remaining = pointer
+    if (remaining.isNotEmpty() && !remaining.startsWith("/")) return null
+    var current: Schema = this
+    while (remaining.isNotEmpty()) {
+        val [location, subschema] = (current as? JsonSchema)?.subschemas()?.entries?.firstOrNull {
+            remaining == it.key || remaining.startsWith(it.key + "/")
+        } ?: return null
+        current = subschema
+        remaining = remaining.removePrefix(location)
+    }
+    return current
 }
 
 /**
@@ -247,7 +312,43 @@ public fun JsonSchema.mapSubschemas(
 }
 
 /**
- * This string escaped as a reference token of a JSON Pointer: `~` as `~0`, and `/` as `~1`.
+ * This string with its percent-encoded characters (`%3C`), in UTF-8, decoded. A `%` which does not start one stays.
  */
-@InternalJsonSchemaApi
+private fun String.percentDecoded(): String {
+    if ('%' !in this) return this
+    val decoded = StringBuilder()
+    val bytes = mutableListOf<Byte>()
+    fun flush() {
+        if (bytes.isNotEmpty()) {
+            decoded.append(bytes.toByteArray().decodeToString())
+            bytes.clear()
+        }
+    }
+    var index = 0
+    while (index < length) {
+        val high = if (this[index] == '%') getOrNull(index + 1)?.digitToIntOrNull(16) else null
+        val low = if (high != null) getOrNull(index + 2)?.digitToIntOrNull(16) else null
+        if (high != null && low != null) {
+            bytes += (high * 16 + low).toByte()
+            index += 3
+        } else {
+            flush()
+            decoded.append(this[index])
+            index++
+        }
+    }
+    flush()
+    return decoded.toString()
+}
+
+/**
+ * This string escaped as a reference token of a [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901):
+ * `~` as `~0`, and `/` as `~1`, so the name `a/b` of a definition is referred as `#/$defs/a~1b`.
+ */
 public fun String.escapeJsonPointer(): String = replace("~", "~0").replace("/", "~1")
+
+/**
+ * This reference token of a [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901) unescaped:
+ * `~1` as `/`, and `~0` as `~`, the reverse of [escapeJsonPointer].
+ */
+public fun String.unescapeJsonPointer(): String = replace("~1", "/").replace("~0", "~")

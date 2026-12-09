@@ -1,9 +1,13 @@
 public final class com/xemantic/json/schema/DiagnosticsKt {
-	public static final fun diagnostics (Lcom/xemantic/json/schema/Schema;Ljava/util/List;)Ljava/util/List;
-	public static synthetic fun diagnostics$default (Lcom/xemantic/json/schema/Schema;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public static final fun diagnostics (Lcom/xemantic/json/schema/Schema;Ljava/util/List;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun diagnostics$default (Lcom/xemantic/json/schema/Schema;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
 	public static final fun escapeJsonPointer (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun mapSubschemas (Lcom/xemantic/json/schema/JsonSchema;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/json/schema/JsonSchema;
+	public static final fun resolve (Lcom/xemantic/json/schema/JsonSchema;Ljava/lang/String;)Lcom/xemantic/json/schema/Schema;
+	public static final fun subschemas (Lcom/xemantic/json/schema/JsonSchema;)Ljava/util/Map;
+	public static final fun unescapeJsonPointer (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun unknownPropertyDiagnostics (Ljava/util/Map;Lcom/xemantic/json/schema/ObjectCodec;Ljava/lang/String;)Ljava/util/List;
+	public static final fun walk (Lcom/xemantic/json/schema/Schema;)Lkotlin/sequences/Sequence;
 }
 
 public abstract interface annotation class com/xemantic/json/schema/InternalJsonSchemaApi : java/lang/annotation/Annotation {
@@ -39,7 +43,7 @@ public final class com/xemantic/json/schema/JsonNumberKt {
 
 public final class com/xemantic/json/schema/JsonSchema : com/xemantic/json/schema/Schema {
 	public static final field Companion Lcom/xemantic/json/schema/JsonSchema$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Lcom/xemantic/json/schema/StringFormat;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/xemantic/json/schema/Schema;Ljava/util/List;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/util/Map;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/lang/Long;Ljava/lang/Long;Ljava/util/List;Ljava/util/Map;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/util/Map;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Lcom/xemantic/json/schema/SchemaFormat;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/xemantic/json/schema/Schema;Ljava/util/List;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/util/Map;Lcom/xemantic/json/schema/Schema;Lcom/xemantic/json/schema/Schema;Ljava/lang/Long;Ljava/lang/Long;Ljava/util/List;Ljava/util/Map;Lcom/xemantic/json/schema/Schema;Ljava/util/Map;Ljava/util/Map;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun equals (Ljava/lang/Object;)Z
 	public final fun getAdditionalProperties ()Lcom/xemantic/json/schema/Schema;
 	public final fun getAllOf ()Ljava/util/List;
@@ -66,7 +70,7 @@ public final class com/xemantic/json/schema/JsonSchema : com/xemantic/json/schem
 	public final fun getExclusiveMaximum-yzTOwGc ()Ljava/lang/String;
 	public final fun getExclusiveMinimum-yzTOwGc ()Ljava/lang/String;
 	public final fun getExtensions ()Ljava/util/Map;
-	public final fun getFormat ()Lcom/xemantic/json/schema/StringFormat;
+	public final fun getFormat ()Lcom/xemantic/json/schema/SchemaFormat;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getIfSchema ()Lcom/xemantic/json/schema/Schema;
 	public final fun getItems ()Lcom/xemantic/json/schema/Schema;
@@ -135,7 +139,7 @@ public final class com/xemantic/json/schema/JsonSchemaBuilder {
 	public final fun getExclusiveMaximum-yzTOwGc ()Ljava/lang/String;
 	public final fun getExclusiveMinimum-yzTOwGc ()Ljava/lang/String;
 	public final fun getExtensions ()Ljava/util/Map;
-	public final fun getFormat ()Lcom/xemantic/json/schema/StringFormat;
+	public final fun getFormat ()Lcom/xemantic/json/schema/SchemaFormat;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getIfSchema ()Lcom/xemantic/json/schema/Schema;
 	public final fun getItems ()Lcom/xemantic/json/schema/Schema;
@@ -195,7 +199,7 @@ public final class com/xemantic/json/schema/JsonSchemaBuilder {
 	public final fun setExclusiveMaximum-KTD616A (Ljava/lang/String;)V
 	public final fun setExclusiveMinimum-KTD616A (Ljava/lang/String;)V
 	public final fun setExtensions (Ljava/util/Map;)V
-	public final fun setFormat (Lcom/xemantic/json/schema/StringFormat;)V
+	public final fun setFormat (Lcom/xemantic/json/schema/SchemaFormat;)V
 	public final fun setId (Ljava/lang/String;)V
 	public final fun setIfSchema (Lcom/xemantic/json/schema/Schema;)V
 	public final fun setItems (Lcom/xemantic/json/schema/Schema;)V
@@ -241,7 +245,25 @@ public final class com/xemantic/json/schema/JsonSchemaBuilderKt {
 public final class com/xemantic/json/schema/JsonSchemaKt {
 	public static final fun JsonSchema (Lcom/xemantic/json/schema/JsonType;[Lcom/xemantic/json/schema/JsonType;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/JsonSchema;
 	public static synthetic fun JsonSchema$default (Lcom/xemantic/json/schema/JsonType;[Lcom/xemantic/json/schema/JsonType;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/json/schema/JsonSchema;
+	public static final fun const (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun const (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun const (Lcom/xemantic/json/schema/JsonSchemaBuilder;Ljava/lang/String;)V
+	public static final fun const (Lcom/xemantic/json/schema/JsonSchemaBuilder;Z)V
+	public static final fun default (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun default (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun default (Lcom/xemantic/json/schema/JsonSchemaBuilder;Ljava/lang/String;)V
+	public static final fun default (Lcom/xemantic/json/schema/JsonSchemaBuilder;Z)V
 	public static final fun enum (Lcom/xemantic/json/schema/JsonSchemaBuilder;[Ljava/lang/String;)V
+	public static final fun exclusiveMaximum (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun exclusiveMaximum (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun exclusiveMinimum (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun exclusiveMinimum (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun maximum (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun maximum (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun minimum (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun minimum (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
+	public static final fun multipleOf (Lcom/xemantic/json/schema/JsonSchemaBuilder;D)V
+	public static final fun multipleOf (Lcom/xemantic/json/schema/JsonSchemaBuilder;J)V
 	public static final fun properties (Lcom/xemantic/json/schema/JsonSchemaBuilder;[Lkotlin/Pair;)V
 	public static final fun required (Lcom/xemantic/json/schema/JsonSchemaBuilder;[Ljava/lang/String;)V
 	public static final fun type (Lcom/xemantic/json/schema/JsonSchemaBuilder;Lcom/xemantic/json/schema/JsonType;[Lcom/xemantic/json/schema/JsonType;)V
@@ -321,6 +343,7 @@ public final class com/xemantic/json/schema/Keyword {
 	public final fun decodingError (Lkotlinx/serialization/json/Json;Lkotlinx/serialization/json/JsonElement;)Ljava/lang/String;
 	public final fun encode (Lkotlinx/serialization/json/Json;Ljava/lang/Object;)Lkotlinx/serialization/json/JsonElement;
 	public final fun getName ()Ljava/lang/String;
+	public final fun isSet (Ljava/lang/Object;)Z
 }
 
 public final class com/xemantic/json/schema/ObjectCodec {
@@ -328,6 +351,7 @@ public final class com/xemantic/json/schema/ObjectCodec {
 	public final fun decode (Lkotlinx/serialization/json/Json;Lkotlinx/serialization/json/JsonObject;)Ljava/lang/Object;
 	public final fun encode (Lkotlinx/serialization/json/Json;Ljava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
 	public final fun keyword (Ljava/lang/String;)Lcom/xemantic/json/schema/Keyword;
+	public final fun requireLossless (Ljava/lang/Object;)V
 	public final fun similarKeyword (Ljava/lang/String;)Ljava/lang/String;
 }
 
@@ -394,14 +418,237 @@ public final class com/xemantic/json/schema/SchemaDiagnosticKind : java/lang/Enu
 	public static fun values ()[Lcom/xemantic/json/schema/SchemaDiagnosticKind;
 }
 
+public abstract class com/xemantic/json/schema/SchemaFormat {
+	public static final field Companion Lcom/xemantic/json/schema/SchemaFormat$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getName ()Ljava/lang/String;
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Binary : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Binary;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Color : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Color;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Companion {
+	public final fun of (Ljava/lang/String;)Lcom/xemantic/json/schema/SchemaFormat;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$CountryCode : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$CountryCode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$CreditCard : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$CreditCard;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Currency : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Currency;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Date : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Date;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$DateTime : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$DateTime;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Double : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Double;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Duration : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Duration;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Email : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Email;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Float : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Float;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Hostname : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Hostname;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$IdnEmail : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$IdnEmail;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$IdnHostname : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$IdnHostname;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Int32 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Int32;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Int64 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Int64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Ipv4 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Ipv4;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Ipv6 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Ipv6;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Iri : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Iri;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$IriReference : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$IriReference;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Isbn : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Isbn;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$JsonPointer : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$JsonPointer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$LanguageCode : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$LanguageCode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Md5 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Md5;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Phone : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Phone;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Regex : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Regex;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$RelativeJsonPointer : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$RelativeJsonPointer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Sha1 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Sha1;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Sha256 : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Sha256;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Time : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Time;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Unknown : com/xemantic/json/schema/SchemaFormat {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Uri : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Uri;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$UriReference : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$UriReference;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$UriTemplate : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$UriTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/xemantic/json/schema/SchemaFormat$Uuid : com/xemantic/json/schema/SchemaFormat {
+	public static final field INSTANCE Lcom/xemantic/json/schema/SchemaFormat$Uuid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
 public abstract interface class com/xemantic/json/schema/SchemaKeyword {
 	public fun diagnostics (Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
+	public fun diagnostics (Ljava/lang/Object;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getSerializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public final class com/xemantic/json/schema/SchemaKeyword$DefaultImpls {
 	public static fun diagnostics (Lcom/xemantic/json/schema/SchemaKeyword;Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
+	public static fun diagnostics (Lcom/xemantic/json/schema/SchemaKeyword;Ljava/lang/Object;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
 }
 
 public final class com/xemantic/json/schema/SchemaKeywordKt {
@@ -443,202 +690,5 @@ public final class com/xemantic/json/schema/StrictStringSerializer : kotlinx/ser
 	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/String;)V
-}
-
-public abstract class com/xemantic/json/schema/StringFormat {
-	public static final field Companion Lcom/xemantic/json/schema/StringFormat$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getName ()Ljava/lang/String;
-	public final fun toString ()Ljava/lang/String;
-}
-
-public final class com/xemantic/json/schema/StringFormat$Binary : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Binary;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Color : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Color;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Companion {
-	public final fun of (Ljava/lang/String;)Lcom/xemantic/json/schema/StringFormat;
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class com/xemantic/json/schema/StringFormat$CountryCode : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$CountryCode;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$CreditCard : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$CreditCard;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Currency : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Currency;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Date : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Date;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$DateTime : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$DateTime;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Duration : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Duration;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Email : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Email;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Hostname : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Hostname;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$IdnEmail : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$IdnEmail;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$IdnHostname : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$IdnHostname;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Ipv4 : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Ipv4;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Ipv6 : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Ipv6;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Iri : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Iri;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$IriReference : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$IriReference;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Isbn : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Isbn;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$JsonPointer : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$JsonPointer;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$LanguageCode : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$LanguageCode;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Md5 : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Md5;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Phone : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Phone;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Regex : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Regex;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$RelativeJsonPointer : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$RelativeJsonPointer;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Sha1 : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Sha1;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Sha256 : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Sha256;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Time : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Time;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Unknown : com/xemantic/json/schema/StringFormat {
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Uri : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Uri;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$UriReference : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$UriReference;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$UriTemplate : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$UriTemplate;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-}
-
-public final class com/xemantic/json/schema/StringFormat$Uuid : com/xemantic/json/schema/StringFormat {
-	public static final field INSTANCE Lcom/xemantic/json/schema/StringFormat$Uuid;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
 }
 

@@ -17,9 +17,11 @@
 package com.xemantic.json.schema
 
 import com.xemantic.kotlin.data.api.DataApi
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonUnquotedLiteral
 
 /**
  * A [JSON Schema](https://json-schema.org/):
@@ -170,9 +172,9 @@ public class JsonSchema(
     // format
 
     /**
-     * The `format` keyword: a known [StringFormat], or an [StringFormat.Unknown] one.
+     * The `format` keyword: a known [SchemaFormat], or an [SchemaFormat.Unknown] one.
      */
-    public val format: StringFormat? = null,
+    public val format: SchemaFormat? = null,
 
     // applicators
 
@@ -288,11 +290,16 @@ public class JsonSchema(
 
     /**
      * The specification extensions: the keywords starting with `x-`, e.g. `x-stainless-const`.
+     *
+     * @throws IllegalArgumentException if a key does not start with `x-`.
      */
     public val extensions: Map<String, JsonElement>? = null,
 
     /**
      * The keywords not declared by this class, or whose values do not fit their declared types.
+     *
+     * @throws IllegalArgumentException if a key starts with `x-`, which makes it one of the [extensions],
+     *   or if it is the name of a keyword this schema holds a value of, as only one of the two can be encoded.
      */
     public val unknownProperties: Map<String, JsonElement>? = null
 
@@ -301,6 +308,11 @@ public class JsonSchema(
     init {
         // the `type` keyword requires at least one type, a decoded empty array is kept in unknownProperties
         require(type == null || type.isNotEmpty()) { "The type of a schema cannot be empty" }
+        // an encoded schema has to be decoded into an equal one
+        if (extensions != null || unknownProperties != null) {
+            @OptIn(InternalJsonSchemaApi::class)
+            jsonSchemaKeywords.requireLossless(this)
+        }
     }
 
     /**
@@ -334,22 +346,152 @@ public fun JsonSchemaBuilder.type(type: JsonType, vararg types: JsonType) {
 }
 
 /**
- * Sets the [JsonSchemaBuilder.properties] to the given name-schema pairs.
+ * Adds the given name-schema pairs to the [JsonSchemaBuilder.properties], replacing the ones of the same names.
  */
 public fun JsonSchemaBuilder.properties(vararg properties: Pair<String, Schema>) {
-    this.properties = properties.toMap()
+    this.properties = this.properties.orEmpty() + properties
 }
 
 /**
- * Sets the [JsonSchemaBuilder.required] properties to the given [names].
+ * Adds the given [names] to the [JsonSchemaBuilder.required] properties, each of them once.
  */
 public fun JsonSchemaBuilder.required(vararg names: String) {
-    required = names.toList()
+    required = (required.orEmpty() + names).distinct()
 }
 
 /**
- * Sets the [JsonSchemaBuilder.enum] to the given string [values].
+ * Adds the given string [values] to the [JsonSchemaBuilder.enum].
  */
 public fun JsonSchemaBuilder.enum(vararg values: String) {
-    enum = values.map(::JsonPrimitive)
+    enum = enum.orEmpty() + values.map(::JsonPrimitive)
 }
+
+/**
+ * Sets the [JsonSchemaBuilder.const] to the given string [value].
+ */
+public fun JsonSchemaBuilder.const(value: String) {
+    const = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.const] to the given boolean [value].
+ */
+public fun JsonSchemaBuilder.const(value: Boolean) {
+    const = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.const] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.const(value: Long) {
+    const = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.const] to the given [value], written like a [JsonNumber] of it.
+ */
+public fun JsonSchemaBuilder.const(value: Double) {
+    const = value.toJsonValue()
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.default] to the given string [value].
+ */
+public fun JsonSchemaBuilder.default(value: String) {
+    default = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.default] to the given boolean [value].
+ */
+public fun JsonSchemaBuilder.default(value: Boolean) {
+    default = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.default] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.default(value: Long) {
+    default = JsonPrimitive(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.default] to the given [value], written like a [JsonNumber] of it.
+ */
+public fun JsonSchemaBuilder.default(value: Double) {
+    default = value.toJsonValue()
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.minimum] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.minimum(value: Long) {
+    minimum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.minimum] to the given [value].
+ */
+public fun JsonSchemaBuilder.minimum(value: Double) {
+    minimum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.maximum] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.maximum(value: Long) {
+    maximum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.maximum] to the given [value].
+ */
+public fun JsonSchemaBuilder.maximum(value: Double) {
+    maximum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.exclusiveMinimum] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.exclusiveMinimum(value: Long) {
+    exclusiveMinimum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.exclusiveMinimum] to the given [value].
+ */
+public fun JsonSchemaBuilder.exclusiveMinimum(value: Double) {
+    exclusiveMinimum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.exclusiveMaximum] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.exclusiveMaximum(value: Long) {
+    exclusiveMaximum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.exclusiveMaximum] to the given [value].
+ */
+public fun JsonSchemaBuilder.exclusiveMaximum(value: Double) {
+    exclusiveMaximum = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.multipleOf] to the given integer [value].
+ */
+public fun JsonSchemaBuilder.multipleOf(value: Long) {
+    multipleOf = JsonNumber(value)
+}
+
+/**
+ * Sets the [JsonSchemaBuilder.multipleOf] to the given [value].
+ */
+public fun JsonSchemaBuilder.multipleOf(value: Double) {
+    multipleOf = JsonNumber(value)
+}
+
+// an unquoted literal is written as it is, while a JsonPrimitive of a Double is written differently by each platform
+private fun Double.toJsonValue(): JsonElement =
+    @OptIn(ExperimentalSerializationApi::class) JsonUnquotedLiteral(JsonNumber(this).literal)

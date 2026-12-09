@@ -22,7 +22,7 @@ kotlin {
 
         commonTest {
             dependencies {
-                // only FormatTest needs the model, to keep the Format constants in sync with StringFormat
+                // only FormatTest needs the model, to keep the Format constants in sync with SchemaFormat
                 implementation(project(":xemantic-json-schema-core"))
                 implementation(libs.kotlin.test)
                 implementation(libs.xemantic.kotlin.test)

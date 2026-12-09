@@ -18,10 +18,15 @@
 package com.xemantic.json.schema.llm
 
 import com.xemantic.json.schema.Schema
+import com.xemantic.json.schema.JsonSchema
 import com.xemantic.json.schema.annotation.Description
+import com.xemantic.json.schema.annotation.Examples
+import com.xemantic.json.schema.annotation.KeyPattern
+import com.xemantic.json.schema.annotation.SchemaDeprecated
 import com.xemantic.json.schema.annotation.Min
 import com.xemantic.json.schema.annotation.Pattern
 import com.xemantic.json.schema.generator.jsonSchemaOf
+import com.xemantic.kotlin.test.assert
 import com.xemantic.kotlin.test.have
 import com.xemantic.kotlin.test.should
 import kotlinx.serialization.SerialName
@@ -187,7 +192,7 @@ class GeneratedSchemaTest {
     @Test
     fun `should adapt a generated schema to every profile`() {
         // when
-        val adapted = ToolSchemaProfile.entries.associateWith { generated.adaptedTo(it) }
+        val adapted = ToolSchemaProfile.BUILT_IN.associateWith { generated.adaptedTo(it) }
 
         // then
         adapted should {
@@ -195,6 +200,80 @@ class GeneratedSchemaTest {
             have(getValue(ToolSchemaProfile.CLAUDE_STRICT).definitions!!.keys == setOf("Trip", "Budget"))
             have(getValue(ToolSchemaProfile.CLAUDE_STRICT).additionalProperties == Schema.False)
         }
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class Annotated(
+        @SchemaDeprecated
+        @Examples("""{"amount": 100}""")
+        val budget: Budget?,
+        @Description("The budget of the return trip")
+        val returnBudget: Budget
+    )
+
+    @Test
+    fun `should adapt a generated schema with annotated references to the strict modes`() {
+        // when
+        val schema = jsonSchemaOf<Annotated>()
+        val openAi = schema.adaptedTo(ToolSchemaProfile.OPENAI_STRICT)
+        val claude = schema.adaptedTo(ToolSchemaProfile.CLAUDE_STRICT)
+
+        // then
+        openAi sameAsSchema $$"""
+            {
+              "type": "object",
+              "properties": {
+                "budget": {
+                  "description": "examples: {\"amount\":100}, deprecated",
+                  "anyOf": [{"$ref": "#/$defs/Budget"}, {"type": "null"}]
+                },
+                "returnBudget": {
+                  "description": "The budget of the return trip",
+                  "anyOf": [{"$ref": "#/$defs/Budget"}]
+                }
+              },
+              "required": ["budget", "returnBudget"],
+              "additionalProperties": false,
+              "$defs": {
+                "Budget": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {"type": "integer", "minimum": 0},
+                    "currency": {"type": ["string", "null"]}
+                  },
+                  "required": ["amount", "currency"],
+                  "additionalProperties": false
+                }
+              }
+            }
+        """.trimIndent()
+        assert((claude.properties!!.getValue("budget") as JsonSchema).description == """examples: {"amount":100}, deprecated""")
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class Labelled(@KeyPattern("^[a-z]+$") val labels: Map<String, String>)
+
+    @Test
+    fun `should adapt a generated map with a key pattern to the portable profile`() {
+        // when
+        val adapted = jsonSchemaOf<Labelled>().adaptedTo(ToolSchemaProfile.PORTABLE)
+
+        // then
+        adapted sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "labels": {
+                  "type": "object",
+                  "description": "keys matching: ^[a-z]+$",
+                  "additionalProperties": {"type": "string"}
+                }
+              },
+              "required": ["labels"]
+            }
+        """.trimIndent()
     }
 
 }

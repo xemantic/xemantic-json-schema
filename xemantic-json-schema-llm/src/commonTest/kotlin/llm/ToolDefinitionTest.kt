@@ -28,8 +28,15 @@ import com.xemantic.kotlin.test.be
 import com.xemantic.kotlin.test.have
 import com.xemantic.kotlin.test.sameAsJson
 import com.xemantic.kotlin.test.should
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.buildClassSerialDescriptor
+import kotlinx.serialization.descriptors.element
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.serializer
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -53,9 +60,31 @@ class ToolDefinitionTest {
     class Ping(val host: String)
 
     @Serializable
-    @SerialName("search: flights/v2 with a name far longer than the sixty-four characters accepted")
+    @SerialName("search: flights/v2")
     @Suppress("unused") // it is used to generate schema
     class SearchFlights(val destination: String)
+
+    @Serializable
+    @SerialName("com.example.application.feature.tools.weather.internal.GetWeatherForecast")
+    @Suppress("unused") // it is used to generate schema
+    class TooLong(val city: String)
+
+    /** A class which is serializable only through the module of a generator. */
+    class Stamp(val value: String)
+
+    object StampSerializer : KSerializer<Stamp> {
+
+        override val descriptor: SerialDescriptor = buildClassSerialDescriptor("stamp") {
+            element<String>("value")
+        }
+
+        override fun serialize(encoder: Encoder, value: Stamp) {
+            throw UnsupportedOperationException()
+        }
+
+        override fun deserialize(decoder: Decoder): Stamp = throw UnsupportedOperationException()
+
+    }
 
     @Serializable
     @SerialName("shape")
@@ -141,14 +170,44 @@ class ToolDefinitionTest {
     @Test
     fun `should name a tool with the characters the LLM APIs accept`() {
         // when
-        val long = toolNameOf<SearchFlights>()
+        val spaced = toolNameOf<SearchFlights>()
         val nullable = serializer<GetWeather?>().descriptor.toolName
 
         // then
-        assert(long == "search__flights_v2_with_a_name_far_longer_than_the_sixty-four_ch")
-        assert(long.length == 64)
+        assert(spaced == "search__flights_v2")
         assert(nullable == "get_weather")
         assert(toolNameOf<GetWeather>() == "get_weather")
+    }
+
+    @Test
+    fun `should fail to name a tool with more characters than the LLM APIs accept`() {
+        assertFailsWith<IllegalArgumentException> {
+            toolNameOf<TooLong>()
+        } should {
+            have(
+                message == "The tool name 'com_example_application_feature_tools_weather_internal_GetWeatherForecast' " +
+                    "has 73 characters, while the LLM APIs accept at most 64: name the class with @SerialName, or pass the name of the tool"
+            )
+        }
+    }
+
+    @Test
+    fun `should define a tool of a given name for a class whose own name is too long`() {
+        assert(toolDefinitionOf<TooLong>(name = "get_weather_forecast").name == "get_weather_forecast")
+    }
+
+    @Test
+    fun `should name a tool with the serializers module of the generator`() {
+        // given
+        val generator = JsonSchemaGenerator {
+            serializersModule = SerializersModule { contextual(Stamp::class, StampSerializer) }
+        }
+
+        // when
+        val name = generator.toolNameOf<Stamp>()
+
+        // then
+        assert(name == "stamp")
     }
 
     @Test

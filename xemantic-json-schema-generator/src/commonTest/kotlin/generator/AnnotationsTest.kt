@@ -18,7 +18,7 @@ package com.xemantic.json.schema.generator
 
 import com.xemantic.json.schema.JsonNumber
 import com.xemantic.json.schema.JsonSchema
-import com.xemantic.json.schema.StringFormat
+import com.xemantic.json.schema.SchemaFormat
 import com.xemantic.json.schema.annotation.Default
 import com.xemantic.json.schema.annotation.Encoding
 import com.xemantic.json.schema.annotation.Examples
@@ -95,7 +95,7 @@ class AnnotationsTest {
         // then
         schema.properties!!["version"] should {
             be<JsonSchema>()
-            assert(format == StringFormat.of("semver"))
+            assert(format == SchemaFormat.of("semver"))
             assert(contentEncoding == "base58")
         }
     }
@@ -313,6 +313,39 @@ class AnnotationsTest {
         @MaxItems(-5)
         val names: List<String>
     )
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class Sized(
+        @Format(Format.INT64)
+        val id: Long,
+        @Format(Format.FLOAT)
+        val ratio: Double?
+    )
+
+    @Test
+    fun `should generate the format of a number`() {
+        // when
+        val schema = jsonSchemaOf<Sized>()
+
+        // then
+        schema sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "ratio": {
+                  "type": ["number", "null"],
+                  "format": "float"
+                }
+              },
+              "required": ["id", "ratio"]
+            }
+        """.trimIndent()
+    }
 
     private inline fun <reified T> failureOf(): String? = assertFailsWith<IllegalArgumentException> {
         jsonSchemaOf<T>()

@@ -30,6 +30,11 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.contextual
 import kotlin.jvm.JvmInline
@@ -368,6 +373,162 @@ class StructureTest {
               "required": ["count", "total", "small", "tiny", "positive"]
             }
         """.trimIndent()
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class FreeForm(
+        @Description("Anything")
+        val payload: JsonElement,
+        val settings: JsonObject,
+        val rows: JsonArray?,
+        val scalar: JsonPrimitive,
+        val nothing: JsonNull,
+        val extras: Map<String, JsonElement> = emptyMap()
+    )
+
+    @Test
+    fun `should describe free-form JSON by the type it holds`() {
+        // when
+        val schema = jsonSchemaOf<FreeForm>()
+
+        // then
+        schema sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "payload": {
+                  "description": "Anything"
+                },
+                "settings": {
+                  "type": "object"
+                },
+                "rows": {
+                  "type": ["array", "null"]
+                },
+                "scalar": {
+                  "type": ["string", "number", "boolean", "null"]
+                },
+                "nothing": {
+                  "type": "null"
+                },
+                "extras": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "required": ["payload", "settings", "rows", "scalar", "nothing"]
+            }
+        """.trimIndent()
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class MisannotatedFreeForm(@MinLength(1) val payload: JsonElement)
+
+    @Test
+    fun `should fail on a constraint of free-form JSON`() {
+        assertFailsWith<IllegalArgumentException> {
+            jsonSchemaOf<MisannotatedFreeForm>()
+        } should {
+            have(message == "@MinLength does not apply to a JSON value, at $.payload")
+        }
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    enum class Color { RED, GREEN }
+
+    @Serializable
+    @JvmInline
+    value class Slot(val index: UInt)
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class Keyed(
+        val byColor: Map<Color, Int>,
+        val byIndex: Map<Int, String>,
+        val bySlot: Map<Slot, String>,
+        val byFlag: Map<Boolean, String>,
+        val byUser: Map<UserId, String>
+    )
+
+    @Test
+    fun `should describe the keys of a map which are not any string`() {
+        // when
+        val schema = jsonSchemaOf<Keyed>()
+
+        // then
+        schema sameAsSchema """
+            {
+              "type": "object",
+              "properties": {
+                "byColor": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": ["RED", "GREEN"]
+                  },
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                },
+                "byIndex": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^-?[0-9]+$"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "bySlot": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[0-9]+$"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "byFlag": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": ["true", "false"]
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "byUser": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": ["byColor", "byIndex", "bySlot", "byFlag", "byUser"]
+            }
+        """.trimIndent()
+    }
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class Point(val x: Int, val y: Int)
+
+    @Serializable
+    @Suppress("unused") // it is used to generate schema
+    class KeyedByClass(val names: Map<Point, String>)
+
+    @Test
+    fun `should fail on a map whose key is not encoded as a string`() {
+        assertFailsWith<IllegalArgumentException> {
+            jsonSchemaOf<KeyedByClass>()
+        } should {
+            have(
+                message == "The key of a map must be encoded as a string, which '${Point.serializer().descriptor.serialName}' " +
+                    "is not: a map of such keys is encoded as an array, at $.names"
+            )
+        }
     }
 
 }

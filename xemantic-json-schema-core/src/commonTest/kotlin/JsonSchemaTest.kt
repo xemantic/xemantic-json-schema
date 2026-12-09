@@ -67,7 +67,7 @@ class JsonSchemaTest {
                 },
                 "birthDate" to JsonSchema {
                     type(JsonType.String, JsonType.Null)
-                    format = StringFormat.Date
+                    format = SchemaFormat.Date
                 },
                 "age" to JsonSchema {
                     type(JsonType.Integer)
@@ -132,7 +132,7 @@ class JsonSchemaTest {
                     minLength = 1
                 },
                 "birthDate" to JsonSchema(JsonType.String, JsonType.Null) {
-                    format = StringFormat.Date
+                    format = SchemaFormat.Date
                 },
                 "age" to JsonSchema(JsonType.Integer) {
                     minimum = JsonNumber(0)
@@ -212,7 +212,7 @@ class JsonSchemaTest {
             have(required == listOf("id"))
             have(properties!!["id"] == JsonSchema { ref = $$"#/$defs/id"; description = $$"A sibling of $ref" })
             have(properties["tags"] == JsonSchema { items = JsonSchema { type(JsonType.String) }; maxItems = 3 })
-            have(defs == mapOf("id" to JsonSchema { type(JsonType.String); format = StringFormat.Uuid }))
+            have(defs == mapOf("id" to JsonSchema { type(JsonType.String); format = SchemaFormat.Uuid }))
             have(unknownProperties == null)
         }
         roundTrip(json)
@@ -283,14 +283,14 @@ class JsonSchemaTest {
         // when
         val string = JsonSchema(JsonType.String)
         val nullableDate = JsonSchema(JsonType.String, JsonType.Null) {
-            format = StringFormat.Date
+            format = SchemaFormat.Date
         }
 
         // then
         assert(string == JsonSchema { type(JsonType.String) })
         assert(nullableDate == JsonSchema {
             type(JsonType.String, JsonType.Null)
-            format = StringFormat.Date
+            format = SchemaFormat.Date
         })
     }
 
@@ -321,13 +321,13 @@ class JsonSchemaTest {
     fun `should decode a known and an unknown format`() {
         // when
         val known = decode("""{"format":"date-time"}""")
-        val unknown = decode("""{"format":"int32"}""")
+        val unknown = decode("""{"format":"semver"}""")
 
         // then
-        assert(known == JsonSchema { format = StringFormat.DateTime })
-        assert(unknown == JsonSchema { format = StringFormat.of("int32") })
+        assert(known == JsonSchema { format = SchemaFormat.DateTime })
+        assert(unknown == JsonSchema { format = SchemaFormat.of("semver") })
         roundTrip("""{"format":"date-time"}""")
-        roundTrip("""{"format":"int32"}""")
+        roundTrip("""{"format":"semver"}""")
     }
 
     @Test
@@ -483,7 +483,7 @@ class JsonSchemaTest {
             {
               "type": "object",
               "properties": {
-                "a": { "type": ["integer", "int32", "float"], "format": "int32" }
+                "a": { "type": ["integer", "int32", "float"], "format": "semver" }
               }
             }
             """.trimIndent()
@@ -614,12 +614,191 @@ class JsonSchemaTest {
         }
 
         // then
-        assert(pointers.sorted() == schema.subschemas().map { it.first }.sorted())
+        assert(pointers.sorted() == schema.subschemas().keys.sorted())
         assert("/properties/a~1b" in pointers)
         assert("/prefixItems/1" in pointers)
         assert(mapped.subschemas().size == pointers.size)
-        assert(mapped.subschemas().all { it.second == Schema.False })
+        assert(mapped.subschemas().values.all { it == Schema.False })
         assert(mapped.title == "kept")
+    }
+
+    @Test
+    fun `should walk a schema and the subschemas of all its levels`() {
+        // given
+        val schema = decode($$"""
+            {
+              "properties": {
+                "address": {"$ref": "#/$defs/Address"},
+                "tags": {"type": "array", "items": {"type": "string"}}
+              },
+              "$defs": {"Address": {"properties": {"city": true}}}
+            }
+        """.trimIndent())
+
+        // when
+        val pointers = schema.walk().map { it.first }.toList()
+        val refs = schema.walk().mapNotNull { (it.second as? JsonSchema)?.ref }.toList()
+
+        // then
+        assert(
+            pointers == listOf(
+                "",
+                "/properties/address",
+                "/properties/tags",
+                "/properties/tags/items",
+                $$"/$defs/Address",
+                $$"/$defs/Address/properties/city"
+            )
+        )
+        assert(refs == listOf($$"#/$defs/Address"))
+    }
+
+    @Test
+    fun `should resolve a reference to a subschema`() {
+        // given
+        val schema = decode($$"""
+            {
+              "properties": {"items": {"items": {"title": "item"}}},
+              "anyOf": [{"title": "first"}, {"title": "second"}],
+              "$defs": {"a/b": {"title": "escaped"}},
+              "definitions": {"Legacy": false}
+            }
+        """.trimIndent()) as JsonSchema
+
+        // when
+        val titles = listOf("#/properties/items/items", "#/anyOf/1", $$"#/$defs/a~1b").map {
+            (schema.resolve(it) as JsonSchema).title
+        }
+
+        // then
+        assert(titles == listOf("item", "second", "escaped"))
+        assert(schema.resolve("#") == schema)
+        assert(schema.resolve("#/definitions/Legacy") == Schema.False)
+    }
+
+    @Test
+    fun `should resolve a reference with percent-encoded characters`() {
+        // given
+        val schema = decode($$"""
+            {
+              "$defs": {
+                "Box<Int>": {"title": "generic"},
+                "Zażółć name": {"title": "unicode"},
+                "100%": {"title": "percent"},
+                "a%2Fb": {"title": "written as it is"}
+              }
+            }
+        """.trimIndent()) as JsonSchema
+
+        // when
+        val titles = listOf(
+            $$"#/$defs/Box%3CInt%3E",
+            $$"#/%24defs/Box<Int>",
+            $$"#/$defs/Za%C5%BC%C3%B3%C5%82%C4%87%20name",
+            $$"#/$defs/100%25",
+            $$"#/$defs/100%",
+            $$"#/$defs/a%2Fb"
+        ).map { (schema.resolve(it) as? JsonSchema)?.title }
+
+        // then
+        assert(titles == listOf("generic", "generic", "unicode", "percent", "percent", "written as it is"))
+    }
+
+    @Test
+    fun `should not resolve a reference to what is not a subschema`() {
+        // given
+        val schema = decode($$"""{"$defs": {"A": {"title": "a"}}, "anyOf": [true]}""") as JsonSchema
+
+        // when
+        val resolved = listOf(
+            $$"#/$defs/B",
+            $$"#/$defs/A/title",
+            $$"#/$defs",
+            "#/anyOf/0/items",
+            "#anchor",
+            "https://example.com/schema"
+        ).map { schema.resolve(it) }
+
+        // then
+        assert(resolved.all { it == null })
+    }
+
+    @Test
+    fun `should escape and unescape a token of a JSON Pointer`() {
+        assert("a/b~c".escapeJsonPointer() == "a~1b~0c")
+        assert("a~1b~0c".unescapeJsonPointer() == "a/b~c")
+        assert("~01".unescapeJsonPointer() == "~1")
+    }
+
+    @Test
+    fun `should fail to build a schema with an extension not starting with x-`() {
+        assertFailsWith<IllegalArgumentException> {
+            JsonSchema { extensions = mapOf("stainless-const" to JsonPrimitive(true)) }
+        } should {
+            have(message == "The extension 'stainless-const' of JsonSchema does not start with 'x-': it belongs in unknownProperties")
+        }
+    }
+
+    @Test
+    fun `should fail to build a schema with an extension among the unknown properties`() {
+        assertFailsWith<IllegalArgumentException> {
+            JsonSchema { unknownProperties = mapOf("x-internal" to JsonPrimitive(true)) }
+        } should {
+            have(message == "The unknown property 'x-internal' of JsonSchema starts with 'x-': it belongs in extensions")
+        }
+    }
+
+    @Test
+    fun `should fail to build a schema with a keyword set twice`() {
+        assertFailsWith<IllegalArgumentException> {
+            JsonSchema {
+                title = "typed"
+                unknownProperties = mapOf("title" to JsonPrimitive(1))
+            }
+        } should {
+            have(message == "The unknown property 'title' of JsonSchema is also set as a keyword, and only one of them can be encoded")
+        }
+    }
+
+    @Test
+    fun `should add to the properties and to the enum with the DSL`() {
+        // when
+        val schema = JsonSchema(JsonType.Object) {
+            properties("name" to JsonSchema(JsonType.String))
+            properties("age" to JsonSchema(JsonType.Integer))
+            required("name")
+            required("age", "name")
+            enum("a")
+            enum("b", "c")
+        }
+
+        // then
+        schema should {
+            have(properties?.keys == setOf("name", "age"))
+            have(required == listOf("name", "age"))
+            have(enum == listOf(JsonPrimitive("a"), JsonPrimitive("b"), JsonPrimitive("c")))
+        }
+    }
+
+    @Test
+    fun `should set values and bounds with the DSL`() {
+        // when
+        val schema = JsonSchema {
+            const("fixed")
+            default(1.5)
+            minimum(0)
+            maximum(99.5)
+            exclusiveMinimum(-1)
+            exclusiveMaximum(100)
+            multipleOf(0.5)
+        }
+
+        // then
+        assert(
+            Json.encodeToString<Schema>(schema) ==
+                """{"const":"fixed","default":1.5,"multipleOf":0.5,"minimum":0,"exclusiveMinimum":-1,"maximum":99.5,"exclusiveMaximum":100}"""
+        )
+        assert(Json.encodeToString<Schema>(JsonSchema { const(true); default(7) }) == """{"const":true,"default":7}""")
     }
 
 }
