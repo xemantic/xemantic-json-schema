@@ -48,6 +48,10 @@ allprojects {
 // the documentation of all the modules is aggregated by the root project
 dependencies {
     dokka(project(":xemantic-json-schema-core"))
+    dokka(project(":xemantic-json-schema-annotations"))
+    dokka(project(":xemantic-json-schema-serializers"))
+    dokka(project(":xemantic-json-schema-generator"))
+    dokka(project(":xemantic-json-schema-llm"))
 }
 
 // https://kotlinlang.org/docs/dokka-migration.html#adjust-configuration-options

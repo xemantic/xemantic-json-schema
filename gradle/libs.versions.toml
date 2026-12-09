@@ -5,7 +5,7 @@ javaTarget = "17"
 kotlin = "2.5.0"
 kotlinxSerialization = "1.13.0"
 xemanticKotlinTest = "1.18.0"
-xemanticKotlinDataApi = "0.5.0"
+xemanticKotlinDataApi = "0.5.1"
 # plugins
 versionCatalogUpdatePlugin = "1.1.2"
 dokkaPlugin = "2.3.0"
@@ -16,6 +16,7 @@ xemanticConventionsPlugin = "0.8.0"
 ksp = "2.3.15"
 
 [libraries]
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 xemantic-kotlin-test = { module = "com.xemantic.kotlin:xemantic-kotlin-test", version.ref = "xemanticKotlinTest" }

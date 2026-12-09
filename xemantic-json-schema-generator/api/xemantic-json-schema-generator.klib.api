@@ -1,0 +1,89 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.json:xemantic-json-schema-generator>
+final enum class com.xemantic.json.schema.generator/JsonSchemaDialect : kotlin/Enum<com.xemantic.json.schema.generator/JsonSchemaDialect> { // com.xemantic.json.schema.generator/JsonSchemaDialect|null[0]
+    enum entry DRAFT_07 // com.xemantic.json.schema.generator/JsonSchemaDialect.DRAFT_07|null[0]
+    enum entry DRAFT_2020_12 // com.xemantic.json.schema.generator/JsonSchemaDialect.DRAFT_2020_12|null[0]
+
+    final val entries // com.xemantic.json.schema.generator/JsonSchemaDialect.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.json.schema.generator/JsonSchemaDialect> // com.xemantic.json.schema.generator/JsonSchemaDialect.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.xemantic.json.schema.generator/JsonSchemaDialect // com.xemantic.json.schema.generator/JsonSchemaDialect.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.json.schema.generator/JsonSchemaDialect> // com.xemantic.json.schema.generator/JsonSchemaDialect.values|values#static(){}[0]
+}
+
+final class com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration { // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration|null[0]
+    final val additionalProperties // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.additionalProperties|{}additionalProperties[0]
+        final fun <get-additionalProperties>(): kotlin/Boolean? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.additionalProperties.<get-additionalProperties>|<get-additionalProperties>(){}[0]
+    final val classDiscriminator // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.classDiscriminator|{}classDiscriminator[0]
+        final fun <get-classDiscriminator>(): kotlin/String // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.classDiscriminator.<get-classDiscriminator>|<get-classDiscriminator>(){}[0]
+    final val definitionName // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.definitionName|{}definitionName[0]
+        final fun <get-definitionName>(): kotlin/Function1<kotlin/String, kotlin/String> // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.definitionName.<get-definitionName>|<get-definitionName>(){}[0]
+    final val dialect // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.dialect|{}dialect[0]
+        final fun <get-dialect>(): com.xemantic.json.schema.generator/JsonSchemaDialect // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.dialect.<get-dialect>|<get-dialect>(){}[0]
+    final val explicitNulls // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.explicitNulls|{}explicitNulls[0]
+        final fun <get-explicitNulls>(): kotlin/Boolean // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.explicitNulls.<get-explicitNulls>|<get-explicitNulls>(){}[0]
+    final val formats // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.formats|{}formats[0]
+        final fun <get-formats>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/StringFormat> // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.formats.<get-formats>|<get-formats>(){}[0]
+    final val inlineRefs // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.inlineRefs|{}inlineRefs[0]
+        final fun <get-inlineRefs>(): kotlin/Boolean // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.inlineRefs.<get-inlineRefs>|<get-inlineRefs>(){}[0]
+    final val namingStrategy // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.namingStrategy|{}namingStrategy[0]
+        final fun <get-namingStrategy>(): kotlinx.serialization.json/JsonNamingStrategy? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.namingStrategy.<get-namingStrategy>|<get-namingStrategy>(){}[0]
+    final val serializersModule // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration.toString|toString(){}[0]
+}
+
+final class com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder { // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder|null[0]
+    final var additionalProperties // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.additionalProperties|{}additionalProperties[0]
+        final fun <get-additionalProperties>(): kotlin/Boolean? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.additionalProperties.<get-additionalProperties>|<get-additionalProperties>(){}[0]
+        final fun <set-additionalProperties>(kotlin/Boolean?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.additionalProperties.<set-additionalProperties>|<set-additionalProperties>(kotlin.Boolean?){}[0]
+    final var classDiscriminator // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.classDiscriminator|{}classDiscriminator[0]
+        final fun <get-classDiscriminator>(): kotlin/String? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.classDiscriminator.<get-classDiscriminator>|<get-classDiscriminator>(){}[0]
+        final fun <set-classDiscriminator>(kotlin/String?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.classDiscriminator.<set-classDiscriminator>|<set-classDiscriminator>(kotlin.String?){}[0]
+    final var definitionName // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.definitionName|{}definitionName[0]
+        final fun <get-definitionName>(): kotlin/Function1<kotlin/String, kotlin/String>? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.definitionName.<get-definitionName>|<get-definitionName>(){}[0]
+        final fun <set-definitionName>(kotlin/Function1<kotlin/String, kotlin/String>?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.definitionName.<set-definitionName>|<set-definitionName>(kotlin.Function1<kotlin.String,kotlin.String>?){}[0]
+    final var dialect // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.dialect|{}dialect[0]
+        final fun <get-dialect>(): com.xemantic.json.schema.generator/JsonSchemaDialect? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.dialect.<get-dialect>|<get-dialect>(){}[0]
+        final fun <set-dialect>(com.xemantic.json.schema.generator/JsonSchemaDialect?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.dialect.<set-dialect>|<set-dialect>(com.xemantic.json.schema.generator.JsonSchemaDialect?){}[0]
+    final var explicitNulls // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.explicitNulls|{}explicitNulls[0]
+        final fun <get-explicitNulls>(): kotlin/Boolean? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.explicitNulls.<get-explicitNulls>|<get-explicitNulls>(){}[0]
+        final fun <set-explicitNulls>(kotlin/Boolean?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.explicitNulls.<set-explicitNulls>|<set-explicitNulls>(kotlin.Boolean?){}[0]
+    final var formats // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.formats|{}formats[0]
+        final fun <get-formats>(): kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/StringFormat>? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.formats.<get-formats>|<get-formats>(){}[0]
+        final fun <set-formats>(kotlin.collections/Map<kotlin/String, com.xemantic.json.schema/StringFormat>?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.formats.<set-formats>|<set-formats>(kotlin.collections.Map<kotlin.String,com.xemantic.json.schema.StringFormat>?){}[0]
+    final var inlineRefs // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.inlineRefs|{}inlineRefs[0]
+        final fun <get-inlineRefs>(): kotlin/Boolean? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.inlineRefs.<get-inlineRefs>|<get-inlineRefs>(){}[0]
+        final fun <set-inlineRefs>(kotlin/Boolean?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.inlineRefs.<set-inlineRefs>|<set-inlineRefs>(kotlin.Boolean?){}[0]
+    final var namingStrategy // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.namingStrategy|{}namingStrategy[0]
+        final fun <get-namingStrategy>(): kotlinx.serialization.json/JsonNamingStrategy? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.namingStrategy.<get-namingStrategy>|<get-namingStrategy>(){}[0]
+        final fun <set-namingStrategy>(kotlinx.serialization.json/JsonNamingStrategy?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.namingStrategy.<set-namingStrategy>|<set-namingStrategy>(kotlinx.serialization.json.JsonNamingStrategy?){}[0]
+    final var serializersModule // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule? // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+        final fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule?) // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule?){}[0]
+}
+
+sealed class com.xemantic.json.schema.generator/JsonSchemaGenerator { // com.xemantic.json.schema.generator/JsonSchemaGenerator|null[0]
+    final val configuration // com.xemantic.json.schema.generator/JsonSchemaGenerator.configuration|{}configuration[0]
+        final fun <get-configuration>(): com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration // com.xemantic.json.schema.generator/JsonSchemaGenerator.configuration.<get-configuration>|<get-configuration>(){}[0]
+
+    final fun schemaOf(kotlinx.serialization.descriptors/SerialDescriptor): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.generator/JsonSchemaGenerator.schemaOf|schemaOf(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+
+    final object Default : com.xemantic.json.schema.generator/JsonSchemaGenerator // com.xemantic.json.schema.generator/JsonSchemaGenerator.Default|null[0]
+}
+
+final fun (com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration).com.xemantic.json.schema.generator/copy(kotlin/Function1<com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder, kotlin/Unit>): com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration // com.xemantic.json.schema.generator/copy|copy@com.xemantic.json.schema.generator.JsonSchemaGeneratorConfiguration(kotlin.Function1<com.xemantic.json.schema.generator.JsonSchemaGeneratorConfigurationBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema.generator/JsonSchemaGenerator(com.xemantic.json.schema.generator/JsonSchemaGenerator = ..., kotlin/Function1<com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder, kotlin/Unit>): com.xemantic.json.schema.generator/JsonSchemaGenerator // com.xemantic.json.schema.generator/JsonSchemaGenerator|JsonSchemaGenerator(com.xemantic.json.schema.generator.JsonSchemaGenerator;kotlin.Function1<com.xemantic.json.schema.generator.JsonSchemaGeneratorConfigurationBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema.generator/JsonSchemaGenerator(kotlinx.serialization.json/Json, com.xemantic.json.schema.generator/JsonSchemaGenerator = ..., kotlin/Function1<com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder, kotlin/Unit> = ...): com.xemantic.json.schema.generator/JsonSchemaGenerator // com.xemantic.json.schema.generator/JsonSchemaGenerator|JsonSchemaGenerator(kotlinx.serialization.json.Json;com.xemantic.json.schema.generator.JsonSchemaGenerator;kotlin.Function1<com.xemantic.json.schema.generator.JsonSchemaGeneratorConfigurationBuilder,kotlin.Unit>){}[0]
+final fun com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration(kotlin/Function1<com.xemantic.json.schema.generator/JsonSchemaGeneratorConfigurationBuilder, kotlin/Unit> = ...): com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration // com.xemantic.json.schema.generator/JsonSchemaGeneratorConfiguration|JsonSchemaGeneratorConfiguration(kotlin.Function1<com.xemantic.json.schema.generator.JsonSchemaGeneratorConfigurationBuilder,kotlin.Unit>){}[0]
+final inline fun <#A: reified kotlin/Any?> (com.xemantic.json.schema.generator/JsonSchemaGenerator).com.xemantic.json.schema.generator/schemaOf(): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.generator/schemaOf|schemaOf@com.xemantic.json.schema.generator.JsonSchemaGenerator(){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> com.xemantic.json.schema.generator/jsonSchemaOf(): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.generator/jsonSchemaOf|jsonSchemaOf(){0§<kotlin.Any?>}[0]

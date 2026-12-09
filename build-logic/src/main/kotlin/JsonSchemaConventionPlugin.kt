@@ -76,6 +76,7 @@ class JsonSchemaConventionPlugin : Plugin<Project> {
                 languageVersion.set(kotlinTarget)
                 extraWarnings.set(true)
                 progressiveMode.set(true)
+                freeCompilerArgs.add("-Xcontext-sensitive-resolution")
             }
 
             // set up according to https://jakewharton.com/gradle-toolchains-are-rarely-a-good-idea/

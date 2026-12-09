@@ -1,0 +1,67 @@
+public final class com/xemantic/json/schema/generator/JsonSchemaDialect : java/lang/Enum {
+	public static final field DRAFT_07 Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+	public static final field DRAFT_2020_12 Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+	public static fun values ()[Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+}
+
+public abstract class com/xemantic/json/schema/generator/JsonSchemaGenerator {
+	public static final field Default Lcom/xemantic/json/schema/generator/JsonSchemaGenerator$Default;
+	public synthetic fun <init> (Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getConfiguration ()Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;
+	public final fun schemaOf (Lkotlinx/serialization/descriptors/SerialDescriptor;)Lcom/xemantic/json/schema/JsonSchema;
+}
+
+public final class com/xemantic/json/schema/generator/JsonSchemaGenerator$Default : com/xemantic/json/schema/generator/JsonSchemaGenerator {
+}
+
+public final class com/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration {
+	public final fun equals (Ljava/lang/Object;)Z
+	public final fun getAdditionalProperties ()Ljava/lang/Boolean;
+	public final fun getClassDiscriminator ()Ljava/lang/String;
+	public final fun getDefinitionName ()Lkotlin/jvm/functions/Function1;
+	public final fun getDialect ()Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+	public final fun getExplicitNulls ()Z
+	public final fun getFormats ()Ljava/util/Map;
+	public final fun getInlineRefs ()Z
+	public final fun getNamingStrategy ()Lkotlinx/serialization/json/JsonNamingStrategy;
+	public final fun getSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/generator/JsonSchemaGeneratorConfigurationBuilder {
+	public final fun getAdditionalProperties ()Ljava/lang/Boolean;
+	public final fun getClassDiscriminator ()Ljava/lang/String;
+	public final fun getDefinitionName ()Lkotlin/jvm/functions/Function1;
+	public final fun getDialect ()Lcom/xemantic/json/schema/generator/JsonSchemaDialect;
+	public final fun getExplicitNulls ()Ljava/lang/Boolean;
+	public final fun getFormats ()Ljava/util/Map;
+	public final fun getInlineRefs ()Ljava/lang/Boolean;
+	public final fun getNamingStrategy ()Lkotlinx/serialization/json/JsonNamingStrategy;
+	public final fun getSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
+	public final fun setAdditionalProperties (Ljava/lang/Boolean;)V
+	public final fun setClassDiscriminator (Ljava/lang/String;)V
+	public final fun setDefinitionName (Lkotlin/jvm/functions/Function1;)V
+	public final fun setDialect (Lcom/xemantic/json/schema/generator/JsonSchemaDialect;)V
+	public final fun setExplicitNulls (Ljava/lang/Boolean;)V
+	public final fun setFormats (Ljava/util/Map;)V
+	public final fun setInlineRefs (Ljava/lang/Boolean;)V
+	public final fun setNamingStrategy (Lkotlinx/serialization/json/JsonNamingStrategy;)V
+	public final fun setSerializersModule (Lkotlinx/serialization/modules/SerializersModule;)V
+}
+
+public final class com/xemantic/json/schema/generator/JsonSchemaGeneratorConfigurationBuilderKt {
+	public static final fun JsonSchemaGeneratorConfiguration (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;
+	public static synthetic fun JsonSchemaGeneratorConfiguration$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;
+	public static final fun copy (Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/generator/JsonSchemaGeneratorConfiguration;
+}
+
+public final class com/xemantic/json/schema/generator/JsonSchemaGeneratorKt {
+	public static final fun JsonSchemaGenerator (Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;
+	public static final fun JsonSchemaGenerator (Lkotlinx/serialization/json/Json;Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;
+	public static synthetic fun JsonSchemaGenerator$default (Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;
+	public static synthetic fun JsonSchemaGenerator$default (Lkotlinx/serialization/json/Json;Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;
+}
+
