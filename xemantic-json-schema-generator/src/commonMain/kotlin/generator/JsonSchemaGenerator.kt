@@ -230,7 +230,7 @@ public class JsonSchemaGeneratorConfiguration(
     /**
      * The name of the property discriminating the subclasses of a polymorphic class,
      * like the option of the same name of `Json`.
-     * A [JsonClassDiscriminator] annotation of the class takes precedence.
+     * A [JsonClassDiscriminator][kotlinx.serialization.json.JsonClassDiscriminator] annotation of the class takes precedence.
      */
     public val classDiscriminator: String = "type",
 
@@ -260,7 +260,7 @@ public class JsonSchemaGeneratorConfiguration(
      * `kotlin.uuid.Uuid` ([StringFormat.Uuid]), `kotlin.time.Duration` ([StringFormat.Duration]),
      * `kotlin.time.Instant` and `kotlinx.datetime.Instant` ([StringFormat.DateTime]),
      * `kotlinx.datetime.LocalDate` ([StringFormat.Date]) and `kotlinx.datetime.LocalTime` ([StringFormat.Time]).
-     * A [Format] annotation takes precedence over both.
+     * A [Format][com.xemantic.json.schema.annotation.Format] annotation takes precedence over both.
      */
     public val formats: Map<String, StringFormat> = emptyMap()
 

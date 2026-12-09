@@ -25,10 +25,15 @@ kotlin {
 
         commonTest {
             dependencies {
-                // only JavaBigDecimalToSchemaTest needs the serializers, to show the schema they produce
-                implementation(project(":xemantic-json-schema-serializers"))
                 implementation(libs.kotlin.test)
                 implementation(libs.xemantic.kotlin.test)
+            }
+        }
+
+        jvmTest {
+            dependencies {
+                // only JavaBigDecimalToSchemaTest needs the serializers, to show the schema they produce
+                implementation(project(":xemantic-json-schema-serializers"))
             }
         }
 

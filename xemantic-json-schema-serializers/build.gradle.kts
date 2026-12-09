@@ -10,7 +10,9 @@ description = "Serializers of common types, which describe them with JSON Schema
 
 kotlin {
 
-    allTargets()
+    // JVM only, as long as every serializer is of a JVM type:
+    // a target without sources produces no klib, which fails its publication
+    jvm()
 
     sourceSets {
 
