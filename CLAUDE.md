@@ -90,6 +90,10 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - A new module applies `xemantic.json.schema.convention` *after* `kotlin.multiplatform` in its `plugins { }` block, declares `allTargets()`,
   and is added to `include(...)` in `settings.gradle.kts` and to the `dokka(project(...))` aggregation of the root `build.gradle.kts` —
   without the latter it builds and publishes, but silently disappears from the documentation.
+- A module declares only the targets it has sources for (the serializers module is `jvm()` only, its single serializer being of a JVM type):
+  a target without sources compiles as `NO-SOURCE` and produces no klib, so `build` passes while `publishToMavenCentral` fails with `FileNotFoundException: …-iosArm64Main-….klib` —
+  only the builds of `main` and of a release publish, so neither a local build nor the build of a pull request shows it.
+  A module depending on it does so from the matching source set (`jvmTest` of the generator), never from a common one.
 - `kotlin-js-store` stays in the root: the yarn lock files are per build, not per module.
 - ABI validation uses the Kotlin Gradle plugin's built-in `abiValidation()`, not the standalone binary-compatibility-validator plugin, so `apiDump` / `apiCheck` do not exist —
   after an intended public API change run `./gradlew updateKotlinAbi`, which rewrites both `<module>/api/*.api` (JVM) and `<module>/api/*.klib.api` (all non-JVM targets); `check` runs `checkKotlinAbi`.
