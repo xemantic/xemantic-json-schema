@@ -1,0 +1,15 @@
+public final class com/xemantic/json/schema/llm/ToolSchemaProfile : java/lang/Enum {
+	public static final field CLAUDE_STRICT Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static final field GEMINI_OPENAPI Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static final field OPENAI_STRICT Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static final field PORTABLE Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getStrict ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static fun values ()[Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+}
+
+public final class com/xemantic/json/schema/llm/ToolSchemaProfileKt {
+	public static final fun adaptedTo (Lcom/xemantic/json/schema/JsonSchema;Lcom/xemantic/json/schema/llm/ToolSchemaProfile;)Lcom/xemantic/json/schema/JsonSchema;
+}
+

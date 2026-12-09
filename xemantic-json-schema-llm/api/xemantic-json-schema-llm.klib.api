@@ -1,0 +1,24 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.json:xemantic-json-schema-llm>
+final enum class com.xemantic.json.schema.llm/ToolSchemaProfile : kotlin/Enum<com.xemantic.json.schema.llm/ToolSchemaProfile> { // com.xemantic.json.schema.llm/ToolSchemaProfile|null[0]
+    enum entry CLAUDE_STRICT // com.xemantic.json.schema.llm/ToolSchemaProfile.CLAUDE_STRICT|null[0]
+    enum entry GEMINI_OPENAPI // com.xemantic.json.schema.llm/ToolSchemaProfile.GEMINI_OPENAPI|null[0]
+    enum entry OPENAI_STRICT // com.xemantic.json.schema.llm/ToolSchemaProfile.OPENAI_STRICT|null[0]
+    enum entry PORTABLE // com.xemantic.json.schema.llm/ToolSchemaProfile.PORTABLE|null[0]
+
+    final val entries // com.xemantic.json.schema.llm/ToolSchemaProfile.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.json.schema.llm/ToolSchemaProfile> // com.xemantic.json.schema.llm/ToolSchemaProfile.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val strict // com.xemantic.json.schema.llm/ToolSchemaProfile.strict|{}strict[0]
+        final fun <get-strict>(): kotlin/Boolean // com.xemantic.json.schema.llm/ToolSchemaProfile.strict.<get-strict>|<get-strict>(){}[0]
+
+    final fun valueOf(kotlin/String): com.xemantic.json.schema.llm/ToolSchemaProfile // com.xemantic.json.schema.llm/ToolSchemaProfile.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.json.schema.llm/ToolSchemaProfile> // com.xemantic.json.schema.llm/ToolSchemaProfile.values|values#static(){}[0]
+}
+
+final fun (com.xemantic.json.schema/JsonSchema).com.xemantic.json.schema.llm/adaptedTo(com.xemantic.json.schema.llm/ToolSchemaProfile): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.llm/adaptedTo|adaptedTo@com.xemantic.json.schema.JsonSchema(com.xemantic.json.schema.llm.ToolSchemaProfile){}[0]
