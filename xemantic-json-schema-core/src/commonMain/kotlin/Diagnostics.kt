@@ -205,6 +205,48 @@ internal fun JsonSchema.subschemas(): List<Pair<String, Schema>> = buildList {
 }
 
 /**
+ * Returns a copy of this schema with each of its direct subschemas replaced by the result of the [transform],
+ * which is given the [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901) of the subschema,
+ * relative to this schema, e.g. `/properties/name` or `/anyOf/0`.
+ *
+ * Only the direct subschemas are visited — a [transform] calling this function on what it is given rewrites the whole tree.
+ */
+public fun JsonSchema.mapSubschemas(
+    transform: (pointer: String, schema: Schema) -> Schema
+): JsonSchema {
+    fun one(keyword: String, schema: Schema?): Schema? = schema?.let { transform("/$keyword", it) }
+    fun list(keyword: String, schemas: List<Schema>?): List<Schema>? = schemas?.mapIndexed { index, schema ->
+        transform("/$keyword/$index", schema)
+    }
+    fun map(keyword: String, schemas: Map<String, Schema>?): Map<String, Schema>? = schemas?.mapValues { [name, schema] ->
+        transform("/$keyword/${name.escapeJsonPointer()}", schema)
+    }
+    val source = this
+    return copy {
+        contentSchema = one("contentSchema", source.contentSchema)
+        properties = map("properties", source.properties)
+        patternProperties = map("patternProperties", source.patternProperties)
+        additionalProperties = one("additionalProperties", source.additionalProperties)
+        propertyNames = one("propertyNames", source.propertyNames)
+        unevaluatedProperties = one("unevaluatedProperties", source.unevaluatedProperties)
+        dependentSchemas = map("dependentSchemas", source.dependentSchemas)
+        prefixItems = list("prefixItems", source.prefixItems)
+        items = one("items", source.items)
+        contains = one("contains", source.contains)
+        unevaluatedItems = one("unevaluatedItems", source.unevaluatedItems)
+        allOf = list("allOf", source.allOf)
+        anyOf = list("anyOf", source.anyOf)
+        oneOf = list("oneOf", source.oneOf)
+        not = one("not", source.not)
+        ifSchema = one("if", source.ifSchema)
+        thenSchema = one("then", source.thenSchema)
+        elseSchema = one("else", source.elseSchema)
+        defs = map($$"$defs", source.defs)
+        definitions = map("definitions", source.definitions)
+    }
+}
+
+/**
  * This string escaped as a reference token of a JSON Pointer: `~` as `~0`, and `/` as `~1`.
  */
 @InternalJsonSchemaApi

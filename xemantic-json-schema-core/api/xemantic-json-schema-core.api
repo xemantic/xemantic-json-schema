@@ -2,6 +2,7 @@ public final class com/xemantic/json/schema/DiagnosticsKt {
 	public static final fun diagnostics (Lcom/xemantic/json/schema/Schema;Ljava/util/List;)Ljava/util/List;
 	public static synthetic fun diagnostics$default (Lcom/xemantic/json/schema/Schema;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
 	public static final fun escapeJsonPointer (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun mapSubschemas (Lcom/xemantic/json/schema/JsonSchema;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/json/schema/JsonSchema;
 	public static final fun unknownPropertyDiagnostics (Ljava/util/Map;Lcom/xemantic/json/schema/ObjectCodec;Ljava/lang/String;)Ljava/util/List;
 }
 
@@ -233,6 +234,7 @@ public final class com/xemantic/json/schema/JsonSchemaBuilder {
 
 public final class com/xemantic/json/schema/JsonSchemaBuilderKt {
 	public static final fun JsonSchema (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/JsonSchema;
+	public static synthetic fun JsonSchema$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/xemantic/json/schema/JsonSchema;
 	public static final fun copy (Lcom/xemantic/json/schema/JsonSchema;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/JsonSchema;
 }
 

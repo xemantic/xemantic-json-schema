@@ -577,4 +577,49 @@ class JsonSchemaTest {
         """.trimIndent()
     }
 
+    @Test
+    fun `should map every subschema with its pointer`() {
+        // given
+        val schema = decode($$"""
+            {
+              "contentSchema": {},
+              "properties": {"a/b": {}},
+              "patternProperties": {"^x": {}},
+              "additionalProperties": {},
+              "propertyNames": {},
+              "unevaluatedProperties": {},
+              "dependentSchemas": {"a": {}},
+              "prefixItems": [{}, {}],
+              "items": {},
+              "contains": {},
+              "unevaluatedItems": {},
+              "allOf": [{}],
+              "anyOf": [{}],
+              "oneOf": [{}],
+              "not": {},
+              "if": {},
+              "then": {},
+              "else": {},
+              "$defs": {"A": {}},
+              "definitions": {"B": {}},
+              "title": "kept"
+            }
+        """.trimIndent()) as JsonSchema
+        val pointers = mutableListOf<String>()
+
+        // when
+        val mapped = schema.mapSubschemas { pointer, _ ->
+            pointers += pointer
+            Schema.False
+        }
+
+        // then
+        assert(pointers.sorted() == schema.subschemas().map { it.first }.sorted())
+        assert("/properties/a~1b" in pointers)
+        assert("/prefixItems/1" in pointers)
+        assert(mapped.subschemas().size == pointers.size)
+        assert(mapped.subschemas().all { it.second == Schema.False })
+        assert(mapped.title == "kept")
+    }
+
 }
