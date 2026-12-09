@@ -18,7 +18,6 @@
 
 package com.xemantic.json.schema
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
@@ -171,7 +170,6 @@ public abstract class ObjectCodecSerializer<T : Any>(
 
     public abstract val codec: ObjectCodec<T, *>
 
-    @OptIn(ExperimentalSerializationApi::class)
     override val descriptor: SerialDescriptor = SerialDescriptor(
         serialName = serialName,
         original = JsonObject.serializer().descriptor
@@ -195,7 +193,6 @@ public abstract class ObjectCodecSerializer<T : Any>(
 
 internal object SchemaSerializer : KSerializer<Schema> {
 
-    @OptIn(ExperimentalSerializationApi::class)
     override val descriptor: SerialDescriptor = SerialDescriptor(
         serialName = "com.xemantic.json.schema.Schema",
         original = JsonElement.serializer().descriptor
@@ -326,7 +323,6 @@ private fun jsonSchemaCodec(): ObjectCodec<JsonSchema, JsonSchemaBuilder> {
 @InternalJsonSchemaApi
 public object JsonValueSerializer : KSerializer<JsonElement> {
 
-    @OptIn(ExperimentalSerializationApi::class)
     override val descriptor: SerialDescriptor = SerialDescriptor(
         serialName = "com.xemantic.json.schema.JsonValue",
         original = JsonElement.serializer().descriptor
