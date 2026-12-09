@@ -1,3 +1,36 @@
+public final class com/xemantic/json/schema/llm/ToolDefinition {
+	public final fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getInputSchema ()Lcom/xemantic/json/schema/JsonSchema;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStrict ()Z
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/llm/ToolDefinitionBuilder {
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getInputSchema ()Lcom/xemantic/json/schema/JsonSchema;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStrict ()Ljava/lang/Boolean;
+	public final fun setDescription (Ljava/lang/String;)V
+	public final fun setInputSchema (Lcom/xemantic/json/schema/JsonSchema;)V
+	public final fun setName (Ljava/lang/String;)V
+	public final fun setStrict (Ljava/lang/Boolean;)V
+}
+
+public final class com/xemantic/json/schema/llm/ToolDefinitionBuilderKt {
+	public static final fun ToolDefinition (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/ToolDefinition;
+	public static final fun copy (Lcom/xemantic/json/schema/llm/ToolDefinition;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/ToolDefinition;
+}
+
+public final class com/xemantic/json/schema/llm/ToolDefinitionKt {
+	public static final fun adaptedTo (Lcom/xemantic/json/schema/llm/ToolDefinition;Lcom/xemantic/json/schema/llm/ToolSchemaProfile;)Lcom/xemantic/json/schema/llm/ToolDefinition;
+	public static final fun getToolName (Lkotlinx/serialization/descriptors/SerialDescriptor;)Ljava/lang/String;
+	public static final fun toolDefinitionOf (Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlinx/serialization/descriptors/SerialDescriptor;Ljava/lang/String;Ljava/lang/String;)Lcom/xemantic/json/schema/llm/ToolDefinition;
+	public static synthetic fun toolDefinitionOf$default (Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlinx/serialization/descriptors/SerialDescriptor;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/json/schema/llm/ToolDefinition;
+}
+
 public final class com/xemantic/json/schema/llm/ToolSchemaProfile : java/lang/Enum {
 	public static final field CLAUDE_STRICT Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
 	public static final field GEMINI_OPENAPI Lcom/xemantic/json/schema/llm/ToolSchemaProfile;

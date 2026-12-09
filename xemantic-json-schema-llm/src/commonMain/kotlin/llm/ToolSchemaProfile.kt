@@ -25,7 +25,7 @@ import com.xemantic.json.schema.JsonSchema
  * The rules follow the documentation of the providers as of 2026-12-09, and may lag behind it.
  *
  * @property strict whether the provider guarantees an input valid against the adapted schema,
- *   which is requested with the `strict` flag of the tool.
+ *   which is requested with the `strict` flag of the tool, see [ToolDefinition.strict].
  */
 public enum class ToolSchemaProfile(
     public val strict: Boolean,

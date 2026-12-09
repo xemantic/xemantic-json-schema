@@ -21,4 +21,44 @@ final enum class com.xemantic.json.schema.llm/ToolSchemaProfile : kotlin/Enum<co
     final fun values(): kotlin/Array<com.xemantic.json.schema.llm/ToolSchemaProfile> // com.xemantic.json.schema.llm/ToolSchemaProfile.values|values#static(){}[0]
 }
 
+final class com.xemantic.json.schema.llm/ToolDefinition { // com.xemantic.json.schema.llm/ToolDefinition|null[0]
+    final val description // com.xemantic.json.schema.llm/ToolDefinition.description|{}description[0]
+        final fun <get-description>(): kotlin/String? // com.xemantic.json.schema.llm/ToolDefinition.description.<get-description>|<get-description>(){}[0]
+    final val inputSchema // com.xemantic.json.schema.llm/ToolDefinition.inputSchema|{}inputSchema[0]
+        final fun <get-inputSchema>(): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.llm/ToolDefinition.inputSchema.<get-inputSchema>|<get-inputSchema>(){}[0]
+    final val name // com.xemantic.json.schema.llm/ToolDefinition.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.json.schema.llm/ToolDefinition.name.<get-name>|<get-name>(){}[0]
+    final val strict // com.xemantic.json.schema.llm/ToolDefinition.strict|{}strict[0]
+        final fun <get-strict>(): kotlin/Boolean // com.xemantic.json.schema.llm/ToolDefinition.strict.<get-strict>|<get-strict>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.json.schema.llm/ToolDefinition.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.json.schema.llm/ToolDefinition.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.json.schema.llm/ToolDefinition.toString|toString(){}[0]
+}
+
+final class com.xemantic.json.schema.llm/ToolDefinitionBuilder { // com.xemantic.json.schema.llm/ToolDefinitionBuilder|null[0]
+    final var description // com.xemantic.json.schema.llm/ToolDefinitionBuilder.description|{}description[0]
+        final fun <get-description>(): kotlin/String? // com.xemantic.json.schema.llm/ToolDefinitionBuilder.description.<get-description>|<get-description>(){}[0]
+        final fun <set-description>(kotlin/String?) // com.xemantic.json.schema.llm/ToolDefinitionBuilder.description.<set-description>|<set-description>(kotlin.String?){}[0]
+    final var inputSchema // com.xemantic.json.schema.llm/ToolDefinitionBuilder.inputSchema|{}inputSchema[0]
+        final fun <get-inputSchema>(): com.xemantic.json.schema/JsonSchema? // com.xemantic.json.schema.llm/ToolDefinitionBuilder.inputSchema.<get-inputSchema>|<get-inputSchema>(){}[0]
+        final fun <set-inputSchema>(com.xemantic.json.schema/JsonSchema?) // com.xemantic.json.schema.llm/ToolDefinitionBuilder.inputSchema.<set-inputSchema>|<set-inputSchema>(com.xemantic.json.schema.JsonSchema?){}[0]
+    final var name // com.xemantic.json.schema.llm/ToolDefinitionBuilder.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // com.xemantic.json.schema.llm/ToolDefinitionBuilder.name.<get-name>|<get-name>(){}[0]
+        final fun <set-name>(kotlin/String?) // com.xemantic.json.schema.llm/ToolDefinitionBuilder.name.<set-name>|<set-name>(kotlin.String?){}[0]
+    final var strict // com.xemantic.json.schema.llm/ToolDefinitionBuilder.strict|{}strict[0]
+        final fun <get-strict>(): kotlin/Boolean? // com.xemantic.json.schema.llm/ToolDefinitionBuilder.strict.<get-strict>|<get-strict>(){}[0]
+        final fun <set-strict>(kotlin/Boolean?) // com.xemantic.json.schema.llm/ToolDefinitionBuilder.strict.<set-strict>|<set-strict>(kotlin.Boolean?){}[0]
+}
+
+final val com.xemantic.json.schema.llm/toolName // com.xemantic.json.schema.llm/toolName|@kotlinx.serialization.descriptors.SerialDescriptor{}toolName[0]
+    final fun (kotlinx.serialization.descriptors/SerialDescriptor).<get-toolName>(): kotlin/String // com.xemantic.json.schema.llm/toolName.<get-toolName>|<get-toolName>@kotlinx.serialization.descriptors.SerialDescriptor(){}[0]
+
+final fun (com.xemantic.json.schema.generator/JsonSchemaGenerator).com.xemantic.json.schema.llm/toolDefinitionOf(kotlinx.serialization.descriptors/SerialDescriptor, kotlin/String? = ..., kotlin/String? = ...): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/toolDefinitionOf|toolDefinitionOf@com.xemantic.json.schema.generator.JsonSchemaGenerator(kotlinx.serialization.descriptors.SerialDescriptor;kotlin.String?;kotlin.String?){}[0]
+final fun (com.xemantic.json.schema.llm/ToolDefinition).com.xemantic.json.schema.llm/adaptedTo(com.xemantic.json.schema.llm/ToolSchemaProfile): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/adaptedTo|adaptedTo@com.xemantic.json.schema.llm.ToolDefinition(com.xemantic.json.schema.llm.ToolSchemaProfile){}[0]
+final fun (com.xemantic.json.schema.llm/ToolDefinition).com.xemantic.json.schema.llm/copy(kotlin/Function1<com.xemantic.json.schema.llm/ToolDefinitionBuilder, kotlin/Unit>): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/copy|copy@com.xemantic.json.schema.llm.ToolDefinition(kotlin.Function1<com.xemantic.json.schema.llm.ToolDefinitionBuilder,kotlin.Unit>){}[0]
 final fun (com.xemantic.json.schema/JsonSchema).com.xemantic.json.schema.llm/adaptedTo(com.xemantic.json.schema.llm/ToolSchemaProfile): com.xemantic.json.schema/JsonSchema // com.xemantic.json.schema.llm/adaptedTo|adaptedTo@com.xemantic.json.schema.JsonSchema(com.xemantic.json.schema.llm.ToolSchemaProfile){}[0]
+final fun com.xemantic.json.schema.llm/ToolDefinition(kotlin/Function1<com.xemantic.json.schema.llm/ToolDefinitionBuilder, kotlin/Unit>): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/ToolDefinition|ToolDefinition(kotlin.Function1<com.xemantic.json.schema.llm.ToolDefinitionBuilder,kotlin.Unit>){}[0]
+final inline fun <#A: reified kotlin/Any?> (com.xemantic.json.schema.generator/JsonSchemaGenerator).com.xemantic.json.schema.llm/toolDefinitionOf(kotlin/String? = ..., kotlin/String? = ...): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/toolDefinitionOf|toolDefinitionOf@com.xemantic.json.schema.generator.JsonSchemaGenerator(kotlin.String?;kotlin.String?){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> com.xemantic.json.schema.llm/toolDefinitionOf(kotlin/String? = ..., kotlin/String? = ...): com.xemantic.json.schema.llm/ToolDefinition // com.xemantic.json.schema.llm/toolDefinitionOf|toolDefinitionOf(kotlin.String?;kotlin.String?){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> com.xemantic.json.schema.llm/toolNameOf(): kotlin/String // com.xemantic.json.schema.llm/toolNameOf|toolNameOf(){0§<kotlin.Any?>}[0]

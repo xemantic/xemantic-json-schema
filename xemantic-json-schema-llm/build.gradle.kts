@@ -3,10 +3,12 @@ import com.xemantic.json.schema.buildlogic.allTargets
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.plugin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.xemantic.kotlin.data.api)
     id("xemantic.json.schema.convention")
 }
 
-description = "Adapts a JSON Schema to what the tool use (function calling) of an LLM API accepts"
+description = "Defines the tool of an LLM from an annotated @Serializable Kotlin class, and adapts its JSON Schema to what the tool use (function calling) of an LLM API accepts"
 
 kotlin {
 
@@ -16,14 +18,12 @@ kotlin {
 
         commonMain {
             dependencies {
-                api(project(":xemantic-json-schema-core"))
+                api(project(":xemantic-json-schema-generator"))
             }
         }
 
         commonTest {
             dependencies {
-                // only GeneratedSchemaTest needs the generator, to adapt what it really generates
-                implementation(project(":xemantic-json-schema-generator"))
                 implementation(libs.kotlin.test)
                 implementation(libs.xemantic.kotlin.test)
             }
