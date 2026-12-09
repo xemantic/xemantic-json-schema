@@ -131,7 +131,6 @@ class JsonNumberTest {
     @Test
     fun `should create a JSON number of a Double`() {
         // given
-        // the literal of a Double depends on the platform (1.0E-9 on the JVM, 1e-9 on JS), its value does not
         val values = listOf(1.5, -0.25, 0.1, 1e-9, 1e21, Double.MAX_VALUE, Double.MIN_VALUE)
 
         // when
@@ -140,6 +139,28 @@ class JsonNumberTest {
         // then
         assert(numbers.map { it.toDouble() } == values)
         assert(JsonNumber(1.5).literal == "1.5")
+    }
+
+    @Test
+    fun `should create the same literal of a Double on every platform`() {
+        // when
+        val literals = listOf(
+            1.0, -1.0, 0.0, 1.5, 0.1, 100.0, 1234567.0, 0.001, 123.456,
+            1e7, 1e-5, 1.5e-4, 1e21, 1.234e10, -2.5e-7
+        ).map { JsonNumber(it).literal }
+
+        // then
+        assert(
+            literals == listOf(
+                "1.0", "-1.0", "0.0", "1.5", "0.1", "100.0", "1234567.0", "0.001", "123.456",
+                "1.0E7", "1.0E-5", "1.5E-4", "1.0E21", "1.234E10", "-2.5E-7"
+            )
+        )
+    }
+
+    @Test
+    fun `should create equal JSON numbers of a Double and of its literal`() {
+        assert(JsonNumber(1.0) == JsonNumber("1.0"))
     }
 
     @Test

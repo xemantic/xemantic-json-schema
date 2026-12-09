@@ -20,12 +20,12 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.MetaSerializable
 
 /**
- * The format the string must follow.
+ * The format the string, or the number, must follow.
  * Will add [format](https://json-schema.org/understanding-json-schema/reference/string#format)
- * keyword to generated JSON schema of the `string` property.
+ * keyword to generated JSON schema of the `string`, the `integer` or the `number` property.
  *
  * The `format` keyword is open by design, so the format is given by its name:
- * one of the constants of this annotation, like [Format.EMAIL], or any other name.
+ * one of the constants of this annotation, like [Format.EMAIL] or [Format.INT64], or any other name.
  *
  * Example usage:
  * ```
@@ -34,6 +34,9 @@ import kotlinx.serialization.MetaSerializable
  *
  * @Format("semver")
  * val version: String
+ *
+ * @Format(Format.INT64)
+ * val id: Long
  * ```
  */
 @OptIn(ExperimentalSerializationApi::class)
@@ -44,7 +47,7 @@ public annotation class Format(
 ) {
 
     /**
-     * The names of the formats known to `com.xemantic.json.schema.StringFormat` of the core module.
+     * The names of the formats known to `com.xemantic.json.schema.SchemaFormat` of the core module.
      */
     public companion object {
 
@@ -271,6 +274,27 @@ public annotation class Format(
          * Represents a language code (e.g., "en", "fr").
          */
         public const val LANGUAGE_CODE: String = "language-code"
+
+        // Formats of numbers
+        /**
+         * An `int32` format of an integer, from the format registry of OpenAPI: a signed 32-bit integer.
+         */
+        public const val INT32: String = "int32"
+
+        /**
+         * An `int64` format of an integer, from the format registry of OpenAPI: a signed 64-bit integer.
+         */
+        public const val INT64: String = "int64"
+
+        /**
+         * A `float` format of a number, from the format registry of OpenAPI: a single precision floating point number.
+         */
+        public const val FLOAT: String = "float"
+
+        /**
+         * A `double` format of a number, from the format registry of OpenAPI: a double precision floating point number.
+         */
+        public const val DOUBLE: String = "double"
 
     }
 

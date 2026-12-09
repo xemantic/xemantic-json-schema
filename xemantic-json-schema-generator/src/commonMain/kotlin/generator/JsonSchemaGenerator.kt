@@ -21,8 +21,10 @@ import com.xemantic.json.schema.JsonSchema
 import com.xemantic.json.schema.JsonSchemaBuilder
 import com.xemantic.json.schema.JsonType
 import com.xemantic.json.schema.Schema
-import com.xemantic.json.schema.StringFormat
+import com.xemantic.json.schema.SchemaFormat
 import com.xemantic.json.schema.copy
+import com.xemantic.json.schema.enum
+import com.xemantic.json.schema.escapeJsonPointer
 import com.xemantic.json.schema.annotation.ContentMediaType
 import com.xemantic.json.schema.annotation.Default
 import com.xemantic.json.schema.annotation.Description
@@ -96,6 +98,10 @@ import kotlinx.serialization.serializer
  * ```
  * val generator = JsonSchemaGenerator(json)
  * ```
+ *
+ * A property of the `JsonElement` type of kotlinx.serialization is described as any JSON,
+ * and a `JsonObject`, or a `JsonArray`, one as any object, or any array.
+ * The keys of a map which are enums, or integers, are described with `propertyNames`.
  *
  * An annotation which does not apply to the type of its property, e.g. [MinLength] on an `Int`,
  * and a type which cannot be described, e.g. an interface with no subclasses registered in the
@@ -254,27 +260,39 @@ public class JsonSchemaGeneratorConfiguration(
     public val definitionName: (serialName: String) -> String = ::defaultDefinitionName,
 
     /**
-     * The formats of the types serialized as strings, by serial name, e.g. `com.example.Link` to [StringFormat.Uri].
+     * The formats of the types serialized as strings, by serial name, e.g. `com.example.Link` to [SchemaFormat.Uri].
      *
      * They add to the formats of the types known to the generator, and take precedence over them:
-     * `kotlin.uuid.Uuid` ([StringFormat.Uuid]), `kotlin.time.Duration` ([StringFormat.Duration]),
-     * `kotlin.time.Instant` and `kotlinx.datetime.Instant` ([StringFormat.DateTime]),
-     * `kotlinx.datetime.LocalDate` ([StringFormat.Date]) and `kotlinx.datetime.LocalTime` ([StringFormat.Time]).
+     * `kotlin.uuid.Uuid` ([SchemaFormat.Uuid]), `kotlin.time.Duration` ([SchemaFormat.Duration]),
+     * `kotlin.time.Instant` and `kotlinx.datetime.Instant` ([SchemaFormat.DateTime]),
+     * `kotlinx.datetime.LocalDate` ([SchemaFormat.Date]) and `kotlinx.datetime.LocalTime` ([SchemaFormat.Time]).
      * A [Format][com.xemantic.json.schema.annotation.Format] annotation takes precedence over both.
      */
-    public val formats: Map<String, StringFormat> = emptyMap()
+    public val formats: Map<String, SchemaFormat> = emptyMap()
 
 )
 
 private val UNSIGNED_TYPES = setOf("kotlin.UByte", "kotlin.UShort", "kotlin.UInt", "kotlin.ULong")
 
+/**
+ * The JSON types held by the `JsonElement` of kotlinx.serialization, and by its subclasses: none of them means any JSON.
+ * Their descriptors do not say it — the one of `JsonElement` is of a sealed class, but with no subclasses to read.
+ */
+private val JSON_VALUE_TYPES: Map<String, Set<JsonType>> = mapOf(
+    "kotlinx.serialization.json.JsonElement" to emptySet(),
+    "kotlinx.serialization.json.JsonObject" to setOf(JsonType.Object),
+    "kotlinx.serialization.json.JsonArray" to setOf(JsonType.Array),
+    "kotlinx.serialization.json.JsonPrimitive" to setOf(JsonType.String, JsonType.Number, JsonType.Boolean, JsonType.Null),
+    "kotlinx.serialization.json.JsonNull" to setOf(JsonType.Null)
+)
+
 private val BUILT_IN_FORMATS = mapOf(
-    "kotlin.uuid.Uuid" to StringFormat.Uuid,
-    "kotlin.time.Duration" to StringFormat.Duration,
-    "kotlin.time.Instant" to StringFormat.DateTime,
-    "kotlinx.datetime.Instant" to StringFormat.DateTime,
-    "kotlinx.datetime.LocalDate" to StringFormat.Date,
-    "kotlinx.datetime.LocalTime" to StringFormat.Time
+    "kotlin.uuid.Uuid" to SchemaFormat.Uuid,
+    "kotlin.time.Duration" to SchemaFormat.Duration,
+    "kotlin.time.Instant" to SchemaFormat.DateTime,
+    "kotlinx.datetime.Instant" to SchemaFormat.DateTime,
+    "kotlinx.datetime.LocalDate" to SchemaFormat.Date,
+    "kotlinx.datetime.LocalTime" to SchemaFormat.Time
 )
 
 // an interface, or an open class, has the serial name of its polymorphic serializer: kotlinx.serialization.Polymorphic<Name>
@@ -377,6 +395,7 @@ private class Generation(
         }
         val nullable = allowNull && declaredNullable
         val meta = outerMeta + d.annotations
+        JSON_VALUE_TYPES[d.typeName]?.let { return jsonValueSchema(it, meta, path, nullable) }
         return when (d.kind) {
             PrimitiveKind.STRING -> stringSchema(d, meta, path, nullable)
             PrimitiveKind.CHAR -> charSchema(meta, path, nullable)
@@ -424,6 +443,23 @@ private class Generation(
         }
     }
 
+    /**
+     * The schema of a `JsonElement`, or of one of its subclasses, which holds any JSON of the given [types].
+     */
+    private fun jsonValueSchema(
+        types: Set<JsonType>,
+        meta: List<Annotation>,
+        path: String,
+        nullable: Boolean
+    ): JsonSchema {
+        meta.requireApplicable("a JSON value", path) { false }
+        return JsonSchema {
+            // no type at all admits any value, null included
+            type = types.ifEmpty { null }?.let { if (nullable) it + JsonType.Null else it }
+            common(meta, stringLike = false, path)
+        }
+    }
+
     private fun charSchema(
         meta: List<Annotation>,
         path: String,
@@ -445,12 +481,13 @@ private class Generation(
         path: String,
         nullable: Boolean
     ): JsonSchema {
-        meta.requireApplicable("a number", path) { it is Min || it is Max || it is MultipleOf }
+        meta.requireApplicable("a number", path) { it is Min || it is Max || it is MultipleOf || it is Format }
         val min = meta.find<Min>()
         val max = meta.find<Max>()
         return JsonSchema {
             this.type = types(type, nullable)
             common(meta, stringLike = false, path)
+            format = meta.find<Format>()?.let { SchemaFormat.of(it.value) }
             multipleOf = meta.find<MultipleOf>()?.let { number(it.value, "MultipleOf", path) }
             minimum = min?.takeUnless { it.exclusive }?.let { number(it.value, "Min", path) }
             exclusiveMinimum = min?.takeIf { it.exclusive }?.let { number(it.value, "Min", path) }
@@ -503,9 +540,53 @@ private class Generation(
             type = types(JsonType.Object, nullable)
             common(meta, stringLike = false, path)
             additionalProperties = schema(descriptor.elements().last().descriptor, meta.ofItems(), "$path[*]")
-            propertyNames = meta.find<KeyPattern>()?.let { JsonSchema { pattern = it.value } }
+            val keys = keySchema(descriptor.elements().first().descriptor, path)
+            val keyPattern = meta.find<KeyPattern>()?.value
+            propertyNames = when {
+                keyPattern == null -> keys
+                keys == null -> JsonSchema { pattern = keyPattern }
+                else -> keys.copy { pattern = keyPattern }
+            }
             minProperties = meta.find<MinProperties>()?.let { size(it.value, "MinProperties", path) }
             maxProperties = meta.find<MaxProperties>()?.let { size(it.value, "MaxProperties", path) }
+        }
+    }
+
+    /**
+     * The schema of the keys of a map, or `null` if they are any strings:
+     * `Json` encodes a key which is a number, a boolean, or an enum, as a string, and it has to be decoded from it.
+     *
+     * @param unsigned whether a value class wrapping the type is an unsigned number.
+     */
+    private fun keySchema(
+        descriptor: SerialDescriptor,
+        path: String,
+        unsigned: Boolean = false
+    ): JsonSchema? {
+        var d = descriptor
+        if (d.kind == CONTEXTUAL) {
+            d = @OptIn(ExperimentalSerializationApi::class) config.serializersModule.getContextualDescriptor(d)
+                ?: fail("No contextual serializer of '${d.typeName}' is registered in the serializersModule", path)
+        }
+        if (d.isInline) {
+            return keySchema(d.elements().single().descriptor, path, unsigned || d.typeName in UNSIGNED_TYPES)
+        }
+        return when (d.kind) {
+            PrimitiveKind.STRING,
+            PrimitiveKind.CHAR,
+            PrimitiveKind.FLOAT,
+            PrimitiveKind.DOUBLE -> null
+            PrimitiveKind.INT,
+            PrimitiveKind.LONG,
+            PrimitiveKind.SHORT,
+            PrimitiveKind.BYTE -> JsonSchema { pattern = if (unsigned) "^[0-9]+$" else "^-?[0-9]+$" }
+            PrimitiveKind.BOOLEAN -> JsonSchema { enum("true", "false") }
+            SerialKind.ENUM -> JsonSchema { enum = d.elements().map { JsonPrimitive(it.name) } }
+            else -> fail(
+                "The key of a map must be encoded as a string, which '${d.typeName}' is not: " +
+                    "a map of such keys is encoded as an array",
+                path
+            )
         }
     }
 
@@ -652,8 +733,7 @@ private class Generation(
 
     private fun definitionRef(name: String): String {
         val keyword = if (useDefs) $$"$defs" else "definitions"
-        // escaped as a JSON Pointer token
-        return "#/$keyword/${name.replace("~", "~0").replace("/", "~1")}"
+        return "#/$keyword/${name.escapeJsonPointer()}"
     }
 
 }
@@ -725,7 +805,7 @@ private fun isNumber(literal: String): Boolean = try {
 
 private fun JsonSchemaBuilder.stringContent(meta: List<Annotation>) {
     pattern = meta.find<Pattern>()?.value
-    format = meta.find<Format>()?.let { StringFormat.of(it.value) }
+    format = meta.find<Format>()?.let { SchemaFormat.of(it.value) }
     contentEncoding = meta.find<Encoding>()?.value
     contentMediaType = meta.find<ContentMediaType>()?.value
 }

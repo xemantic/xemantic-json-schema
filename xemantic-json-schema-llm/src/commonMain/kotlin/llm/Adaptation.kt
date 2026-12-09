@@ -22,61 +22,19 @@ import com.xemantic.json.schema.JsonSchemaBuilder
 import com.xemantic.json.schema.JsonType
 import com.xemantic.json.schema.Schema
 import com.xemantic.json.schema.copy
+import com.xemantic.json.schema.escapeJsonPointer
 import com.xemantic.json.schema.mapSubschemas
+import com.xemantic.json.schema.walk
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 
 /**
- * What a [ToolSchemaProfile] accepts.
- *
- * @property inlineRefs whether the referred schemas are repeated in place, as the provider does not resolve references.
- * @property defsKeyword whether the schemas have to be defined in `$defs`, not in `definitions`.
- * @property recursion whether a schema may refer to itself.
- * @property maps whether `additionalProperties` may be a schema, describing a map.
- * @property closeObjects whether every object has to forbid additional properties.
- * @property stripAdditionalProperties whether the `additionalProperties` keyword is not known to the provider.
- * @property requireAll whether every property has to be required, an optional one admitting `null` instead.
- * @property typeNextToAnyOf whether `anyOf` may stand next to `type`.
- * @property allOf whether `allOf` is accepted.
- * @property rootUnion whether the root schema may be a union.
- * @property unknownKeywords whether the keywords which are not the ones of JSON Schema are kept.
- * @property dropCore whether the keywords identifying a schema (`$schema`, `$id`, …) are removed.
- * @property openApi whether the schema is a Schema Object of OpenAPI 3.0: `nullable` instead of the `null` type,
- *   `enum` instead of `const`, and an `enum` of strings only.
- * @property described the keywords moved to the description.
- * @property maxMinItems the highest `minItems` accepted, a higher one being moved to the description.
- * @property formats the formats accepted, any other one being moved to the description; all of them if `null`.
- * @property maxOptionalProperties the highest number of optional properties accepted.
- * @property maxUnionProperties the highest number of schemas of a union type accepted.
- */
-internal class Rules(
-    val inlineRefs: Boolean = false,
-    val defsKeyword: Boolean = false,
-    val recursion: Boolean = false,
-    val maps: Boolean = false,
-    val closeObjects: Boolean = false,
-    val stripAdditionalProperties: Boolean = false,
-    val requireAll: Boolean = false,
-    val typeNextToAnyOf: Boolean = true,
-    val allOf: Boolean = false,
-    val rootUnion: Boolean = false,
-    val unknownKeywords: Boolean = false,
-    val dropCore: Boolean = false,
-    val openApi: Boolean = false,
-    val described: Set<String> = emptySet(),
-    val maxMinItems: Long? = null,
-    val formats: Set<String>? = null,
-    val maxOptionalProperties: Int? = null,
-    val maxUnionProperties: Int? = null
-)
-
-/**
  * A single adaptation of a schema: the definitions of the root schema are what its references are resolved against.
  */
 internal class Adaptation(
-    private val rules: Rules,
+    private val rules: ToolSchemaProfile,
     private val root: JsonSchema
 ) {
 
@@ -86,13 +44,26 @@ internal class Adaptation(
         root.defs?.forEach { put("#/\$defs/${it.key.escapeJsonPointer()}", it.value) }
     }
 
-    /** With [Rules.inlineRefs]: the references being repeated in place. */
+    /** With [ToolSchemaProfile.inlineRefs]: the references being repeated in place. */
     private val inlining = mutableListOf<String>()
 
     private var optionalProperties = 0
 
     private var unionProperties = 0
 
+    /** What cannot be adapted, in the order it was found: the adaptation goes on after each, to find them all. */
+    val problems = mutableListOf<AdaptationProblem>()
+
+    private fun report(message: String, pointer: String) {
+        problems += AdaptationProblem {
+            this.pointer = pointer
+            this.message = message
+        }
+    }
+
+    /**
+     * The adapted schema, which is one the profile accepts only if no [problems] were found.
+     */
     fun adapt(): JsonSchema {
         if (!rules.inlineRefs && !rules.recursion) requireNoRecursion()
         // the definitions of a schema repeated in place are not needed anymore
@@ -100,10 +71,10 @@ internal class Adaptation(
         var adapted = adapt(body, pointer = "", isRoot = true) as JsonSchema
         if (rules.defsKeyword) adapted = adapted.definingInDefs()
         rules.maxOptionalProperties?.let { max ->
-            if (optionalProperties > max) fail("$optionalProperties optional properties, while at most $max are accepted", "")
+            if (optionalProperties > max) report("$optionalProperties optional properties, while at most $max are accepted", "")
         }
         rules.maxUnionProperties?.let { max ->
-            if (unionProperties > max) fail("$unionProperties schemas of a union type, while at most $max are accepted", "")
+            if (unionProperties > max) report("$unionProperties schemas of a union type, while at most $max are accepted", "")
         }
         return adapted
     }
@@ -114,34 +85,50 @@ internal class Adaptation(
         isRoot: Boolean = false
     ): Schema {
         if (schema !is JsonSchema) return schema
-        requireSupported(schema, pointer, isRoot)
         var s: JsonSchema = schema
+        // the keys are described as they are written, before the schema of them is adapted
+        val keys = if ("propertyNames" in rules.described) s.propertyNames?.keysPhrase() else null
+        if (keys != null) s = s.copy { propertyNames = null }
+        requireSupported(s, pointer, isRoot)
         s.ref?.let { ref ->
             if (rules.inlineRefs) return inlined(s, ref, pointer)
-            if (!ref.startsWith("#")) fail("The reference '$ref' to another document is not accepted", pointer)
-            if (rules.defsKeyword && ref.startsWith("#/definitions/")) {
+            if (!ref.startsWith("#")) report("The reference '$ref' to another document is not accepted", pointer)
+            if (!rules.refSiblings && s.copy { this.ref = null } != JsonSchema { }) {
+                // the form of a nullable reference: the annotations stand next to an anyOf, not next to the reference
+                if (s.anyOf != null) {
+                    report("The reference '$ref' next to anyOf cannot be said as an alternative of it", pointer)
+                } else {
+                    s = s.copy {
+                        this.ref = null
+                        anyOf = listOf(JsonSchema { this.ref = ref })
+                    }
+                }
+            } else if (rules.defsKeyword && ref.startsWith("#/definitions/")) {
                 s = s.copy { this.ref = "#/\$defs/" + ref.removePrefix("#/definitions/") }
             }
         }
         s = s.mapSubschemas { relative, subschema -> adapt(subschema, pointer + relative) }
         s.oneOf?.let { alternatives ->
-            if (s.anyOf != null) fail("oneOf next to anyOf cannot be said as a single anyOf", pointer)
-            s = s.copy {
-                anyOf = alternatives
-                oneOf = null
+            if (s.anyOf != null) {
+                report("oneOf next to anyOf cannot be said as a single anyOf", pointer)
+            } else {
+                s = s.copy {
+                    anyOf = alternatives
+                    oneOf = null
+                }
             }
         }
         if (isRoot) {
-            if (s.type != setOf(JsonType.Object)) fail("The schema of the input of a tool must be of the object type", pointer)
+            if (s.type != setOf(JsonType.Object)) report("The schema of the input of a tool must be of the object type", pointer)
             if (s.anyOf != null && !rules.rootUnion) {
-                fail("The schema of the input of a tool cannot be a union: make it a property of a class", pointer)
+                report("The schema of the input of a tool cannot be a union: make it a property of a class", pointer)
             }
         }
         if (!rules.typeNextToAnyOf) s = s.withAnyOfAlone(pointer)
         if (rules.openApi) s = s.asOpenApi(pointer)
         s = s.withAdditionalProperties(pointer)
         if (rules.requireAll) s = s.requiringAll()
-        s = s.describingConstraints()
+        s = s.describingConstraints(keys)
         if (rules.dropCore) {
             s = s.copy {
                 this.schema = null
@@ -164,25 +151,28 @@ internal class Adaptation(
             fun check(keyword: String, value: Any?) {
                 if (value != null) add(keyword)
             }
-            check("not", schema.not)
-            check("if", schema.ifSchema)
-            check("then", schema.thenSchema)
-            check("else", schema.elseSchema)
-            check("dependentSchemas", schema.dependentSchemas)
-            check("dependentRequired", schema.dependentRequired)
-            check("patternProperties", schema.patternProperties)
-            check("propertyNames", schema.propertyNames)
-            check("unevaluatedProperties", schema.unevaluatedProperties)
-            check("unevaluatedItems", schema.unevaluatedItems)
-            check("prefixItems", schema.prefixItems)
-            check("contains", schema.contains)
-            check("minContains", schema.minContains)
-            check("maxContains", schema.maxContains)
-            check("contentSchema", schema.contentSchema)
+            if (!rules.lenient) {
+                check("not", schema.not)
+                check("if", schema.ifSchema)
+                check("then", schema.thenSchema)
+                check("else", schema.elseSchema)
+                check("dependentSchemas", schema.dependentSchemas)
+                check("dependentRequired", schema.dependentRequired)
+                check("patternProperties", schema.patternProperties)
+                check("propertyNames", schema.propertyNames)
+                check("unevaluatedProperties", schema.unevaluatedProperties)
+                check("unevaluatedItems", schema.unevaluatedItems)
+                check("prefixItems", schema.prefixItems)
+                check("contains", schema.contains)
+                check("minContains", schema.minContains)
+                check("maxContains", schema.maxContains)
+                check("contentSchema", schema.contentSchema)
+                if (!rules.allOf) check("allOf", schema.allOf)
+            }
+            // a dynamic reference is resolved by no provider, and cannot be repeated in place
             check($$"$dynamicRef", schema.dynamicRef)
             check($$"$dynamicAnchor", schema.dynamicAnchor)
             check($$"$vocabulary", schema.vocabulary)
-            if (!rules.allOf) check("allOf", schema.allOf)
             if (!isRoot) {
                 // a reference is resolved against the root schema only
                 check($$"$defs", schema.defs)
@@ -191,11 +181,11 @@ internal class Adaptation(
             if (!rules.unknownKeywords) schema.unknownProperties?.let { addAll(it.keys) }
         }
         if (unsupported.isNotEmpty()) {
-            fail("The keywords $unsupported are not accepted", pointer)
+            report("The keywords $unsupported are not accepted", pointer)
         }
         if (!rules.unknownKeywords) {
             schema.type?.filterIsInstance<JsonType.Unknown>()?.firstOrNull()?.let {
-                fail("The unknown type '${it.name}' is not accepted", pointer)
+                report("The unknown type '${it.name}' is not accepted", pointer)
             }
         }
     }
@@ -209,9 +199,14 @@ internal class Adaptation(
         pointer: String
     ): Schema {
         if (ref == "#" || ref in inlining) {
-            fail("A schema referring to itself ('$ref') cannot be repeated in place", pointer)
+            report("A schema referring to itself ('$ref') cannot be repeated in place", pointer)
+            return referring
         }
-        val target = defined[ref] ?: fail("The reference '$ref' is not one to a definition of the root schema", pointer)
+        val target = defined[ref]
+        if (target == null) {
+            report("The reference '$ref' is not one to a definition of the root schema", pointer)
+            return referring
+        }
         val siblings = referring.copy {
             this.ref = null
             title = null
@@ -223,7 +218,8 @@ internal class Adaptation(
             examples = null
         }
         if (siblings != JsonSchema { }) {
-            fail("The keywords next to the reference '$ref' cannot be merged with the schema it refers to", pointer)
+            report("The keywords next to the reference '$ref' cannot be merged with the schema it refers to", pointer)
+            return referring
         }
         if (target !is JsonSchema) return target
         val merged = target.copy {
@@ -251,7 +247,10 @@ internal class Adaptation(
         var s = this
         type?.let { types ->
             val implied = alternatives.all { it is JsonSchema && it.type != null && types.containsAll(it.type!!) }
-            if (!implied) fail("The type next to anyOf is not implied by the alternatives, and is not accepted there", pointer)
+            if (!implied) {
+                report("The type next to anyOf is not implied by the alternatives, and is not accepted there", pointer)
+                return this
+            }
             s = s.copy { type = null }
         }
         val others = s.copy {
@@ -259,10 +258,14 @@ internal class Adaptation(
             title = null
             description = null
             default = null
+            examples = null
+            deprecated = null
+            readOnly = null
+            writeOnly = null
             defs = null
             definitions = null
         }
-        if (others != JsonSchema { }) fail("anyOf is accepted next to annotations only", pointer)
+        if (others != JsonSchema { }) report("anyOf is accepted next to annotations only", pointer)
         return s
     }
 
@@ -274,7 +277,7 @@ internal class Adaptation(
                 nullable = true
                 s = s.copy { type = types - JsonType.Null }
             }
-            if (s.type!!.size > 1) fail("A schema of the types ${s.type!!.map { it.name }} cannot be of a single type", pointer)
+            if (s.type!!.size > 1) report("A schema of the types ${s.type!!.map { it.name }} cannot be of a single type", pointer)
         }
         s.anyOf?.let { alternatives ->
             val others = alternatives.filterNot { it.isNullType() }
@@ -341,13 +344,16 @@ internal class Adaptation(
     private fun JsonSchema.withAdditionalProperties(pointer: String): JsonSchema {
         val additional = additionalProperties
         if (additional is JsonSchema && !rules.maps) {
-            fail("A map (additionalProperties with a schema) is not accepted: use a list of key and value entries", pointer)
+            report("A map (additionalProperties with a schema) is not accepted: use a list of key and value entries", pointer)
         }
         if (rules.stripAdditionalProperties) {
             return if (additional == null) this else copy { additionalProperties = null }
         }
         if (!rules.closeObjects) return this
-        if (additional == Schema.True) fail("An object admitting additional properties is not accepted", pointer)
+        if (additional == Schema.True) {
+            report("An object admitting additional properties is not accepted", pointer)
+            return this
+        }
         val isObject = type?.contains(JsonType.Object) == true || properties != null
         // a union is closed by its alternatives: closed itself, it would forbid every property of theirs
         val isUnion = anyOf != null || allOf != null
@@ -396,7 +402,7 @@ internal class Adaptation(
     /**
      * Moves the constraints the profile does not accept to the description, where the model still reads them.
      */
-    private fun JsonSchema.describingConstraints(): JsonSchema {
+    private fun JsonSchema.describingConstraints(keys: String?): JsonSchema {
         val source = this
         val phrases = mutableListOf<String>()
         fun JsonSchemaBuilder.move(keyword: String, value: Any?, phrase: String, clear: JsonSchemaBuilder.() -> Unit) {
@@ -429,8 +435,10 @@ internal class Adaptation(
             if (source.uniqueItems == false && "uniqueItems" in rules.described) uniqueItems = null
             move("minProperties", source.minProperties, "minimum properties: ${source.minProperties}") { minProperties = null }
             move("maxProperties", source.maxProperties, "maximum properties: ${source.maxProperties}") { maxProperties = null }
+            if (keys != null) phrases += keys
             source.format?.let { format ->
-                if (rules.formats != null && format.name !in rules.formats) {
+                val accepted = rules.formats
+                if (accepted != null && format.name !in accepted) {
                     phrases += "format: ${format.name}"
                     this.format = null
                 }
@@ -461,13 +469,16 @@ internal class Adaptation(
     }
 
     /**
-     * Fails if a schema refers to itself, directly or through the schemas it refers to.
+     * Reports a schema referring to itself, directly or through the schemas it refers to.
      */
     private fun requireNoRecursion() {
         val done = mutableSetOf<String>()
         val visiting = mutableListOf<String>()
         fun visit(ref: String) {
-            if (ref == "#" || ref in visiting) fail("A schema referring to itself ('$ref') is not accepted", "")
+            if (ref == "#" || ref in visiting) {
+                report("A schema referring to itself ('$ref') is not accepted", "")
+                return
+            }
             if (!done.add(ref)) return
             val target = defined[ref] as? JsonSchema ?: return
             visiting += ref
@@ -482,7 +493,8 @@ internal class Adaptation(
         val legacy = definitions ?: return this
         val current = defs.orEmpty()
         (legacy.keys intersect current.keys).firstOrNull()?.let {
-            fail("The schema '$it' is defined in both definitions and \$defs", "")
+            report("The schema '$it' is defined in both definitions and \$defs", "")
+            return this
         }
         return copy {
             defs = current + legacy
@@ -500,19 +512,23 @@ private fun JsonSchema.withoutDefinitions(): JsonSchema = copy {
 /**
  * The references of this schema and of all its subschemas.
  */
-private fun JsonSchema.refs(): List<String> = buildList {
-    fun collect(schema: Schema) {
-        if (schema !is JsonSchema) return
-        schema.ref?.let(::add)
-        schema.mapSubschemas { _, subschema ->
-            collect(subschema)
-            subschema
-        }
-    }
-    collect(this@refs)
-}
+private fun JsonSchema.refs(): List<String> = walk().mapNotNull { (it.second as? JsonSchema)?.ref }.toList()
 
-private fun String.escapeJsonPointer(): String = replace("~", "~0").replace("/", "~1")
+/**
+ * What a schema of the keys of a map says, or `null` if it says more than a `pattern` and an `enum`, which cannot be described.
+ */
+private fun Schema.keysPhrase(): String? {
+    if (this !is JsonSchema) return null
+    val described = copy {
+        pattern = null
+        enum = null
+    }
+    if (described == this || described != JsonSchema { }) return null
+    return listOfNotNull(
+        enum?.let { values -> "keys one of: ${values.joinToString(", ") { (it as? JsonPrimitive)?.content ?: it.toString() }}" },
+        pattern?.let { "keys matching: $it" }
+    ).joinToString(", ")
+}
 
 private fun Schema.isNullType(): Boolean = this is JsonSchema && this == JsonSchema(JsonType.Null)
 
@@ -528,8 +544,3 @@ private fun described(
     description: String?,
     phrases: List<String>
 ): String = phrases.joinToString(", ").let { if (description == null) it else "$description ($it)" }
-
-private fun fail(
-    message: String,
-    pointer: String
-): Nothing = throw IllegalArgumentException("$message, at #$pointer")

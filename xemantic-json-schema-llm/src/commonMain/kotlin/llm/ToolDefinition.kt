@@ -118,8 +118,16 @@ public inline fun <reified T> toolDefinitionOf(
 
 /**
  * The name of the tool whose input is the class [T], see [SerialDescriptor.toolName].
+ *
+ * The serializer of the class is looked up in the serializers module of this generator, like in [toolDefinitionOf].
  */
-public inline fun <reified T> toolNameOf(): String = serializer<T>().descriptor.toolName
+public inline fun <reified T> JsonSchemaGenerator.toolNameOf(): String =
+    configuration.serializersModule.serializer<T>().descriptor.toolName
+
+/**
+ * The name of the tool whose input is the class [T], with the default [JsonSchemaGenerator], see [SerialDescriptor.toolName].
+ */
+public inline fun <reified T> toolNameOf(): String = JsonSchemaGenerator.toolNameOf<T>()
 
 /**
  * The name of the tool whose input is the class of this descriptor: its serial name,
@@ -128,12 +136,22 @@ public inline fun <reified T> toolNameOf(): String = serializer<T>().descriptor.
  *
  * A character which is not accepted becomes an underscore,
  * so the default serial name `com.example.GetWeather` becomes `com_example_GetWeather`.
+ * A longer name is never cut, as two classes of one package would get the same name:
+ *
+ * @throws IllegalArgumentException if the name has more than 64 characters —
+ *   name the class with [SerialName], or pass the name to [toolDefinitionOf].
  */
 public val SerialDescriptor.toolName: String
-    get() = serialName
-        .trimEnd('?', '$')
-        .map { if (it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '_' || it == '-') it else '_' }
-        .joinToString("")
-        .take(MAX_TOOL_NAME_LENGTH)
+    get() {
+        val name = serialName
+            .trimEnd('?', '$')
+            .map { if (it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '_' || it == '-') it else '_' }
+            .joinToString("")
+        require(name.length <= MAX_TOOL_NAME_LENGTH) {
+            "The tool name '$name' has ${name.length} characters, while the LLM APIs accept at most $MAX_TOOL_NAME_LENGTH: " +
+                "name the class with @SerialName, or pass the name of the tool"
+        }
+        return name
+    }
 
 private const val MAX_TOOL_NAME_LENGTH = 64

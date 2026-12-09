@@ -64,6 +64,23 @@ private object Discriminator : SchemaKeyword<Map<String, String>> {
 
 }
 
+/**
+ * A keyword whose value holds schemas, like the `dependencies` of draft-07.
+ */
+private object Dependencies : SchemaKeyword<Map<String, Schema>> {
+
+    override val name: String = "dependencies"
+
+    override val serializer: KSerializer<Map<String, Schema>> = MapSerializer(String.serializer(), Schema.serializer())
+
+    override fun diagnostics(
+        value: Map<String, Schema>,
+        pointer: String,
+        vocabulary: List<SchemaKeyword<*>>
+    ): List<SchemaDiagnostic> = value.flatMap { [name, schema] -> schema.diagnostics(vocabulary, "$pointer/$name") }
+
+}
+
 private val vocabulary = listOf(Nullable, Owner, BooleanExclusiveMinimum, Discriminator)
 
 class SchemaKeywordTest {
@@ -253,6 +270,20 @@ class SchemaKeywordTest {
                 }
             )
         )
+    }
+
+    @Test
+    fun `should report the schemas held by a keyword with the given vocabulary`() {
+        // given
+        val schema = decode("""{"dependencies": {"card": {"nullable": true, "min_length": 1}}}""")
+
+        // when
+        val diagnostics = schema.diagnostics(vocabulary + Dependencies)
+
+        // then
+        assert(diagnostics.map { it.pointer to it.kind } == listOf(
+            "/dependencies/card/min_length" to SchemaDiagnosticKind.MISSPELLED_KEYWORD
+        ))
     }
 
 }

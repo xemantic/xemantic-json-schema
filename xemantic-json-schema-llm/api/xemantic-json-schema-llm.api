@@ -1,3 +1,23 @@
+public final class com/xemantic/json/schema/llm/AdaptationProblem {
+	public final fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPointer ()Ljava/lang/String;
+	public final fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/llm/AdaptationProblemBuilder {
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPointer ()Ljava/lang/String;
+	public final fun setMessage (Ljava/lang/String;)V
+	public final fun setPointer (Ljava/lang/String;)V
+}
+
+public final class com/xemantic/json/schema/llm/AdaptationProblemBuilderKt {
+	public static final fun AdaptationProblem (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/AdaptationProblem;
+	public static final fun copy (Lcom/xemantic/json/schema/llm/AdaptationProblem;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/AdaptationProblem;
+}
+
 public final class com/xemantic/json/schema/llm/ToolDefinition {
 	public final fun equals (Ljava/lang/Object;)Z
 	public final fun getDescription ()Ljava/lang/String;
@@ -31,18 +51,97 @@ public final class com/xemantic/json/schema/llm/ToolDefinitionKt {
 	public static synthetic fun toolDefinitionOf$default (Lcom/xemantic/json/schema/generator/JsonSchemaGenerator;Lkotlinx/serialization/descriptors/SerialDescriptor;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/json/schema/llm/ToolDefinition;
 }
 
-public final class com/xemantic/json/schema/llm/ToolSchemaProfile : java/lang/Enum {
-	public static final field CLAUDE_STRICT Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
-	public static final field GEMINI_OPENAPI Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
-	public static final field OPENAI_STRICT Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
-	public static final field PORTABLE Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+public final class com/xemantic/json/schema/llm/ToolSchemaProfile {
+	public static final field Companion Lcom/xemantic/json/schema/llm/ToolSchemaProfile$Companion;
+	public final fun equals (Ljava/lang/Object;)Z
+	public final fun getAllOf ()Z
+	public final fun getCloseObjects ()Z
+	public final fun getDefsKeyword ()Z
+	public final fun getDescribed ()Ljava/util/Set;
+	public final fun getDropCore ()Z
+	public final fun getFormats ()Ljava/util/Set;
+	public final fun getInlineRefs ()Z
+	public final fun getLenient ()Z
+	public final fun getMaps ()Z
+	public final fun getMaxMinItems ()Ljava/lang/Long;
+	public final fun getMaxOptionalProperties ()Ljava/lang/Integer;
+	public final fun getMaxUnionProperties ()Ljava/lang/Integer;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOpenApi ()Z
+	public final fun getRecursion ()Z
+	public final fun getRefSiblings ()Z
+	public final fun getRequireAll ()Z
+	public final fun getRootUnion ()Z
 	public final fun getStrict ()Z
-	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
-	public static fun values ()[Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public final fun getStripAdditionalProperties ()Z
+	public final fun getTypeNextToAnyOf ()Z
+	public final fun getUnknownKeywords ()Z
+	public final fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/json/schema/llm/ToolSchemaProfile$Companion {
+	public final fun getBUILT_IN ()Ljava/util/List;
+	public final fun getCLAUDE_STRICT ()Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public final fun getGEMINI_OPENAPI ()Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public final fun getOPENAI_STRICT ()Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public final fun getPORTABLE ()Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+}
+
+public final class com/xemantic/json/schema/llm/ToolSchemaProfileBuilder {
+	public final fun getAllOf ()Ljava/lang/Boolean;
+	public final fun getCloseObjects ()Ljava/lang/Boolean;
+	public final fun getDefsKeyword ()Ljava/lang/Boolean;
+	public final fun getDescribed ()Ljava/util/Set;
+	public final fun getDropCore ()Ljava/lang/Boolean;
+	public final fun getFormats ()Ljava/util/Set;
+	public final fun getInlineRefs ()Ljava/lang/Boolean;
+	public final fun getLenient ()Ljava/lang/Boolean;
+	public final fun getMaps ()Ljava/lang/Boolean;
+	public final fun getMaxMinItems ()Ljava/lang/Long;
+	public final fun getMaxOptionalProperties ()Ljava/lang/Integer;
+	public final fun getMaxUnionProperties ()Ljava/lang/Integer;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOpenApi ()Ljava/lang/Boolean;
+	public final fun getRecursion ()Ljava/lang/Boolean;
+	public final fun getRefSiblings ()Ljava/lang/Boolean;
+	public final fun getRequireAll ()Ljava/lang/Boolean;
+	public final fun getRootUnion ()Ljava/lang/Boolean;
+	public final fun getStrict ()Ljava/lang/Boolean;
+	public final fun getStripAdditionalProperties ()Ljava/lang/Boolean;
+	public final fun getTypeNextToAnyOf ()Ljava/lang/Boolean;
+	public final fun getUnknownKeywords ()Ljava/lang/Boolean;
+	public final fun setAllOf (Ljava/lang/Boolean;)V
+	public final fun setCloseObjects (Ljava/lang/Boolean;)V
+	public final fun setDefsKeyword (Ljava/lang/Boolean;)V
+	public final fun setDescribed (Ljava/util/Set;)V
+	public final fun setDropCore (Ljava/lang/Boolean;)V
+	public final fun setFormats (Ljava/util/Set;)V
+	public final fun setInlineRefs (Ljava/lang/Boolean;)V
+	public final fun setLenient (Ljava/lang/Boolean;)V
+	public final fun setMaps (Ljava/lang/Boolean;)V
+	public final fun setMaxMinItems (Ljava/lang/Long;)V
+	public final fun setMaxOptionalProperties (Ljava/lang/Integer;)V
+	public final fun setMaxUnionProperties (Ljava/lang/Integer;)V
+	public final fun setName (Ljava/lang/String;)V
+	public final fun setOpenApi (Ljava/lang/Boolean;)V
+	public final fun setRecursion (Ljava/lang/Boolean;)V
+	public final fun setRefSiblings (Ljava/lang/Boolean;)V
+	public final fun setRequireAll (Ljava/lang/Boolean;)V
+	public final fun setRootUnion (Ljava/lang/Boolean;)V
+	public final fun setStrict (Ljava/lang/Boolean;)V
+	public final fun setStripAdditionalProperties (Ljava/lang/Boolean;)V
+	public final fun setTypeNextToAnyOf (Ljava/lang/Boolean;)V
+	public final fun setUnknownKeywords (Ljava/lang/Boolean;)V
+}
+
+public final class com/xemantic/json/schema/llm/ToolSchemaProfileBuilderKt {
+	public static final fun ToolSchemaProfile (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
+	public static final fun copy (Lcom/xemantic/json/schema/llm/ToolSchemaProfile;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/json/schema/llm/ToolSchemaProfile;
 }
 
 public final class com/xemantic/json/schema/llm/ToolSchemaProfileKt {
+	public static final fun adaptationProblems (Lcom/xemantic/json/schema/JsonSchema;Lcom/xemantic/json/schema/llm/ToolSchemaProfile;)Ljava/util/List;
 	public static final fun adaptedTo (Lcom/xemantic/json/schema/JsonSchema;Lcom/xemantic/json/schema/llm/ToolSchemaProfile;)Lcom/xemantic/json/schema/JsonSchema;
 }
 

@@ -16,7 +16,7 @@
 
 package com.xemantic.json.schema.annotation
 
-import com.xemantic.json.schema.StringFormat
+import com.xemantic.json.schema.SchemaFormat
 import com.xemantic.kotlin.test.assert
 import kotlin.test.Test
 
@@ -56,53 +56,61 @@ class FormatTest {
             Format.SHA256,
             Format.COUNTRY_CODE,
             Format.LANGUAGE_CODE,
+            Format.INT32,
+            Format.INT64,
+            Format.FLOAT,
+            Format.DOUBLE,
         )
 
         // when
-        val resolved = names.map { constantOf(StringFormat.of(it)) }
+        val resolved = names.map { constantOf(SchemaFormat.of(it)) }
 
         // then
         assert(resolved == names)
-        assert(names.toSet().size == 30)
+        assert(names.toSet().size == 34)
     }
 
     /**
      * The constant naming the format.
      *
-     * The `when` has no `else` on purpose: a format added to [StringFormat] does not compile here until it gets its constant.
+     * The `when` has no `else` on purpose: a format added to [SchemaFormat] does not compile here until it gets its constant.
      */
-    private fun constantOf(format: StringFormat): String? = when (format) {
-        StringFormat.DateTime -> Format.DATE_TIME
-        StringFormat.Time -> Format.TIME
-        StringFormat.Date -> Format.DATE
-        StringFormat.Duration -> Format.DURATION
-        StringFormat.Email -> Format.EMAIL
-        StringFormat.IdnEmail -> Format.IDN_EMAIL
-        StringFormat.Hostname -> Format.HOSTNAME
-        StringFormat.IdnHostname -> Format.IDN_HOSTNAME
-        StringFormat.Ipv4 -> Format.IPV4
-        StringFormat.Ipv6 -> Format.IPV6
-        StringFormat.Uuid -> Format.UUID
-        StringFormat.Uri -> Format.URI
-        StringFormat.UriReference -> Format.URI_REFERENCE
-        StringFormat.Iri -> Format.IRI
-        StringFormat.IriReference -> Format.IRI_REFERENCE
-        StringFormat.UriTemplate -> Format.URI_TEMPLATE
-        StringFormat.JsonPointer -> Format.JSON_POINTER
-        StringFormat.RelativeJsonPointer -> Format.RELATIVE_JSON_POINTER
-        StringFormat.Regex -> Format.REGEX
-        StringFormat.Color -> Format.COLOR
-        StringFormat.Phone -> Format.PHONE
-        StringFormat.CreditCard -> Format.CREDIT_CARD
-        StringFormat.Isbn -> Format.ISBN
-        StringFormat.Currency -> Format.CURRENCY
-        StringFormat.Binary -> Format.BINARY
-        StringFormat.Md5 -> Format.MD5
-        StringFormat.Sha1 -> Format.SHA1
-        StringFormat.Sha256 -> Format.SHA256
-        StringFormat.CountryCode -> Format.COUNTRY_CODE
-        StringFormat.LanguageCode -> Format.LANGUAGE_CODE
-        is StringFormat.Unknown -> null
+    private fun constantOf(format: SchemaFormat): String? = when (format) {
+        SchemaFormat.DateTime -> Format.DATE_TIME
+        SchemaFormat.Time -> Format.TIME
+        SchemaFormat.Date -> Format.DATE
+        SchemaFormat.Duration -> Format.DURATION
+        SchemaFormat.Email -> Format.EMAIL
+        SchemaFormat.IdnEmail -> Format.IDN_EMAIL
+        SchemaFormat.Hostname -> Format.HOSTNAME
+        SchemaFormat.IdnHostname -> Format.IDN_HOSTNAME
+        SchemaFormat.Ipv4 -> Format.IPV4
+        SchemaFormat.Ipv6 -> Format.IPV6
+        SchemaFormat.Uuid -> Format.UUID
+        SchemaFormat.Uri -> Format.URI
+        SchemaFormat.UriReference -> Format.URI_REFERENCE
+        SchemaFormat.Iri -> Format.IRI
+        SchemaFormat.IriReference -> Format.IRI_REFERENCE
+        SchemaFormat.UriTemplate -> Format.URI_TEMPLATE
+        SchemaFormat.JsonPointer -> Format.JSON_POINTER
+        SchemaFormat.RelativeJsonPointer -> Format.RELATIVE_JSON_POINTER
+        SchemaFormat.Regex -> Format.REGEX
+        SchemaFormat.Color -> Format.COLOR
+        SchemaFormat.Phone -> Format.PHONE
+        SchemaFormat.CreditCard -> Format.CREDIT_CARD
+        SchemaFormat.Isbn -> Format.ISBN
+        SchemaFormat.Currency -> Format.CURRENCY
+        SchemaFormat.Binary -> Format.BINARY
+        SchemaFormat.Md5 -> Format.MD5
+        SchemaFormat.Sha1 -> Format.SHA1
+        SchemaFormat.Sha256 -> Format.SHA256
+        SchemaFormat.CountryCode -> Format.COUNTRY_CODE
+        SchemaFormat.LanguageCode -> Format.LANGUAGE_CODE
+        SchemaFormat.Int32 -> Format.INT32
+        SchemaFormat.Int64 -> Format.INT64
+        SchemaFormat.Float -> Format.FLOAT
+        SchemaFormat.Double -> Format.DOUBLE
+        is SchemaFormat.Unknown -> null
     }
 
 }

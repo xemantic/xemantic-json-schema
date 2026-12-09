@@ -16,7 +16,7 @@
 
 package com.xemantic.json.schema.generator
 
-import com.xemantic.json.schema.StringFormat
+import com.xemantic.json.schema.SchemaFormat
 import com.xemantic.json.schema.test.sameAsSchema
 import com.xemantic.kotlin.test.have
 import com.xemantic.kotlin.test.should
@@ -62,7 +62,7 @@ class JsonSchemaGeneratorConfigurationTest {
             definitionName = { it.substringAfterLast('.') }
         }
         val generator = JsonSchemaGenerator(from = base) {
-            formats = mapOf("com.example.Link" to StringFormat.Uri)
+            formats = mapOf("com.example.Link" to SchemaFormat.Uri)
             additionalProperties = false
         }
 
@@ -108,7 +108,7 @@ class JsonSchemaGeneratorConfigurationTest {
     fun `should add the configured formats to the ones of the known types`() {
         // given
         val generator = JsonSchemaGenerator {
-            formats = mapOf("com.example.Link" to StringFormat.Uri)
+            formats = mapOf("com.example.Link" to SchemaFormat.Uri)
         }
 
         // when
@@ -137,7 +137,7 @@ class JsonSchemaGeneratorConfigurationTest {
     fun `should prefer a configured format over the one of a known type`() {
         // given
         val generator = JsonSchemaGenerator {
-            formats = mapOf("kotlin.time.Duration" to StringFormat.of("iso-duration"))
+            formats = mapOf("kotlin.time.Duration" to SchemaFormat.of("iso-duration"))
         }
 
         // when

@@ -79,13 +79,43 @@ public fun JsonNumber(value: Long): JsonNumber = JsonNumber(value.toString())
 /**
  * Creates a [JsonNumber] of the given [value].
  *
+ * The literal is the same on every platform, the one the JVM writes a `Double` with:
+ * the shortest digits identifying the value, always with a fraction (`1.0`, `0.001`, `1234567.0`),
+ * and in the scientific notation below `0.001`, and from `10000000` on (`1.0E-5`, `1.0E7`).
+ * As the equality of a [JsonNumber] is the one of its literal, `JsonNumber(1.0)` equals `JsonNumber("1.0")`, but not `JsonNumber(1)`.
+ *
  * @throws IllegalArgumentException if the [value] is not finite.
  */
 public fun JsonNumber(value: Double): JsonNumber {
     require(value.isFinite()) {
         "A JSON number has to be finite, but was: $value"
     }
-    return JsonNumber(value.toString())
+    return JsonNumber(canonicalLiteral(value.toString()))
+}
+
+/**
+ * The literal of a `Double` written by any platform (`1`, `1e+21` and `0.00001` on JS) in the form the JVM writes it in.
+ */
+private fun canonicalLiteral(text: String): String {
+    val sign = if (text.startsWith('-')) "-" else ""
+    val parts = text.removePrefix("-").split('e', 'E')
+    val integer = parts[0].substringBefore('.')
+    val fraction = parts[0].substringAfter('.', missingDelimiterValue = "")
+    // the value is 0.DIGITS * 10^point
+    var point = integer.length + (parts.getOrNull(1)?.toInt() ?: 0)
+    var digits = integer + fraction
+    val leadingZeros = digits.length - digits.trimStart('0').length
+    digits = digits.trimStart('0').trimEnd('0')
+    if (digits.isEmpty()) return "${sign}0.0"
+    point -= leadingZeros
+    val exponent = point - 1
+    val unsigned = when {
+        exponent < -3 || exponent >= 7 -> "${digits[0]}.${digits.drop(1).ifEmpty { "0" }}E$exponent"
+        point <= 0 -> "0.${"0".repeat(-point)}$digits"
+        point >= digits.length -> "$digits${"0".repeat(point - digits.length)}.0"
+        else -> "${digits.take(point)}.${digits.drop(point)}"
+    }
+    return sign + unsigned
 }
 
 // anchored, and without a repeated group, see CLAUDE.md

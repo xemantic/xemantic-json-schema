@@ -67,6 +67,11 @@ public class Keyword<T : Any, B, V : Any>(
     }
 
     /**
+     * Whether the [value] holds this keyword.
+     */
+    public fun isSet(value: T): Boolean = get(value) != null
+
+    /**
      * Decodes the [element] and sets it on the [builder], returning `false` if the element is not a valid value.
      */
     public fun decodeInto(json: Json, element: JsonElement, builder: B): Boolean {
@@ -118,6 +123,25 @@ public class ObjectCodec<T : Any, B>(
     private val keywordsByNormalizedName = keywords.associate { normalize(it.name) to it.name }
 
     public fun keyword(name: String): Keyword<T, B, *>? = keywordsByName[name]
+
+    /**
+     * Fails if the [extensions] and the [unknownProperties] of the [value] hold what an encoded object would not give back when decoded:
+     * an extension not starting with `x-`, an unknown property starting with it,
+     * or an unknown property of the name of a keyword the value holds, which would be dropped.
+     *
+     * @throws IllegalArgumentException naming the first such key.
+     */
+    public fun requireLossless(value: T) {
+        extensions(value)?.keys?.forEach {
+            require(it.startsWith("x-")) { "The extension '$it' of $name does not start with 'x-': it belongs in unknownProperties" }
+        }
+        unknownProperties(value)?.keys?.forEach {
+            require(!it.startsWith("x-")) { "The unknown property '$it' of $name starts with 'x-': it belongs in extensions" }
+            require(keywordsByName[it]?.isSet(value) != true) {
+                "The unknown property '$it' of $name is also set as a keyword, and only one of them can be encoded"
+            }
+        }
+    }
 
     /**
      * The declared keyword the [name] is a likely misspelling of, e.g. `minItems` for `min_items`.
@@ -253,7 +277,7 @@ private fun jsonSchemaCodec(): ObjectCodec<JsonSchema, JsonSchemaBuilder> {
             keyword($$"$comment", StrictStringSerializer, JsonSchema::comment) { comment = it },
             // validation of any instance, and meta-data
             keyword("type", TypeSerializer, JsonSchema::type) { type = it },
-            keyword("format", StringFormatSerializer, JsonSchema::format) { format = it },
+            keyword("format", SchemaFormatSerializer, JsonSchema::format) { format = it },
             keyword("title", StrictStringSerializer, JsonSchema::title) { title = it },
             keyword("description", StrictStringSerializer, JsonSchema::description) { description = it },
             keyword("enum", ListSerializer(element), JsonSchema::enum) { enum = it },

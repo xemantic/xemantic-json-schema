@@ -44,7 +44,7 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - The model must read documents written for older *and* newer versions of a specification, and write them back unchanged.
   A value from a set the specification may extend later (type names, formats, …) is therefore never a bare `enum`:
   an enum cannot hold a value it was not compiled with, and an `UNKNOWN` entry forgets the literal, which breaks the lossless round trip.
-- Model such a value like `JsonType` and `StringFormat`: a sealed class carrying the literal as its `name`, a `data object` per known value, and an `Unknown` fallback (the pattern of anthropic-sdk-kotlin), serialized by a strict hand-written `KSerializer` through an `of(name)` factory.
+- Model such a value like `JsonType` and `SchemaFormat`: a sealed class carrying the literal as its `name`, a `data object` per known value, and an `Unknown` fallback (the pattern of anthropic-sdk-kotlin), serialized by a strict hand-written `KSerializer` through an `of(name)` factory.
   `Unknown`'s constructor stays `internal`, so a known literal can only ever become its object — `Unknown("string")` next to `JsonType.String` would break equality and the duplicate check of `type`.
 - `of(name)` maps the literals with a `when`, never with a list of the objects kept in the companion:
   on the JVM, touching an object first initializes the sealed superclass, whose companion would then build the list while that object is still uninitialized, and hold `null` in its place.
@@ -127,8 +127,8 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   a library defining just the annotated classes must be able to use it alone.
 - The serializers module (`BigDecimalSerializer`) depends on the annotations only, never on the generator, for the same reason —
   a serializer is applied where the class is declared; the generator only tests the schema it produces (`JavaBigDecimalToSchemaTest`).
-- An annotation therefore cannot take a value of the model as its parameter (a `StringFormat`, a `JsonNumber`, a `JsonElement`), only its literal as a `String` —
-  the known formats are `const val`s of the `Format` annotation itself, so a format added to `StringFormat` needs a constant there, and in `FormatTest`.
+- An annotation therefore cannot take a value of the model as its parameter (a `SchemaFormat`, a `JsonNumber`, a `JsonElement`), only its literal as a `String` —
+  the known formats are `const val`s of the `Format` annotation itself, so a format added to `SchemaFormat` needs a constant there, and in `FormatTest`.
 - kotlinx.serialization does not keep the annotations of type arguments (`List<@Pattern("…") String>`) in the serial descriptors,
   which is why the annotations of a list, or a map, property flow to its items (`ofItems()`).
   It does not keep the annotation of any other type use either (`val name: @Title("…") String`), so a new annotation never targets `AnnotationTarget.TYPE` — it would compile and be silently ignored.
@@ -142,8 +142,21 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   `@SerialInfo`, `PolymorphicKind`, `getContextualDescriptor`, `@JsonClassDiscriminator` and the internal `buildSerialDescriptor` still need theirs.
 - `Json.parseToJsonElement` accepts an unquoted text (`ten`) as a literal, which is then encoded as invalid JSON — a value parsed from an annotation is checked with `isJson()`.
 - A function rewriting a schema lists every keyword holding subschemas, like `subschemas()` and `mapSubschemas()` (`Diagnostics.kt`) — `JsonSchemaTest` checks that the two agree, so a new such keyword needs an entry in both.
+  `walk()` and `resolve()` are built on `subschemas()`, so they follow it.
+- `JsonSchema` fails to build with `extensions` or `unknownProperties` which would not survive a round trip (`ObjectCodec.requireLossless`) —
+  a keyword of a declared name is still fine in `unknownProperties` when its value is of another type, as long as the typed property is not set too.
+- The descriptors of `JsonElement` and of its subclasses (kotlinx.serialization) do not describe what they hold — the one of `JsonElement` is `SEALED` with no subclasses to read —
+  so the generator matches them by serial name (`JSON_VALUE_TYPES`) before dispatching on the kind.
+- The key of a `Map` is described from its descriptor (`keySchema()` of the generator), as `Json` writes a number, a boolean or an enum key as a string —
+  a new kind of key which `Json` encodes as a string needs a case there, or it fails the generation.
 - The rules of a `ToolSchemaProfile` (the llm module) come from the documentation of the providers, dated in its KDoc, and no test calls a live API —
   when a provider changes what it accepts, update the rule, the date, and the table of the README together.
+  `refSiblings = false` of `OPENAI_STRICT` (no keyword next to `$ref`) comes from the behavior of the official Python SDK, not from the documentation.
+- The adaptation (`Adaptation.kt`) never throws: what cannot be adapted is recorded with `report(…)`, and the adaptation goes on, so that `adaptationProblems` finds everything —
+  after a `report` leave the schema as it is and `return`, or carry on, but never recurse into what was reported (a schema referring to itself would not end).
+  `adaptedTo` throws the first problem, so the order of the checks is the order of the messages the tests pin.
+- `ToolSchemaProfile` is a `@DataApi` class, not an enum, so that clients copy and change a built-in profile —
+  a new rule is a new property with a default keeping the behavior of the existing profiles, and a new built-in profile is added to `BUILT_IN`.
 - The llm module depends on the generator for `toolDefinitionOf` only: `adaptedTo` works on the model alone, so that it adapts any schema, e.g. the one of an MCP tool —
   keep `Adaptation.kt` and `ToolSchemaProfile.kt` free of generator and annotation imports.
 - `ToolDefinition` is not a wire format: each SDK (anthropic-sdk-kotlin, openai-sdk-kotlin) has a tool type with the envelope and the options of its API, built from it —
@@ -157,7 +170,8 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - The generated JSON is what the users of the generator send to LLM APIs as tool definitions, so a change of it is never a refactoring:
   the tests ported from xemantic-ai-tool-schema pin it, e.g. the schemas are defined in `definitions`, not `$defs`, unless the `dialect` is `DRAFT_2020_12`.
 - The codec machinery of `Serialization.kt` and `Diagnostics.kt` is public behind `@InternalJsonSchemaApi` only to be shared with [xemantic-openapi](https://github.com/xemantic/xemantic-openapi), which builds its whole document model on it —
-  it is absent from the documented API, but a change of it breaks that project, so build `../xemantic-openapi` too (it includes this checkout when both are side by side).
+  it is absent from the documented API, but a change of it breaks that project, so build `../xemantic-openapi` too, against this checkout: `./gradlew jvmTest --include-build ../xemantic-json-schema` there —
+  without the flag it resolves the published artifact, and passes whatever changed here.
 - kotlinx.serialization encodes a *decoded* number literal of a `JsonElement` by its parsed value, so `1e-9` becomes `1.0E-9` on the JVM and `1.0` becomes `1` on JS, while `JsonElement` equality compares the literals —
   every stored JSON value is therefore encoded through `keepingNumbers()` (`Serialization.kt`), which turns the literals into `JsonUnquotedLiteral`s, written verbatim.
   Only a JS test run shows the problem for values like `1.0`, which the corpus does not contain.
